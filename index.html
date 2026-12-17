@@ -3,324 +3,384 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Elias Spirit | قراءة الفنجان</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --gold:#d8b46a;
+  --gold-light:#f3dda5;
+  --black:#090909;
+  --panel:#15130f;
+  --muted:#c0b7a5;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#090807;color:#f5e6c5;
- font-family:Cairo,sans-serif;
+  margin:0;background:var(--black);color:#f7f0e4;
+  font-family:'Cairo',sans-serif;line-height:2;
 }
-header{text-align:center;padding:45px 15px;
- background:radial-gradient(circle,#49351a,#090807 70%)}
-header .cup{font-size:65px}
-h1{font: bold 48px Amiri;color:#e5c27a;margin:5px}
-h2,h3{color:#e5c27a}
-p{line-height:2}
-.container{max-width:850px;margin:auto;padding:20px}
-.card{
- background:linear-gradient(145deg,#211b12,#100e0b);
- border:1px solid #8e6d36;border-radius:20px;
- padding:23px;margin-bottom:20px;
- box-shadow:0 10px 35px #0008;
+header{
+  min-height:570px;
+  background:
+  linear-gradient(180deg,rgba(0,0,0,.35),#090909 100%),
+  url('hero.jpg') center 43%/cover;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:45px 20px;
 }
+.hero-content{max-width:850px}
+.logo{color:var(--gold-light);font-family:'Amiri',serif;font-size:25px}
+h1{
+  font-family:'Amiri',serif;color:var(--gold-light);
+  font-size:clamp(42px,8vw,76px);margin:12px 0;
+  text-shadow:0 3px 25px #000;
+}
+.hero-content p{font-size:18px;color:#eee2c9}
+.gold-line{width:100px;height:2px;background:var(--gold);margin:22px auto}
+main{max-width:1000px;margin:auto;padding:25px 18px 70px}
+.panel{
+  background:linear-gradient(145deg,#191711,#100f0d);
+  border:1px solid #6f572d;border-radius:18px;
+  padding:25px;margin:22px 0;box-shadow:0 12px 40px #0008;
+}
+h2,h3{font-family:'Amiri',serif;color:var(--gold-light)}
+h2{font-size:32px;margin-top:0}
+h3{font-size:25px;margin-bottom:8px}
+label{display:block;color:var(--gold-light);margin-bottom:8px}
 input,textarea{
- width:100%;padding:14px;border-radius:12px;
- background:#0b0a08;border:1px solid #94743f;
- color:white;font:16px Cairo;margin:8px 0;
+  width:100%;padding:14px 16px;border-radius:10px;
+  border:1px solid #70582e;background:#090909;color:white;
+  font:inherit;font-size:16px;outline:none;
 }
+textarea{min-height:90px;resize:vertical}
 button{
- background:linear-gradient(135deg,#f0d48d,#a77b32);
- border:0;border-radius:30px;padding:13px 22px;
- font:bold 15px Cairo;color:#171009;cursor:pointer;
- margin:5px;
+  background:linear-gradient(135deg,#f0d28e,#b58a42);
+  color:#17120a;border:0;border-radius:10px;
+  padding:13px 24px;font:700 16px 'Cairo';
+  cursor:pointer;margin-top:12px;
 }
-button:hover{filter:brightness(1.15)}
-button.dark{background:transparent;border:1px solid #c9a65e;color:#e5c27a}
-.center{text-align:center}
-.hidden{display:none}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:12px;margin-top:20px
+button:hover{filter:brightness(1.12)}
+button.secondary{
+  background:#242018;color:var(--gold-light);
+  border:1px solid #806638;margin:5px;
 }
-.meaning{
- background:#100e0b;border:1px solid #574426;
- border-radius:14px;padding:15px
+.welcome{text-align:center;color:var(--gold-light);font-size:20px}
+.cup-number{color:var(--gold);font-size:14px}
+.reading-title{text-align:center;font-size:34px}
+.reading-intro{
+  background:#211c12;border-right:3px solid var(--gold);
+  padding:18px;border-radius:8px;color:#f5e5c4;
 }
-.meaning h3{margin-top:0}
-.gold{color:#e5c27a}
-.chat{
- height:300px;overflow-y:auto;background:#090807;
- border:1px solid #574426;border-radius:14px;padding:12px;
- margin:15px 0;
+.topic{
+  border-bottom:1px solid #554528;padding:18px 0;
 }
-.msg{padding:10px 14px;border-radius:13px;margin:9px 0;max-width:90%;line-height:1.9}
-.bot{background:#302416;margin-left:auto}
-.user{background:#173c2a;margin-right:auto}
+.topic:last-child{border:0}
+.topic p{margin:8px 0;color:#e5ddcf}
 .verse{
- text-align:center;padding:20px;border:1px solid #a17d3c;
- border-radius:15px;margin-top:20px;
- font:26px/2 Amiri;color:#f5dfaa;
+  margin-top:25px;padding:24px;text-align:center;
+  border:1px solid #94733d;border-radius:14px;
+  background:radial-gradient(ellipse,#292012,#100e0b);
 }
-footer{text-align:center;color:#aa9772;padding:30px}
+.verse .arabic{
+  font-family:'Amiri',serif;font-size:30px;
+  color:#f2d89e;line-height:1.9;
+}
+.verse small{color:var(--gold);display:block;margin-top:10px}
+.note{font-size:13px;color:#a9a092;text-align:center}
+.hidden{display:none}
+footer{text-align:center;padding:35px;color:#a99b80;border-top:1px solid #44351f}
+#chatAnswer{color:#f0dfbd;margin-top:15px;white-space:pre-line}
+@media(max-width:600px){
+ header{min-height:460px}
+ .panel{padding:18px}
+ h2{font-size:27px}
+ .reading-title{font-size:29px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="cup">☕</div>
-<h1>Elias Spirit</h1>
-<p>أهلا وسهلا فيك بعالم قراءة الفنجان</p>
-<p>كل فنجان إلو حكاية... وكل رسمة إلها معنى</p>
+  <div class="hero-content">
+    <div class="logo">✦ ELIAS SPIRIT ✦</div>
+    <h1>قراءة الفنجان</h1>
+    <div class="gold-line"></div>
+    <p>لحظة هدوء، تأمّل، ورسالة أمل من قلب الفنجان</p>
+    <p>أهلاً وسهلاً في عالم إلياس سبيريت</p>
+  </div>
 </header>
 
-<div class="container">
+<main>
 
-<section class="card center" id="welcome">
-<h2>خلّينا نتعرّف عليك ❤️</h2>
-<p>شو اسمك؟</p>
-<input id="name" placeholder="اكتب اسمك هون...">
-<button onclick="start()">بلّش رحلتك ☕</button>
+<section class="panel">
+  <h2>أهلاً فيك من القلب ✨</h2>
+  <p>قبل ما نبلّش، خبرنا شو اسمك. خلّينا نرحّب فيك بطريقة خاصة.</p>
+  <label for="visitorName">اسمك</label>
+  <input id="visitorName" type="text" maxlength="40" placeholder="اكتب اسمك هون...">
+  <button onclick="welcomeVisitor()">بلّش رحلتك</button>
+  <div id="welcomeMessage" class="welcome"></div>
 </section>
 
-<section id="main" class="hidden">
-
-<div class="card center">
-<h2 id="hello"></h2>
-<p>اليوم عندك فنجان خاص. اختار فنجانك وشوف الرسائل والرموز الموجودة فيه.</p>
-<button onclick="newCup()">اختار فنجان جديد</button>
-<button class="dark" onclick="randomCup()">فاجئني بفنجان</button>
-</div>
-
-<section class="card hidden" id="reading">
-<div class="center">
-<div style="font-size:55px">☕</div>
-<h2 id="cupTitle"></h2>
-<p id="cupWelcome"></p>
-</div>
-<div class="grid" id="meanings"></div>
-
-<div class="verse">
-فَإِنَّ مَعَ الْعُسْرِ يُسْرًا
-<p style="font-size:15px">سورة الشرح – الآية ٥</p>
-<p style="font-size:17px">خليك قوي، وما تفقد الأمل. ربنا كريم، وبعد كل صعوبة في أمل جديد.</p>
-</div>
+<section class="panel">
+  <h2>اختار فنجانك ☕</h2>
+  <p>كل فنجان إلو قراءة مختلفة، وفيه مواضيع عن الحبّ والشغل والعيلة والمال والأمنيات.</p>
+  <button onclick="showRandomReading()">افتحلي فنجان جديد</button>
+  <button class="secondary" onclick="showNextReading()">الفنجان التالي</button>
+  <div id="reading" class="hidden"></div>
 </section>
 
-<section class="card">
-<h2>💬 احكي معي</h2>
-<p>يا <span class="visitor"></span>، عندك سؤال؟ اكتبلي هون!</p>
-<div class="chat" id="chat">
-<div class="msg bot">أهلا <span class="visitor"></span> ❤️ شو حابب تعرف اليوم؟</div>
-</div>
-<input id="question" placeholder="اكتب سؤالك هون..." onkeydown="if(event.key==='Enter')send()">
-<button onclick="send()">إرسال</button>
+<section class="panel">
+  <h2>اسأل إلياس سبيريت</h2>
+  <p>اكتب سؤالك، ورح نحاول نوجّهك برسالة عامة من النصوص الموجودة بالموقع.</p>
+  <textarea id="question" placeholder="مثلاً: بدي أعرف كيف اتعامل مع موضوع الحب..."></textarea>
+  <button onclick="answerQuestion()">ابعث سؤالك</button>
+  <div id="chatAnswer"></div>
+  <p class="note">المساعد تلقائي وبسيط، وليس ذكاءً اصطناعياً. قد لا يفهم كل الأسئلة.</p>
 </section>
 
-</section>
+<p class="note">
+  قراءة الفنجان للتسلية والتأمّل فقط، وما بتكشف الغيب ولا بتضمن أحداث المستقبل.
+  الغيب عند الله وحده.
+</p>
 
-<div class="card center" style="font-size:12px;color:#b9a98c">
-قراءة الفنجان للتسلية والتأمّل فقط، وما بتكشف الغيب أو بتضمن المستقبل. خليك دايماً صاحب قرارك.
-</div>
+</main>
 
-</div>
-
-<footer>© Elias Spirit</footer>
+<footer>
+  <div class="logo">ELIAS SPIRIT</div>
+  <p>الله يزرع بقلبك راحة، وبطريقك نور وأمل.</p>
+</footer>
 
 <script>
-let visitor="";
-let current=-1;
+const readings = [
 
-const topics=[
 {
-name:"الحب والعلاقات",
-text:[
-"يا رب يكون بقلبك حب وراحة. تذكّر إن العلاقة الحلوة فيها احترام واهتمام متبادل.",
-"يمكن في مشاعر بدها وضوح. ما تخبّي اللي بقلبك، واحكي بصراحة.",
-"القلب أوقات بيتعب من الانتظار. عطِ حالك قيمة وما تنسى راحتك.",
-"البدايات الجديدة ممكن تحمل تجارب حلوة. خليك منفتح بس واعي.",
-"الحب مش بس كلام، الحب أفعال واهتمام وصدق."
-]},
+ title:"فنجان القلب والحنين",
+ intro:"أهلاً فيك بهالفنجان. رسالته الأساسية هي إنّ القلب أوقات بيحمل حكايات أكتر من اللي بيقدر يحكيه. يمكن في مشاعر مخبّاية، ويمكن في موضوع بعده عم ياخد من تفكيرك. خلّينا نتأمّل بالرموز كأنها مرآة لمشاعرك، مش كأنها حكم على مستقبلك.",
+
+ topics:[
+ ["❤️ الحبّ والعاطفة",
+ "بهالفترة يمكن تكون عم تفكّر بمعنى الحب الحقيقي، مش بس بالكلام الحلو أو الاهتمام المؤقّت. العلاقة الصحية بتحتاج احترام ووضوح وراحة، وما لازم تحسّ إنك دايماً مضطر تثبت قيمتك لشخص تاني. إذا في حدا بحياتك، خُد وقتك لتفهم إذا العلاقة عم تعطيك أمان أو عم تتركك بحيرة وتعب. وإذا قلبك بعده ناطر الحب، تذكّر إنّ الوحدة مش دليل إنك ناقص، وإنّ قيمتك ما بتتحدّد بوجود شريك بحياتك."],
+ ["💔 الماضي والشخص السابق",
+ "يمكن في ذكرى قديمة بعدها بترجع على بالك، أو كلام ما قدرت تقوله بوقته. طبيعي تشتاق أوقات، وطبيعي تسأل حالك شو كان ممكن يصير لو الأمور مشيت بطريقة تانية. بس مش كل اشتياق يعني لازم نرجع، ومش كل نهاية معناها إنك خسرت. حاول تشوف التجربة شو علّمتك عن حدودك واحتياجاتك. سامح قلبك على الأشياء اللي ما عرف يعملها وقتها، وخلي الماضي درس مش سجن."],
+ ["💍 الزواج والاستقرار",
+ "الاستقرار مش بس خاتم أو بيت أو صورة حلوة قدّام الناس. الاستقرار الحقيقي إنك تلاقي إنسان بتقدر تحكي معه بصراحة، وتختلف معه من دون خوف، وتتشاركوا المسؤولية. إذا الزواج من أمنياتك، حضّر حالك لعلاقة فيها نضج وتفاهم، وما تستعجل قرار كبير بس لأنك خايف يمرّ الوقت. اختار الشخص اللي بيحترمك بالأيام العادية، مش بس بالمناسبات."],
+ ["💼 الشغل والمال",
+ "يمكن عندك مسؤوليات مادية أو تفكير بخطوة مهنية جديدة. بدل ما تحمل كل شي بقلبك، جرّب تقسّم أهدافك لخطوات صغيرة: شو لازم تدفع؟ شو فيك توفّر؟ وشو المهارة اللي ممكن تطوّرها؟ لا تقيس نجاحك بسرعة غيرك. أوقات التقدّم الحقيقي بيكون هادي وما حدا بينتبه إله إلا بعد فترة. خليك عملي، واسأل عن الفرص، وادرس قراراتك قبل ما تخاطر."],
+ ["🏡 العيلة والأصحاب",
+ "العيلة والأصدقاء ممكن يكونوا مصدر قوّة، بس كمان أوقات بيصير في سوء فهم أو توقعات كبيرة. مش ضروري توافق على كل شي حتى تحافظ على المحبة. فيك تحط حدود بأدب، وتحكي عن اللي بيوجعك من دون تجريح. قرّب من الناس اللي بيسمعوك وبيفرحوا لنجاحك، وخفّف من العلاقات اللي بتخلّيك دايماً تشكّ بنفسك."],
+ ["🌿 رسالة لقلبك",
+ "ما تخلي تأخّر أمنية يسرق منك فرحة اليوم. في أمور بدها وقت، وفي أمور بدها قرار شجاع، وفي أمور لازم نتركها لأنّها ما عادت تشبهنا. خُد نفس، رتّب أفكارك، واطلب من الله الهداية والراحة. مش مطلوب منك تعرف كل الأجوبة هلّق؛ أوقات أول خطوة كافية."]
+ ],
+ verse:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+ reference:"سورة الشرح، الآية 5",
+ explanation:"هيدي الآية بتذكّرنا إنّ الشدّة مش كل الحكاية، وإنّ الأمل والفرج من رحمة الله. خليك صبور، وخد بالأسباب، وما تفقد الرجاء."
+},
+
 {
-name:"الزواج والارتباط",
-text:[
-"إذا الزواج ببالك، خليك صبور واختار الشخص اللي بيحترمك.",
-"الحياة المشتركة بدها تفاهم وصبر وحوار.",
-"ما تستعجل بخطوة كبيرة. خذ وقتك لتعرف شو بدك فعلاً.",
-"كل علاقة إلها ظروفها، والمهم يكون في وضوح وثقة."
-]},
+ title:"فنجان الطريق الجديد",
+ intro:"هالفنجان رمزه الطريق والتغيير. يمكن تكون بمرحلة عم تفكّر فيها ببداية جديدة، أو عم تسأل حالك إذا لازم تضلّ بالمكان اللي تعوّدت عليه. التغيير مش دايماً سهل، بس أوقات بيخلّينا نكتشف قدرات ما كنّا منتبهين إلها.",
+
+ topics:[
+ ["✈️ السفر والتنقّل",
+ "يمكن السفر بالنسبة إلك مش بس تغيير مكان، بل فرصة لتتنفّس وتبعد شوي عن الروتين. إذا عم تفكّر برحلة أو انتقال، حضّر التفاصيل بهدوء: الأوراق، المصاريف، السكن، والهدف من الخطوة. ما تخلي الحماس وحده يقرّر عنك، ولا تخلي الخوف يمنعك من دراسة فرصة ممكن تكون مفيدة. حتى لو ما صار السفر قريباً، فيك تبدأ بتوسيع عالمك بالتعلّم والتعرّف على ناس وتجارب جديدة."],
+ ["💼 العمل والفرص",
+ "يمكن حاسس إنك قادر تعمل أكتر من اللي عم تعمله حالياً. هالإحساس ممكن يكون دعوة لتراجع مهاراتك وتحدّد شو بدك فعلاً. حضّر سيرتك الذاتية، اسأل عن فرص، وتعلّم شي جديد ولو نص ساعة بالنهار. وإذا عندك فكرة مشروع، اكتب تكاليفها ومخاطرها قبل ما تبدأ. النجاح مش ضربة حظ؛ غالباً بيجي من التحضير والاستمرار والتعلّم من الأخطاء."],
+ ["💰 الوضع المادي",
+ "إذا المصاري شاغلة بالك، جرّب تواجه الأرقام بدل ما تتركها تكبر براسك. اكتب دخلك ومصاريفك، حدّد الأولويات، وخفّف النفقات اللي مش ضرورية. لا تقارن وضعك المادي بحياة الناس اللي بتشوفها على الإنترنت. كل شخص عنده ظروفه ومسؤولياته. خطوة صغيرة ومنتظمة بالتوفير أو تسديد الالتزامات ممكن تعطيك إحساس أكبر بالسيطرة."],
+ ["❤️ العلاقات",
+ "البدايات الجديدة ممكن تغيّر طريقة نظرتك للعلاقات. يمكن تحتاج تتعرّف على ناس جدد، أو تعيد ترتيب المسافة بينك وبين أشخاص موجودين بحياتك. خلي باب التواصل مفتوح، بس ما تتنازل عن الاحترام. العلاقة اللي بتناسبك لازم تسمحلك تكون على طبيعتك، مش تخليك تمثّل شخصية تانية حتى ترضي الطرف الآخر."],
+ ["👨‍👩‍👧 العيلة والدعم",
+ "وقت التغيير، دعم العيلة أو شخص مقرّب ممكن يخفّف كتير من التوتر. حاول تشرح خطتك للناس اللي بتثق فيهم، واسمع النصيحة من دون ما تسلّمهم قرارك بالكامل. أنت المسؤول عن حياتك، ومن حقك تختار الطريق اللي بتشوفه مناسب بعد التفكير والاستخارة والاستشارة."],
+ ["🌟 رسالة البداية",
+ "ما تنتظر تكون كل الظروف مثالية لتبلّش. ابدأ بالشي اللي بإيدك اليوم، ولو كان صغير. تعلّم، اسأل، خطّط، وخلّي عندك مرونة إذا تغيّر الطريق. الشجاعة مش إنك ما تخاف؛ الشجاعة إنك تتصرّف بحكمة رغم وجود الخوف."]
+ ],
+ verse:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+ reference:"سورة الطلاق، الآية 3",
+ explanation:"التوكّل مش ترك العمل، بل إنك تعمل اللي عليك وتفوّض أمرك لله بقلب مطمئن."
+},
+
 {
-name:"الشغل والمستقبل",
-text:[
-"يمكن عندك فكرة جديدة للشغل. ادرسها منيح وخد أول خطوة.",
-"التعب اللي عم تحطه اليوم ممكن يساعدك تبني مستقبل أحسن.",
-"ما تخاف تتعلم شي جديد. الخبرة بتجي مع التجربة.",
-"رتّب أهدافك وخلي تركيزك على خطوة وحدة كل مرة."
-]},
+ title:"فنجان الرزق والنجاح",
+ intro:"أهلاً فيك. هالفنجان بيدعوك تتأمّل بعلاقتك مع الرزق والنجاح والتعب. يمكن تكون عم تبذل مجهود كبير وعم تستنى تشوف نتيجة. تذكّر إنّ قيمتك أكبر من راتبك أو منصبك، وإنّ السعي المنظّم والصبر بيساعدوك تبني مستقبل أهدى.",
+
+ topics:[
+ ["💰 المال والرزق",
+ "إذا عندك قلق من المصاريف أو الديون، ما تخلي الخوف يشلّك. بلّش بخطة واضحة، حتى لو بسيطة. رتّب الالتزامات حسب الأولوية، واطلب مساعدة موثوقة إذا احتجت نصيحة مالية. انتبه من الوعود بالربح السريع ومن القرارات اللي ما بتفهم مخاطرها. الرزق مش بس مال؛ كمان صحة وناس طيبين وفرص وقدرة على البدء من جديد."],
+ ["💼 الوظيفة والطموح",
+ "يمكن عندك رغبة تثبت حالك أو تحصل على تقدير أكبر. فكّر شو الشي اللي بيميز شغلك، وشو المهارة اللي إذا طوّرتها بتفتحلك مجال أوسع. اطلب ملاحظات واضحة، وتعلّم كيف تعرض إنجازاتك بثقة ومن دون مبالغة. وإذا بيئة العمل عم تستنزفك، قيّم الخيارات المتاحة قبل اتخاذ قرار مفاجئ."],
+ ["🏢 المشروع الخاص",
+ "إذا عندك فكرة مشروع، لا تكتفي بالحلم. جرّب تدرس مين الزبون، شو المشكلة اللي بتحلّها، قديش التكلفة، وكيف رح توصل للناس. ابدأ بنسخة صغيرة واختبرها قبل ما تحط كل مدّخراتك فيها. الاستشارة من شخص عنده خبرة ممكن توفّر عليك أخطاء كتيرة. خليك متحمّس، بس خلي الحسابات واضحة."],
+ ["❤️ الحبّ والحياة الشخصية",
+ "الانشغال بالشغل والمال ممكن ياخد من وقتك مع الناس اللي بتحبهم. حاول ما تخلي النجاح المهني يكون على حساب راحتك وعلاقاتك. شارك أحبابك وقتك واهتمامك، حتى لو بأشياء بسيطة. الشخص اللي بيحبك بصدق بيقدّر تعبك، بس كمان بيحتاج حضورك واهتمامك."],
+ ["🤝 الأصدقاء والشراكات",
+ "اختار شراكاتك بعناية. الصداقة وحدها مش كافية لنجاح مشروع؛ لازم يكون في وضوح بالمسؤوليات والمال والاتفاقات. اكتبوا التفاصيل واتفقوا من البداية، حتى تحافظوا على العلاقة. وبالحياة اليومية، قرّب من الأشخاص اللي بيشجّعوك تتقدّم من دون ما يستغلّوا طيبتك."],
+ ["🌱 رسالة النجاح",
+ "ما تحكم على نفسك من مرحلة صعبة. النجاح بيتكوّن من قرارات صغيرة: التزام، تعلّم، صبر، ومراجعة للأخطاء. احتفل بالتقدّم حتى لو كان بسيط، واطلب البركة من الله بكل خطوة. لا تخلي الطموح يحوّلك لشخص قاسي على نفسه."]
+ ],
+ verse:"وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى",
+ reference:"سورة الضحى، الآية 5",
+ explanation:"آية فيها رجاء ورحمة. تذكّر إنّ الأمل بالله واسع، وإنّ الرضا نعمة عظيمة، مع الاستمرار بالسعي والعمل."
+},
+
 {
-name:"المصاري والرزقة",
-text:[
-"الرزقة بدها سعي وتخطيط وصبر. انتبه لمصاريفك.",
-"فكر منيح قبل أي قرار مالي كبير.",
-"الفرص بدها استعداد، حضّر حالك وما تستعجل.",
-"البركة مش بس بالمصاري، كمان براحة البال."
-]},
+ title:"فنجان العيلة والصلح",
+ intro:"هالفنجان موضوعه البيت والعيلة والروابط الإنسانية. يمكن في كلام ما انحكى، أو زعل قديم، أو مسؤولية عم تحملها لحالك. العلاقات القريبة بتحتاج محبة، بس كمان بدها حدود واحترام متبادل.",
+
+ topics:[
+ ["🏡 العيلة والبيت",
+ "البيت مش دايماً خالي من الخلافات، حتى بين الناس اللي بيحبوا بعض. إذا في توتر بالعيلة، حاول تختار وقت هادي للحكي، واحكي عن شعورك بدل ما توجّه اتهامات. مش كل مشكلة لازم تنحلّ بيوم واحد. أوقات الاعتذار الصادق أو الاستماع من دون مقاطعة بيكون بداية لتغيير كبير."],
+ ["👩‍❤️‍👨 الزواج والشراكة",
+ "الحياة الزوجية فيها تفاصيل يومية ومسؤوليات، مش بس لحظات رومانسية. التفاهم بيحتاج حوار عن المال والوقت والأولاد والأهل والاحتياجات الشخصية. إذا في خلاف، ركّزوا على المشكلة بدل ما تجرحوا بعض بالكلام. الاحترام وقت الغضب علامة مهمة على نضج العلاقة."],
+ ["💔 الزعل والقطيعة",
+ "إذا في شخص بعيد عنك بسبب خلاف، اسأل حالك إذا المصالحة ممكنة وآمنة للطرفين. مش مطلوب منك تتحمّل الأذى حتى تقول إنك سامحت. فيك تسامح بقلبك وتحافظ على مسافة تحمي راحتك. وإذا أنت غلطت، الاعتراف بالخطأ خطوة شجاعة، بس اترك للطرف الآخر حقه بالوقت والمشاعر."],
+ ["👭 الأصدقاء",
+ "الصديق الحقيقي مش بس اللي بيشاركك الضحك؛ هو كمان اللي بيحترم غيابك وظروفك وبيفرح لنجاحك. راجع علاقاتك من دون قسوة. يمكن في صداقة بحاجة لمحادثة صريحة، ويمكن في علاقة حان وقت تخفّف فيها التوقعات. اختار الرفقة اللي بتزيد حياتك طمأنينة."],
+ ["🧠 راحتك النفسية",
+ "ما تحمل حالك مسؤولية إسعاد كل الناس. أنت كمان إلك حق ترتاح وتقول لا وتطلب المساعدة. خصّص وقت لنفسك، وابتعد شوي عن النقاشات اللي ما إلها نهاية. وإذا الحزن أو الضغط صار أكبر من قدرتك، الحديث مع مختص أو شخص موثوق ممكن يساعدك."],
+ ["🕊️ رسالة التسامح",
+ "التسامح مش ضعف، والحدود مش قسوة. فيك تحب الناس وتتمنى لهم الخير، وبنفس الوقت تحافظ على كرامتك وراحتك. ابدأ بالخطوة اللي بتقدر عليها، واترك الأمور اللي مش بإيدك لله."]
+ ],
+ verse:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",
+ reference:"سورة الزمر، الآية 53",
+ explanation:"رسالة عظيمة بعدم اليأس من رحمة الله. مهما كانت التجربة صعبة، باب التوبة والرجاء والعودة إلى الله مفتوح."
+},
+
 {
-name:"العيلة والبيت",
-text:[
-"كلمة طيبة ممكن تغيّر نهار شخص بتحبه.",
-"حاول تسمع قبل ما تحكم. الحوار بيحل كتير أمور.",
-"حافظ على حدودك وراحتك، حتى مع الناس القريبين.",
-"العيلة سند، والتفاهم بيقوّي الروابط."
-]},
-{
-name:"السفر والتغيير",
-text:[
-"إذا السفر ببالك، حضّر خطواتك وخططك منيح.",
-"التغيير ممكن يكون فرصة، بس بدّه تفكير.",
-"ما تقارن طريقك بطريق غيرك. كل شخص إلو توقيته.",
-"أوقات بداية جديدة بتبلّش بقرار صغير."
-]},
-{
-name:"الأصدقاء والمحيط",
-text:[
-"قرّب من الناس اللي بتحسّك بالأمان.",
-"الصداقة الحقيقية بتبين بالمواقف.",
-"ما تعطي ثقتك بسرعة، وخلي الحكم على الأفعال.",
-"حافظ على طاقتك وما تحمل حالك فوق قدرتك."
-]},
-{
-name:"الأمنيات والأمل",
-text:[
-"الأمنية بدها صبر وسعي. بلّش بخطوة صغيرة.",
-"ما تخلي الخوف يمنعك من تجربة شي جديد.",
-"كل يوم فرصة لتعمل شي أحسن من مبارح.",
-"خلي الأمل بقلبك وخلي العمل بإيديك."
-]}
+ title:"فنجان الأمنيات والصبر",
+ intro:"أهلاً فيك بهالفنجان. موضوعه الأمنيات اللي بعدها ساكنة بقلبك، والأهداف اللي يمكن تأخّرت أو تغيّرت. مش كل تأخير معناه رفض، ومش كل طريق صعب معناه إنك ماشي بالمكان الغلط. أوقات منحتاج نراجع خطتنا ونكمّل بطريقة أهدى.",
+
+ topics:[
+ ["🌙 الأمنية الكبيرة",
+ "فكّر بالأمنية اللي بتتمنّاها من زمان. هل بعدها مناسبة لحياتك اليوم؟ شو الخطوة العملية اللي فيك تعملها تجاهها؟ بدل ما تضلّ تستنى علامة من الخارج، حط موعد صغير للعمل عليها. إذا كانت الأمنية مرتبطة بشخص تاني، تذكّر إنّ مشاعر الناس وقراراتهم إلها حرمتها، وما فينا نتحكّم فيها."],
+ ["❤️ أمنية الحب",
+ "يمكن تتمنّى علاقة مستقرة أو رجعة شخص من الماضي أو بداية جديدة. اسأل حالك شو نوع الحب اللي بيريّحك، وشو الأمور اللي ما بقى بدك تقبل فيها. ما تربط سعادتك برسالة أو اتصال أو قرار من إنسان آخر. الحب الصحي بيكون فيه اختيار متبادل، وصدق، واهتمام واضح."],
+ ["💼 حلم العمل",
+ "إذا عندك حلم مهني، حوّله لخطة فيها مراحل. حدّد المهارات المطلوبة، وتعلّم من مصادر موثوقة، واطلب رأي ناس عندها خبرة. ما تخاف تعدّل هدفك إذا اكتشفت إنّ في طريق أنسب. المرونة مش فشل؛ هي قدرة على التكيّف."],
+ ["💰 الاستقرار المادي",
+ "الأمان المادي أمنية مفهومة، خصوصاً إذا عندك مسؤوليات تجاه عيلتك. اشتغل على عادات مالية صغيرة ومستمرّة، وتجنّب الوعود اللي بتطلب منك تدفع بسرعة أو تخاطر بكل شي. اسأل وتحقّق قبل أي التزام. البركة كمان بتكون بحسن التدبير والقناعة."],
+ ["👨‍👩‍👧 أمنيات العيلة",
+ "يمكن أمنيتك تشوف أهلك مرتاحين أو تحلّ خلاف أو تبني بيت دافي. اعمل اللي بإيدك من محبة واهتمام ومساعدة، بس ما تنسى إنك مش قادر تتحكّم بكل ظروف الحياة. أحياناً وجودك وسؤالك وكلمتك الطيبة بيكونوا دعم كبير."],
+ ["✨ الصبر والأمل",
+ "الصبر مش إنك توقف حياتك وتنتظر. الصبر إنك تكمّل بالسعي من دون ما تخسر إنسانيتك، وإنك تتقبّل إنّ بعض الأجوبة بدها وقت. احتفظ بالأمل، بس اربطه بالعمل والدعاء والقرارات الحكيمة. وكل يوم جديد فرصة لتعمل خطوة أحسن."]
+ ],
+ verse:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+ reference:"سورة الشرح، الآية 6",
+ explanation:"الله يذكّرنا إنّ مع العسر يسراً. خليك متعلّق بالرجاء، واطلب العون من الله، وخد بالأسباب خطوة خطوة."
+}
+
 ];
 
-const symbols=[
-"طير: ممكن يذكّرك بخبر أو رسالة ناطرها.",
-"قلب: رمز للمشاعر والحاجة للوضوح والاهتمام.",
-"مفتاح: بيمثّل فكرة جديدة أو طريقة لحل مشكلة.",
-"باب: رمز لبداية أو احتمال جديد.",
-"شجرة: بتذكّرك بالنمو والصبر والاهتمام بالأساس.",
-"نجمة: رمز للأمل والتركيز على أهدافك.",
-"طريق: بيمثّل خيارات وخطوات جديدة بحياتك.",
-"قمر: دعوة للهدوء والتفكير براحة.",
-"موجة: الحياة فيها تغييرات، والمرونة بتساعدك.",
-"سُلّم: التقدّم بيجي درجة درجة."
-];
+let currentIndex = -1;
 
-const openings=[
-"أهلا فيك يا NAME، نوّرت عالم Elias Spirit!",
-"يا NAME، هالفنجان إلك. خلّينا نقرأ رموزه سوا.",
-"منوّر يا NAME! خد نفس وخلّينا نبلّش.",
-"يسعد هالطلة يا NAME. عندنا فنجان جديد إلك.",
-"أهلا وسهلا يا NAME، اليوم خلّينا نتأمّل بهالرموز."
-];
-
-const endings=[
-"خد من هالكلام الشي اللي بيفيدك، وخلي الباقي للتأمّل.",
-"تذكّر إنك إنت صاحب القرار بحياتك.",
-"ما تستعجل، وكل خطوة صغيرة إلها قيمتها.",
-"خليك قريب من الأمل، واشتغل على اللي بإيدك.",
-"راحة بالك مهمة، وما تنساها وسط كل المسؤوليات."
-];
-
-const cups=Array.from({length:200},(_,i)=>({
-number:i+1,
-topic:topics[(i*7+Math.floor(i/4))%topics.length],
-symbol:symbols[(i*3+Math.floor(i/6))%symbols.length],
-opening:openings[i%openings.length],
-ending:endings[(i*3)%endings.length],
-textIndex:(i*5+Math.floor(i/3))%5
-}));
-
-function start(){
- let n=document.getElementById("name").value.trim();
- if(!n){alert("اكتب اسمك بالأول ❤️");return}
- visitor=n.replace(/[<>]/g,"").slice(0,32);
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("main").classList.remove("hidden");
- document.getElementById("hello").textContent="أهلا وسهلا فيك يا "+visitor+" ❤️";
- document.querySelectorAll(".visitor").forEach(e=>e.textContent=visitor);
- randomCup();
+function welcomeVisitor(){
+ const name = document.getElementById('visitorName').value.trim();
+ const output = document.getElementById('welcomeMessage');
+ if(!name){
+   output.textContent = "يا ريت تكتب اسمك بالأول، كرمال نرحّب فيك.";
+   return;
+ }
+ output.textContent = "أهلاً وسهلاً فيك يا " + name + "، نوّرت عالم إلياس سبيريت. ❤️";
 }
 
-function showCup(i){
- current=i;
- let c=cups[i];
- document.getElementById("reading").classList.remove("hidden");
- document.getElementById("cupTitle").textContent="الفنجان رقم "+c.number;
- document.getElementById("cupWelcome").textContent=c.opening.replace("NAME",visitor);
-
- let html="";
- html+=makeCard("رمز الفنجان",c.symbol);
- html+=makeCard(c.topic.name,c.topic.text[c.textIndex]);
- html+=makeCard("رسالة إلك",c.topic.text[(c.textIndex+1)%5]);
- html+=makeCard("نصيحة صغيرة",c.topic.text[(c.textIndex+2)%5]);
- html+=makeCard("كلمة أخيرة",c.ending);
- document.getElementById("meanings").innerHTML=html;
- document.getElementById("reading").scrollIntoView({behavior:"smooth"});
+function showRandomReading(){
+ let next = Math.floor(Math.random()*readings.length);
+ if(readings.length > 1 && next === currentIndex){
+   next = (next+1)%readings.length;
+ }
+ currentIndex = next;
+ renderReading();
 }
 
-function makeCard(title,text){
- return `<div class="meaning"><h3>${title}</h3><p>${text}</p></div>`;
-}
-function randomCup(){
- let i;
- do{i=Math.floor(Math.random()*cups.length)}while(i===current);
- showCup(i);
-}
-function newCup(){randomCup()}
-
-function send(){
- let input=document.getElementById("question");
- let q=input.value.trim();
- if(!q)return;
- addMessage(q,"user");
- input.value="";
- let answer=reply(q);
- setTimeout(()=>addMessage(answer,"bot"),350);
-}
-function addMessage(text,type){
- let d=document.createElement("div");
- d.className="msg "+type;
- d.textContent=text;
- let chat=document.getElementById("chat");
- chat.appendChild(d);
- chat.scrollTop=chat.scrollHeight;
+function showNextReading(){
+ currentIndex = (currentIndex+1)%readings.length;
+ renderReading();
 }
 
-function reply(q){
- let s=q.toLowerCase();
- let answer="خلّينا نفكّر بالموضوع بهدوء يا "+visitor+". شو أكتر شي شاغل بالك؟ خليك متفائل وخد قراراتك على أساس معلومات واضحة.";
- if(/حب|حبيب|حبيبة|عاطف|زواج|خطبة|يرجع|رجع|علاقة/.test(s)){
- answer="يا "+visitor+" ❤️ بموضوع الحب، الأهم يكون في احترام وصدق واهتمام متبادل. إذا في شخص ببالك، الحوار الواضح أحسن من التخمين. ما فينا نعرف أكيد شو بقلب شخص تاني.";
+function renderReading(){
+ const data = readings[currentIndex];
+ const container = document.getElementById('reading');
+ container.classList.remove('hidden');
+ container.replaceChildren();
+
+ const number = document.createElement('div');
+ number.className='cup-number';
+ number.textContent='الفنجان رقم '+(currentIndex+1);
+ container.appendChild(number);
+
+ const title=document.createElement('h2');
+ title.className='reading-title';
+ title.textContent=data.title;
+ container.appendChild(title);
+
+ const intro=document.createElement('p');
+ intro.className='reading-intro';
+ intro.textContent=data.intro;
+ container.appendChild(intro);
+
+ data.topics.forEach(topic=>{
+   const section=document.createElement('section');
+   section.className='topic';
+   const heading=document.createElement('h3');
+   heading.textContent=topic[0];
+   const paragraph=document.createElement('p');
+   paragraph.textContent=topic[1];
+   section.append(heading,paragraph);
+   container.appendChild(section);
+ });
+
+ const verse=document.createElement('div');
+ verse.className='verse';
+
+ const label=document.createElement('h3');
+ label.textContent='رسالة من القرآن الكريم';
+
+ const words=document.createElement('div');
+ words.className='arabic';
+ words.textContent='﴿ '+data.verse+' ﴾';
+
+ const reference=document.createElement('small');
+ reference.textContent=data.reference;
+
+ const explanation=document.createElement('p');
+ explanation.textContent=data.explanation;
+
+ verse.append(label,words,reference,explanation);
+ container.appendChild(verse);
+
+ const topButton=document.createElement('button');
+ topButton.textContent='اقرأ فنجاناً آخر';
+ topButton.onclick=showNextReading;
+ container.appendChild(topButton);
+}
+
+function answerQuestion(){
+ const question=document.getElementById('question').value.trim();
+ const answer=document.getElementById('chatAnswer');
+ if(!question){
+   answer.textContent='اكتب سؤالك بالأول، وأنا هون حتى ساعدك برسالة لطيفة.';
+   return;
  }
- else if(/شغل|وظيف|عمل|مهنة|مشروع|مدير|دراسة|جامعة/.test(s)){
- answer="يا "+visitor+"، بالشغل والدراسة ركّز على أهدافك وخد كل خطوة بوقتها. إذا عندك فرصة جديدة، ادرس تفاصيلها قبل ما تقرر.";
+ const q=question.toLowerCase();
+ let message='يمكن سؤالك بحاجة لتفكير أعمق. خُد وقتك، وما تستعجل بأي قرار مهم. تذكّر إنّك بتستحق الاحترام والراحة، وإنّ الدعاء والأخذ بالأسباب بيساعدوك تمشي بخطوات أوضح.';
+
+ if(/حب|حبيب|حبيبة|عشق|عاطف|زواج|ارتباط/.test(q)){
+   message='بموضوع الحب، حاول تميّز بين الكلام والأفعال. العلاقة الصحية فيها وضوح واحترام واهتمام متبادل. ما تستعجل، وما تتنازل عن كرامتك كرمال ترضي حدا.';
+ }else if(/رجوع|رجع|السابق|الاكس|انفصال|فراق/.test(q)){
+   message='بالنسبة للماضي، اسأل حالك إذا المشكلة اللي سبّبت البعد تغيّرت فعلاً. الاشتياق شعور طبيعي، بس القرار بدّه تفكير وحدود واضحة واحترام للطرفين.';
+ }else if(/مال|مصاري|رزق|فلوس|دين/.test(q)){
+   message='بالمال، حاول ترتّب أولوياتك وتكتب دخلك ومصاريفك. تجنّب الوعود بالربح السريع، وخد قراراتك بعد ما تفهم المخاطر.';
+ }else if(/شغل|عمل|وظيف|مشروع|مهنة/.test(q)){
+   message='بالشغل، ركّز على مهارة جديدة وخطوة عملية صغيرة. اسأل عن الفرص، حضّر حالك، وما تخلي الخوف يمنعك من التطوّر.';
+ }else if(/سفر|هجرة|طريق|انتقال/.test(q)){
+   message='إذا عم تفكّر بالسفر أو الانتقال، ادرس الأوراق والتكاليف والهدف من الخطوة. الحماس مهم، والتحضير مهم كمان.';
+ }else if(/عيلة|اهل|أهل|أم|اب|أب|أخ|اخت|أخت/.test(q)){
+   message='بالعيلة، جرّب الحوار الهادي والحدود الواضحة. المحبة ما بتعني إنك تتحمّل كل شي وحدك.';
+ }else if(/حزن|تعب|خوف|قلق|ضيق/.test(q)){
+   message='بعرف إنّ القلق والتعب مش سهلين. خُد نفس، احكي مع شخص بتثق فيه، واطلب مساعدة مختص إذا الضغط عم يأثر على حياتك. ما لازم تواجه كل شي وحدك.';
  }
- else if(/مال|مصاري|فلوس|رزق|دين|ديون/.test(s)){
- answer="يا "+visitor+"، بموضوع المصاري، التخطيط مهم كتير. راجع مصاريفك وخلي أي قرار مالي مبني على معلومات موثوقة، مش على التوقعات.";
- }
- else if(/عيلة|أهل|بيت|أم|أب|أخ|أخت/.test(s)){
- answer="يا "+visitor+"، بالعيلة الحوار والاحترام بيفرقوا. عبّر عن مشاعرك بهدوء وحافظ على حدودك وراحتك.";
- }
- else if(/سفر|هجرة|بلد|انتقال/.test(s)){
- answer="يا "+visitor+"، إذا السفر ببالك، حضّر أوراقك وخطتك وميزانيتك. المعلومات الموثوقة بتساعدك تختار الطريق الأنسب.";
- }
- else if(/صحة|مرض|وجع|دواء|طبيب/.test(s)){
- answer="يا "+visitor+"، صحتك أهم شي. قراءة الفنجان ما بتشخّص ولا بتتنبأ بالصحة. الأفضل تستشير طبيب إذا عندك قلق أو أعراض.";
- }
- else if(/مستقبل|بكرا|الأيام|قدام|شو ناطرني/.test(s)){
- answer="يا "+visitor+"، المستقبل ما حدا بيعرفه أكيد. بس فيك تجهّز حالك إله بخطوات صغيرة، وتختار كل يوم الشي اللي بيقرّبك من أهدافك.";
- }
- return answer;
+
+ answer.textContent=message;
 }
 </script>
 </body>
