@@ -1,387 +1,626 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elias Spirit | قراءة الفنجان</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090704">
+<title>Elias Spirit – قراءة الفنجان</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --gold:#d8b46a;
-  --gold-light:#f3dda5;
-  --black:#090909;
-  --panel:#15130f;
-  --muted:#c0b7a5;
+:root{
+ --gold:#d8ad61;
+ --gold2:#f4d99e;
+ --bg:#090805;
+ --panel:#17130d;
+ --text:#f6eddb;
+ --muted:#c5b99f;
+ --line:#72552a;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--black);color:#f7f0e4;
-  font-family:'Cairo',sans-serif;line-height:2;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Cairo',sans-serif;line-height:1.9;
 }
-header{
-  min-height:570px;
-  background:
-  linear-gradient(180deg,rgba(0,0,0,.35),#090909 100%),
-  url('hero.jpg') center 43%/cover;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:45px 20px;
+body.ar{font-family:'Cairo',sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.topbar{
+ position:sticky;top:0;z-index:10;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:12px 5%;
+ background:rgba(8,7,5,.96);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(10px);
 }
-.hero-content{max-width:850px}
-.logo{color:var(--gold-light);font-family:'Amiri',serif;font-size:25px}
+.brand{
+ font-family:'Cormorant Garamond',serif;
+ color:var(--gold2);font-size:27px;font-weight:700;
+ letter-spacing:1px;
+}
+.brand small{display:block;font:12px 'Cairo';color:var(--muted)}
+.nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--gold2);font-size:14px}
+.lang{
+ background:#211a0d;border:1px solid var(--gold);
+ color:var(--gold2);padding:8px 15px;border-radius:8px;
+}
+.hero{
+ min-height:490px;padding:65px 7%;
+ display:flex;align-items:center;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),
+ url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85') center/cover;
+ border-bottom:1px solid var(--line);
+}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:13px}
 h1{
-  font-family:'Amiri',serif;color:var(--gold-light);
-  font-size:clamp(42px,8vw,76px);margin:12px 0;
-  text-shadow:0 3px 25px #000;
+ color:var(--gold2);font:700 clamp(42px,7vw,72px) 'Cormorant Garamond',serif;
+ margin:8px 0;
 }
-.hero-content p{font-size:18px;color:#eee2c9}
-.gold-line{width:100px;height:2px;background:var(--gold);margin:22px auto}
-main{max-width:1000px;margin:auto;padding:25px 18px 70px}
+.hero h2{font:700 29px 'Amiri';color:var(--gold2);margin:0}
+.hero p{font-size:17px;color:#eee2cb}
+.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px 0}
+main{max-width:1250px;margin:auto;padding:30px 20px 70px}
 .panel{
-  background:linear-gradient(145deg,#191711,#100f0d);
-  border:1px solid #6f572d;border-radius:18px;
-  padding:25px;margin:22px 0;box-shadow:0 12px 40px #0008;
+ background:linear-gradient(145deg,#1d180f,#100e09);
+ border:1px solid var(--line);border-radius:16px;
+ padding:25px;margin:24px 0;
+ box-shadow:0 12px 35px #0008;
 }
-h2,h3{font-family:'Amiri',serif;color:var(--gold-light)}
-h2{font-size:32px;margin-top:0}
-h3{font-size:25px;margin-bottom:8px}
-label{display:block;color:var(--gold-light);margin-bottom:8px}
+h2.section-title{
+ color:var(--gold2);font:700 34px 'Amiri';
+ text-align:center;margin:0 0 8px;
+}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 25px}
+label{display:block;color:var(--gold2);margin:8px 0}
 input,textarea{
-  width:100%;padding:14px 16px;border-radius:10px;
-  border:1px solid #70582e;background:#090909;color:white;
-  font:inherit;font-size:16px;outline:none;
+ width:100%;padding:13px 15px;border-radius:8px;
+ border:1px solid #70552e;background:#0a0906;color:white;
+ outline:none;
 }
-textarea{min-height:90px;resize:vertical}
-button{
-  background:linear-gradient(135deg,#f0d28e,#b58a42);
-  color:#17120a;border:0;border-radius:10px;
-  padding:13px 24px;font:700 16px 'Cairo';
-  cursor:pointer;margin-top:12px;
+textarea{min-height:110px;resize:vertical}
+.gold-btn{
+ background:linear-gradient(130deg,#f3d28d,#b17e31);
+ color:#1b1307;border:0;border-radius:9px;
+ padding:12px 22px;font-weight:800;
+ box-shadow:0 5px 16px #0005;
 }
-button:hover{filter:brightness(1.12)}
-button.secondary{
-  background:#242018;color:var(--gold-light);
-  border:1px solid #806638;margin:5px;
+.gold-btn:hover{filter:brightness(1.12)}
+.secondary{
+ background:#211a0e;color:var(--gold2);
+ border:1px solid var(--gold);border-radius:8px;padding:10px 18px;
 }
-.welcome{text-align:center;color:var(--gold-light);font-size:20px}
-.cup-number{color:var(--gold);font-size:14px}
-.reading-title{text-align:center;font-size:34px}
-.reading-intro{
-  background:#211c12;border-right:3px solid var(--gold);
-  padding:18px;border-radius:8px;color:#f5e5c4;
+.welcome{
+ color:var(--gold2);font-size:20px;margin-top:12px;
 }
+.cup-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.cup-card{
+ overflow:hidden;background:#100e09;border:1px solid #594323;
+ border-radius:12px;text-align:center;cursor:pointer;
+ transition:.25s;
+}
+.cup-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.cup-card img{
+ width:100%;height:190px;object-fit:cover;display:block;
+}
+.cup-card h3{color:var(--gold2);margin:9px 5px 0;font-size:17px}
+.cup-card p{color:var(--muted);font-size:13px;margin:0 8px 12px}
+.reading{display:none}
+.reading-head{text-align:center}
+.reading-head h2{color:var(--gold2);font:700 36px 'Amiri'}
+.reading-image{
+ width:100%;max-height:430px;object-fit:cover;
+ border-radius:12px;border:1px solid var(--gold);
+ margin:10px 0 20px;
+}
+.intro{
+ background:#241c10;border-right:3px solid var(--gold);
+ padding:17px;border-radius:8px;color:#f5e7c9;
+}
+body:not(.ar) .intro{border-right:0;border-left:3px solid var(--gold)}
 .topic{
-  border-bottom:1px solid #554528;padding:18px 0;
+ padding:16px 0;border-bottom:1px solid #47371e;
 }
-.topic:last-child{border:0}
-.topic p{margin:8px 0;color:#e5ddcf}
+.topic h3{color:var(--gold2);font-size:21px;margin:0 0 5px}
+.topic p{margin:0;color:#e5ddce;white-space:pre-line}
 .verse{
-  margin-top:25px;padding:24px;text-align:center;
-  border:1px solid #94733d;border-radius:14px;
-  background:radial-gradient(ellipse,#292012,#100e0b);
+ margin-top:25px;text-align:center;padding:25px;
+ border:1px solid var(--gold);border-radius:13px;
+ background:radial-gradient(ellipse,#302313,#100d08);
 }
+.verse h3{color:var(--gold2);font:700 25px 'Amiri'}
 .verse .arabic{
-  font-family:'Amiri',serif;font-size:30px;
-  color:#f2d89e;line-height:1.9;
+ font:700 32px 'Amiri';color:#f5d89c;line-height:2;
+ direction:rtl;
 }
-.verse small{color:var(--gold);display:block;margin-top:10px}
-.note{font-size:13px;color:#a9a092;text-align:center}
-.hidden{display:none}
-footer{text-align:center;padding:35px;color:#a99b80;border-top:1px solid #44351f}
-#chatAnswer{color:#f0dfbd;margin-top:15px;white-space:pre-line}
-@media(max-width:600px){
- header{min-height:460px}
- .panel{padding:18px}
- h2{font-size:27px}
- .reading-title{font-size:29px}
+.verse .translation{color:#e6d4ad}
+.verse small{color:var(--gold);display:block;margin:8px}
+.actions{text-align:center;margin-top:20px}
+.chat-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.chat-answer{color:var(--gold2);margin-top:15px;white-space:pre-line}
+.disclaimer{text-align:center;color:#9e927c;font-size:12px;margin:30px auto}
+footer{
+ border-top:1px solid var(--line);padding:30px 15px;
+ text-align:center;color:var(--muted);
+}
+footer strong{color:var(--gold2)}
+.hidden{display:none!important}
+body.ar{direction:rtl}
+body.ar .topbar{direction:rtl}
+body.ar .hero{direction:rtl}
+body.ar .intro{border-right:3px solid var(--gold);border-left:0}
+body.ar .topic{text-align:right}
+body.ar .chat-answer{text-align:right}
+@media(max-width:850px){
+ .cup-grid{grid-template-columns:repeat(2,1fr)}
+ .nav{display:none}
+ .chat-grid{grid-template-columns:1fr}
+ .hero{min-height:430px;padding:40px 6%}
+}
+@media(max-width:480px){
+ .cup-grid{gap:10px}
+ .cup-card img{height:135px}
+ .cup-card h3{font-size:15px}
+ .panel{padding:17px}
+ .hero p{font-size:15px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="hero-content">
-    <div class="logo">✦ ELIAS SPIRIT ✦</div>
-    <h1>قراءة الفنجان</h1>
-    <div class="gold-line"></div>
-    <p>لحظة هدوء، تأمّل، ورسالة أمل من قلب الفنجان</p>
-    <p>أهلاً وسهلاً في عالم إلياس سبيريت</p>
-  </div>
+<nav class="topbar">
+ <div class="brand">☾ Elias Spirit
+  <small id="brandSub">Dein Weg zu Klarheit & Hoffnung</small>
+ </div>
+ <div class="nav">
+  <a href="#start" data-de="Startseite" data-ar="الرئيسية">Startseite</a>
+  <a href="#about" data-de="Über uns" data-ar="عنّا">Über uns</a>
+  <a href="#cups" data-de="Lesungen" data-ar="الفناجين">Lesungen</a>
+  <a href="#chat" data-de="Chat" data-ar="اسألنا">Chat</a>
+ </div>
+ <button class="lang" onclick="toggleLanguage()" id="languageButton">🇱🇧 عربي</button>
+</nav>
+
+<header class="hero" id="start">
+ <div class="hero-content">
+  <div class="eyebrow">✦ ELIAS SPIRIT ✦</div>
+  <h1 id="heroTitle">Willkommen bei Elias Spirit</h1>
+  <h2 id="heroArabic">أهلاً وسهلاً في عالم إلياس سبيريت</h2>
+  <div class="goldline"></div>
+  <p id="heroText">Eine Tasse Kaffee, eine Botschaft vom Herzen und ein Licht auf deinem Weg.</p>
+  <p id="heroSub">Nimm dir einen Moment Ruhe und entdecke deine persönliche Lesung.</p>
+ </div>
 </header>
 
 <main>
 
-<section class="panel">
-  <h2>أهلاً فيك من القلب ✨</h2>
-  <p>قبل ما نبلّش، خبرنا شو اسمك. خلّينا نرحّب فيك بطريقة خاصة.</p>
-  <label for="visitorName">اسمك</label>
-  <input id="visitorName" type="text" maxlength="40" placeholder="اكتب اسمك هون...">
-  <button onclick="welcomeVisitor()">بلّش رحلتك</button>
-  <div id="welcomeMessage" class="welcome"></div>
+<section class="panel" id="about">
+ <h2 class="section-title" data-de="Schön, dass du hier bist" data-ar="أهلاً وسهلاً فيك">Schön, dass du hier bist</h2>
+ <p id="nameIntro">Gib deinen Namen ein, damit wir dich persönlich begrüßen können.</p>
+ <label id="nameLabel" for="visitorName">Dein Name</label>
+ <input id="visitorName" maxlength="40" placeholder="Dein Name...">
+ <button class="gold-btn" onclick="welcomeVisitor()" id="welcomeButton">Willkommen heißen</button>
+ <div class="welcome" id="welcomeMessage" aria-live="polite"></div>
 </section>
 
-<section class="panel">
-  <h2>اختار فنجانك ☕</h2>
-  <p>كل فنجان إلو قراءة مختلفة، وفيه مواضيع عن الحبّ والشغل والعيلة والمال والأمنيات.</p>
-  <button onclick="showRandomReading()">افتحلي فنجان جديد</button>
-  <button class="secondary" onclick="showNextReading()">الفنجان التالي</button>
-  <div id="reading" class="hidden"></div>
+<section id="cups">
+ <h2 class="section-title" data-de="Wähle deine Tasse" data-ar="اختار فنجانك">Wähle deine Tasse</h2>
+ <p class="subtitle" id="cupSubtitle">Jede Tasse hat eine eigene Geschichte und eine besondere Botschaft.</p>
+ <div class="cup-grid" id="cupGrid"></div>
 </section>
 
-<section class="panel">
-  <h2>اسأل إلياس سبيريت</h2>
-  <p>اكتب سؤالك، ورح نحاول نوجّهك برسالة عامة من النصوص الموجودة بالموقع.</p>
-  <textarea id="question" placeholder="مثلاً: بدي أعرف كيف اتعامل مع موضوع الحب..."></textarea>
-  <button onclick="answerQuestion()">ابعث سؤالك</button>
-  <div id="chatAnswer"></div>
-  <p class="note">المساعد تلقائي وبسيط، وليس ذكاءً اصطناعياً. قد لا يفهم كل الأسئلة.</p>
+<section class="panel reading" id="reading" aria-live="polite">
+ <div class="reading-head">
+  <div class="eyebrow" id="readingNumber">DEINE PERSÖNLICHE LESUNG</div>
+  <h2 id="readingTitle"></h2>
+ </div>
+ <img class="reading-image" id="readingImage" alt="Kaffeetasse mit Kaffeesatz">
+ <p class="intro" id="readingIntro"></p>
+ <div id="readingTopics"></div>
+ <div class="verse">
+  <h3 id="verseHeading">Eine Botschaft aus dem Qur'an</h3>
+  <div class="arabic" id="verseArabic"></div>
+  <small id="verseReference"></small>
+  <p class="translation" id="verseTranslation"></p>
+  <p id="verseMeaning"></p>
+ </div>
+ <div class="actions">
+  <button class="gold-btn" onclick="nextReading()" id="nextButton">Eine andere Tasse wählen</button>
+  <button class="secondary" onclick="backToCups()" id="backButton">Zurück zu den Tassen</button>
+ </div>
 </section>
 
-<p class="note">
-  قراءة الفنجان للتسلية والتأمّل فقط، وما بتكشف الغيب ولا بتضمن أحداث المستقبل.
-  الغيب عند الله وحده.
+<section class="chat-grid" id="chat">
+ <div class="panel">
+  <h2 class="section-title" id="chatTitle">Frage Elias Spirit</h2>
+  <p id="chatIntro">Schreibe deine Frage. Du bekommst eine vorbereitete, hilfreiche Antwort.</p>
+  <textarea id="question" placeholder="Deine Frage hier eingeben..."></textarea>
+  <button class="gold-btn" onclick="answerQuestion()" id="sendButton">Frage senden</button>
+  <div class="chat-answer" id="chatAnswer" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <h2 class="section-title" id="hopeTitle">Eine Botschaft der Hoffnung</h2>
+  <div class="verse">
+   <div class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+   <small>سورة الشرح، الآية ٥</small>
+   <p id="hopeTranslation">Mit der Schwierigkeit kommt gewiss Erleichterung.</p>
+  </div>
+  <p id="hopeText">Verliere nicht die Hoffnung. Bitte Allah um Hilfe und gehe deinen Weg Schritt für Schritt.</p>
+ </div>
+</section>
+
+<p class="disclaimer" id="disclaimer">
+ Hinweis: Die Kaffeelesung dient der Unterhaltung und Selbstreflexion. Sie ist keine sichere Vorhersage. Das Verborgene kennt allein Allah.
 </p>
 
 </main>
 
 <footer>
-  <div class="logo">ELIAS SPIRIT</div>
-  <p>الله يزرع بقلبك راحة، وبطريقك نور وأمل.</p>
+ <strong>☾ ELIAS SPIRIT</strong>
+ <p id="footerText">Glaube · Hoffnung · Frieden · Licht</p>
 </footer>
 
 <script>
-const readings = [
-
+const cups = [
 {
- title:"فنجان القلب والحنين",
- intro:"أهلاً فيك بهالفنجان. رسالته الأساسية هي إنّ القلب أوقات بيحمل حكايات أكتر من اللي بيقدر يحكيه. يمكن في مشاعر مخبّاية، ويمكن في موضوع بعده عم ياخد من تفكيرك. خلّينا نتأمّل بالرموز كأنها مرآة لمشاعرك، مش كأنها حكم على مستقبلك.",
-
+ id:1,
+ de:"Liebe & Beziehung", ar:"الحبّ والعلاقات",
+ shortDe:"Was sagt dein Herz?", shortAr:"شو بيقول قلبك؟",
+ image:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Diese Tasse lädt dich ein, auf dein Herz zu hören. Vielleicht gibt es Gefühle, die du lange zurückgehalten hast, oder Fragen über eine Beziehung, die dich beschäftigen. Nimm diese Lesung als Anlass, deine Wünsche und Grenzen besser kennenzulernen. Sie sagt nicht voraus, was ein anderer Mensch tun wird.",
+ ar:"هالفنجان بيدعوك تسمع لقلبك. يمكن في مشاعر مخبّاية من زمان، أو أسئلة عن علاقة بعدها شاغلة بالك. خُد هالقراءة كفرصة تفهم شو بدّك وشو حدودك. هي مش تنبؤ بتصرّفات شخص تاني."
+ },
  topics:[
- ["❤️ الحبّ والعاطفة",
- "بهالفترة يمكن تكون عم تفكّر بمعنى الحب الحقيقي، مش بس بالكلام الحلو أو الاهتمام المؤقّت. العلاقة الصحية بتحتاج احترام ووضوح وراحة، وما لازم تحسّ إنك دايماً مضطر تثبت قيمتك لشخص تاني. إذا في حدا بحياتك، خُد وقتك لتفهم إذا العلاقة عم تعطيك أمان أو عم تتركك بحيرة وتعب. وإذا قلبك بعده ناطر الحب، تذكّر إنّ الوحدة مش دليل إنك ناقص، وإنّ قيمتك ما بتتحدّد بوجود شريك بحياتك."],
- ["💔 الماضي والشخص السابق",
- "يمكن في ذكرى قديمة بعدها بترجع على بالك، أو كلام ما قدرت تقوله بوقته. طبيعي تشتاق أوقات، وطبيعي تسأل حالك شو كان ممكن يصير لو الأمور مشيت بطريقة تانية. بس مش كل اشتياق يعني لازم نرجع، ومش كل نهاية معناها إنك خسرت. حاول تشوف التجربة شو علّمتك عن حدودك واحتياجاتك. سامح قلبك على الأشياء اللي ما عرف يعملها وقتها، وخلي الماضي درس مش سجن."],
- ["💍 الزواج والاستقرار",
- "الاستقرار مش بس خاتم أو بيت أو صورة حلوة قدّام الناس. الاستقرار الحقيقي إنك تلاقي إنسان بتقدر تحكي معه بصراحة، وتختلف معه من دون خوف، وتتشاركوا المسؤولية. إذا الزواج من أمنياتك، حضّر حالك لعلاقة فيها نضج وتفاهم، وما تستعجل قرار كبير بس لأنك خايف يمرّ الوقت. اختار الشخص اللي بيحترمك بالأيام العادية، مش بس بالمناسبات."],
- ["💼 الشغل والمال",
- "يمكن عندك مسؤوليات مادية أو تفكير بخطوة مهنية جديدة. بدل ما تحمل كل شي بقلبك، جرّب تقسّم أهدافك لخطوات صغيرة: شو لازم تدفع؟ شو فيك توفّر؟ وشو المهارة اللي ممكن تطوّرها؟ لا تقيس نجاحك بسرعة غيرك. أوقات التقدّم الحقيقي بيكون هادي وما حدا بينتبه إله إلا بعد فترة. خليك عملي، واسأل عن الفرص، وادرس قراراتك قبل ما تخاطر."],
- ["🏡 العيلة والأصحاب",
- "العيلة والأصدقاء ممكن يكونوا مصدر قوّة، بس كمان أوقات بيصير في سوء فهم أو توقعات كبيرة. مش ضروري توافق على كل شي حتى تحافظ على المحبة. فيك تحط حدود بأدب، وتحكي عن اللي بيوجعك من دون تجريح. قرّب من الناس اللي بيسمعوك وبيفرحوا لنجاحك، وخفّف من العلاقات اللي بتخلّيك دايماً تشكّ بنفسك."],
- ["🌿 رسالة لقلبك",
- "ما تخلي تأخّر أمنية يسرق منك فرحة اليوم. في أمور بدها وقت، وفي أمور بدها قرار شجاع، وفي أمور لازم نتركها لأنّها ما عادت تشبهنا. خُد نفس، رتّب أفكارك، واطلب من الله الهداية والراحة. مش مطلوب منك تعرف كل الأجوبة هلّق؛ أوقات أول خطوة كافية."]
+ ["❤️ Liebe und Gefühle","In einer Beziehung zählen nicht nur schöne Worte, sondern vor allem verlässliche Taten. Frage dich, ob du dich gesehen, respektiert und sicher fühlst. Wenn du jemanden liebst, darfst du deine Bedürfnisse offen aussprechen. Du musst nicht ständig um Aufmerksamkeit kämpfen. Eine gesunde Liebe lässt beiden Menschen Raum, sie selbst zu sein.",
+ "بالحبّ مش بس الكلام الحلو مهم، الأفعال كمان. اسأل حالك إذا بتحسّ إنك مفهوم ومحترم ومرتاح. إذا بتحبّ حدا، فيك تحكي عن احتياجاتك بصراحة. ما لازم تضلّ تركض ورا الاهتمام. الحبّ الصحي بيعطي كل شخص مساحة يكون على طبيعته."],
+ ["💔 Vergangene Beziehung","Erinnerungen können wiederkommen, besonders wenn etwas ungeklärt geblieben ist. Vermisse nicht nur die schönen Augenblicke, sondern erinnere dich auch daran, warum die Beziehung schwierig war. Eine Rückkehr ist nicht automatisch eine Lösung. Entscheidend wären ehrliche Gespräche, Veränderung und gegenseitiger Respekt.",
+ "الذكريات ممكن ترجع، خصوصاً إذا في كلام ما انحكى. ما تتذكّر بس اللحظات الحلوة؛ تذكّر كمان ليش العلاقة كانت صعبة. الرجعة مش دايماً حلّ. المهم يكون في حكي صريح وتغيير واحترام من الطرفين."],
+ ["💍 Ehe und Zukunft","Eine stabile Partnerschaft entsteht durch Geduld, Vertrauen und gemeinsame Entscheidungen. Wenn du dir eine Ehe wünschst, achte darauf, dass ihr über Verantwortung, Geld, Familie und Lebensziele sprechen könnt. Lass dich nicht unter Druck setzen. Eine wichtige Entscheidung verdient Ruhe und sorgfältige Überlegung.",
+ "العلاقة المستقرّة بدها صبر وثقة وقرارات مشتركة. إذا بتتمنّى الزواج، مهم تقدروا تحكوا عن المسؤولية والمصاري والعيلة وأهداف الحياة. ما تخلي حدا يضغط عليك. القرار الكبير بدّه هدوء وتفكير."],
+ ["🌿 Selbstwert und Grenzen","Dein Wert hängt nicht davon ab, ob jemand dich auswählt oder bei dir bleibt. Du darfst Nein sagen, du darfst Zeit brauchen und du darfst Respekt erwarten. Wenn eine Beziehung dich dauerhaft klein macht, nimm deine Gefühle ernst und suche Unterstützung bei Menschen, denen du vertraust.",
+ "قيمتك مش مرتبطة إذا حدا اختارك أو ضلّ معك. من حقك تقول لا، ومن حقك تاخد وقتك وتطلب الاحترام. إذا العلاقة عم تكسرك كل يوم، خُد مشاعرك بجدّية واحكي مع ناس بتثق فيهم."],
+ ["✨ Deine nächste gute Entscheidung","Du musst nicht heute alle Antworten kennen. Schreib auf, was du dir von einer Beziehung wünschst und welche Grenzen dir wichtig sind. Ein ruhiges Gespräch kann Klarheit bringen. Wenn du gerade allein bist, nutze diese Zeit, um dich selbst besser kennenzulernen und dein Leben mit schönen Dingen zu füllen.",
+ "مش ضروري تعرف كل الأجوبة اليوم. اكتب شو بتتمنّى من العلاقة وشو الحدود المهمة إلك. حوار هادي ممكن يوضّح كتير أمور. وإذا هلّق إنت لحالك، استغلّ الوقت لتعرف حالك أكتر وتعمل أشياء بتفرّحك."]
  ],
- verse:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
- reference:"سورة الشرح، الآية 5",
- explanation:"هيدي الآية بتذكّرنا إنّ الشدّة مش كل الحكاية، وإنّ الأمل والفرج من رحمة الله. خليك صبور، وخد بالأسباب، وما تفقد الرجاء."
+ verse:"وَهُوَ الَّذِي جَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+ ref:"سورة الروم، الآية 21",
+ translation:"Er hat zwischen euch Liebe und Barmherzigkeit gesetzt.",
+ meaning:"Diese Stelle erinnert an Zuneigung und Barmherzigkeit als wichtige Grundlagen einer Ehe. Suche Beziehungen, in denen Respekt und Güte gelebt werden."
 },
-
 {
- title:"فنجان الطريق الجديد",
- intro:"هالفنجان رمزه الطريق والتغيير. يمكن تكون بمرحلة عم تفكّر فيها ببداية جديدة، أو عم تسأل حالك إذا لازم تضلّ بالمكان اللي تعوّدت عليه. التغيير مش دايماً سهل، بس أوقات بيخلّينا نكتشف قدرات ما كنّا منتبهين إلها.",
-
+ id:2,
+ de:"Ehe & Familie", ar:"الزواج والعيلة",
+ shortDe:"Dein Weg zu Geborgenheit", shortAr:"طريقك للاستقرار",
+ image:"https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Diese Tasse steht als Symbol für Nähe, Verantwortung und das Gefühl, irgendwo anzukommen. Vielleicht denkst du über Ehe, Familie oder ein friedlicheres Zuhause nach. Eine Familie wird nicht durch Perfektion stark, sondern durch Verständnis, Geduld und ehrliche Gespräche.",
+ ar:"هالفنجان رمزه القرب والمسؤولية والإحساس بالأمان. يمكن عم تفكّر بالزواج أو العيلة أو بيت أهدى. العيلة مش لازم تكون كاملة حتى تكون قوية؛ بدها تفاهم وصبر وحكي صريح."
+ },
  topics:[
- ["✈️ السفر والتنقّل",
- "يمكن السفر بالنسبة إلك مش بس تغيير مكان، بل فرصة لتتنفّس وتبعد شوي عن الروتين. إذا عم تفكّر برحلة أو انتقال، حضّر التفاصيل بهدوء: الأوراق، المصاريف، السكن، والهدف من الخطوة. ما تخلي الحماس وحده يقرّر عنك، ولا تخلي الخوف يمنعك من دراسة فرصة ممكن تكون مفيدة. حتى لو ما صار السفر قريباً، فيك تبدأ بتوسيع عالمك بالتعلّم والتعرّف على ناس وتجارب جديدة."],
- ["💼 العمل والفرص",
- "يمكن حاسس إنك قادر تعمل أكتر من اللي عم تعمله حالياً. هالإحساس ممكن يكون دعوة لتراجع مهاراتك وتحدّد شو بدك فعلاً. حضّر سيرتك الذاتية، اسأل عن فرص، وتعلّم شي جديد ولو نص ساعة بالنهار. وإذا عندك فكرة مشروع، اكتب تكاليفها ومخاطرها قبل ما تبدأ. النجاح مش ضربة حظ؛ غالباً بيجي من التحضير والاستمرار والتعلّم من الأخطاء."],
- ["💰 الوضع المادي",
- "إذا المصاري شاغلة بالك، جرّب تواجه الأرقام بدل ما تتركها تكبر براسك. اكتب دخلك ومصاريفك، حدّد الأولويات، وخفّف النفقات اللي مش ضرورية. لا تقارن وضعك المادي بحياة الناس اللي بتشوفها على الإنترنت. كل شخص عنده ظروفه ومسؤولياته. خطوة صغيرة ومنتظمة بالتوفير أو تسديد الالتزامات ممكن تعطيك إحساس أكبر بالسيطرة."],
- ["❤️ العلاقات",
- "البدايات الجديدة ممكن تغيّر طريقة نظرتك للعلاقات. يمكن تحتاج تتعرّف على ناس جدد، أو تعيد ترتيب المسافة بينك وبين أشخاص موجودين بحياتك. خلي باب التواصل مفتوح، بس ما تتنازل عن الاحترام. العلاقة اللي بتناسبك لازم تسمحلك تكون على طبيعتك، مش تخليك تمثّل شخصية تانية حتى ترضي الطرف الآخر."],
- ["👨‍👩‍👧 العيلة والدعم",
- "وقت التغيير، دعم العيلة أو شخص مقرّب ممكن يخفّف كتير من التوتر. حاول تشرح خطتك للناس اللي بتثق فيهم، واسمع النصيحة من دون ما تسلّمهم قرارك بالكامل. أنت المسؤول عن حياتك، ومن حقك تختار الطريق اللي بتشوفه مناسب بعد التفكير والاستخارة والاستشارة."],
- ["🌟 رسالة البداية",
- "ما تنتظر تكون كل الظروف مثالية لتبلّش. ابدأ بالشي اللي بإيدك اليوم، ولو كان صغير. تعلّم، اسأل، خطّط، وخلّي عندك مرونة إذا تغيّر الطريق. الشجاعة مش إنك ما تخاف؛ الشجاعة إنك تتصرّف بحكمة رغم وجود الخوف."]
+ ["💍 Ehe und Partnerschaft","Eine gute Ehe braucht mehr als Gefühle. Sie braucht Verlässlichkeit, Respekt und die Bereitschaft, Probleme gemeinsam anzusehen. Sprecht über Erwartungen, Finanzen, Alltag und die Rolle eurer Familien. Niemand sollte seine Persönlichkeit aufgeben müssen, um geliebt zu werden.",
+ "الزواج الناجح بدّه أكتر من المشاعر. بدّه ثقة واحترام واستعداد تحلّوا المشاكل سوا. احكوا عن التوقعات والمصاري والحياة اليومية ودور العيلتين. ما لازم حدا يلغي شخصيته كرمال ينحب."],
+ ["🏡 Zuhause und Familie","Ein Zuhause wird durch Sicherheit und liebevollen Umgang geprägt. Wenn es Streit gibt, versucht, ruhig zu sprechen und einander ausreden zu lassen. Nicht jedes Problem lässt sich sofort lösen. Kleine Gesten, ein ehrliches Entschuldigen und gemeinsame Zeit können viel bedeuten.",
+ "البيت بيصير دافي بالأمان والتعامل الطيب. إذا في خلاف، جرّبوا تحكوا بهدوء وتسمعوا بعض. مش كل مشكلة بتنحلّ فوراً. حركة صغيرة واعتذار صادق ووقت مشترك ممكن يعملوا فرق كبير."],
+ ["👨‍👩‍👧 Kinder und Verantwortung","Wenn Kinder Teil deiner Wünsche oder deines Lebens sind, denke daran, dass sie vor allem Liebe, Schutz und Beständigkeit brauchen. Eltern müssen nicht perfekt sein. Zuhören, Grenzen erklären und Fehler zugeben sind wichtige Zeichen von Fürsorge.",
+ "إذا الأولاد جزء من أمنياتك أو حياتك، تذكّر إنهم بحاجة للمحبة والحماية والاستقرار. الأهل مش لازم يكونوا كاملين. الاستماع وشرح الحدود والاعتراف بالغلط من علامات الاهتمام."],
+ ["🤝 Schwiegerfamilie und Grenzen","Familien können unterschiedliche Vorstellungen haben. Respekt bedeutet nicht, dass andere jede Entscheidung für euch treffen dürfen. Vereinbart gemeinsam, welche Themen privat bleiben und wie ihr mit Einmischung umgehen möchtet.",
+ "العيلتين ممكن يكون عندهم آراء مختلفة. الاحترام مش معناه إنّ غيركم يقرّر عنكم كل شي. اتفقوا سوا شو الأمور الخاصة وكيف بدكم تتعاملوا مع التدخّل."],
+ ["🌸 Frieden im Alltag","Nehmt euch Zeit füreinander, auch wenn der Alltag voll ist. Ein gemeinsames Essen, ein Spaziergang oder ein ruhiges Gespräch kann Nähe stärken. Vergleicht eure Familie nicht mit Bildern aus sozialen Medien. Jede Familie hat ihre eigene Geschichte.",
+ "خصّصوا وقت لبعض حتى لو الحياة مشغولة. أكلة سوا أو مشوار أو حكي هادي بيقوّي القرب. ما تقارنوا عيلتكم بصور السوشال ميديا. كل عيلة إلها قصتها."]
  ],
- verse:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
- reference:"سورة الطلاق، الآية 3",
- explanation:"التوكّل مش ترك العمل، بل إنك تعمل اللي عليك وتفوّض أمرك لله بقلب مطمئن."
+ verse:"وَقُولُوا لِلنَّاسِ حُسْنًا",
+ ref:"سورة البقرة، الآية 83",
+ translation:"Und sprecht freundlich zu den Menschen.",
+ meaning:"Eine Erinnerung daran, wie wichtig gute Worte und ein respektvoller Umgang im Familienleben sind."
 },
-
 {
- title:"فنجان الرزق والنجاح",
- intro:"أهلاً فيك. هالفنجان بيدعوك تتأمّل بعلاقتك مع الرزق والنجاح والتعب. يمكن تكون عم تبذل مجهود كبير وعم تستنى تشوف نتيجة. تذكّر إنّ قيمتك أكبر من راتبك أو منصبك، وإنّ السعي المنظّم والصبر بيساعدوك تبني مستقبل أهدى.",
-
+ id:3,
+ de:"Vergangene Liebe", ar:"الحبّ الماضي",
+ shortDe:"Loslassen und Frieden finden", shortAr:"الترك والسلام الداخلي",
+ image:"https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Manchmal bleibt ein Mensch in unseren Gedanken, obwohl sich unsere Wege getrennt haben. Diese Tasse lädt dich ein, ehrlich auf die Vergangenheit zu schauen: Was vermisst du wirklich? Den Menschen, die gemeinsame Zeit oder das Gefühl, gebraucht zu werden? Du darfst Erinnerungen haben und trotzdem weitergehen.",
+ ar:"أوقات بيضلّ شخص ببالنا حتى بعد ما تفرّقنا. هالفنجان بيدعوك تطلّع للماضي بصراحة: شو مشتاق فعلاً؟ للشخص، للأيام، أو للإحساس إنك مهم؟ فيك تحتفظ بالذكريات وتكمّل حياتك بنفس الوقت."
+ },
  topics:[
- ["💰 المال والرزق",
- "إذا عندك قلق من المصاريف أو الديون، ما تخلي الخوف يشلّك. بلّش بخطة واضحة، حتى لو بسيطة. رتّب الالتزامات حسب الأولوية، واطلب مساعدة موثوقة إذا احتجت نصيحة مالية. انتبه من الوعود بالربح السريع ومن القرارات اللي ما بتفهم مخاطرها. الرزق مش بس مال؛ كمان صحة وناس طيبين وفرص وقدرة على البدء من جديد."],
- ["💼 الوظيفة والطموح",
- "يمكن عندك رغبة تثبت حالك أو تحصل على تقدير أكبر. فكّر شو الشي اللي بيميز شغلك، وشو المهارة اللي إذا طوّرتها بتفتحلك مجال أوسع. اطلب ملاحظات واضحة، وتعلّم كيف تعرض إنجازاتك بثقة ومن دون مبالغة. وإذا بيئة العمل عم تستنزفك، قيّم الخيارات المتاحة قبل اتخاذ قرار مفاجئ."],
- ["🏢 المشروع الخاص",
- "إذا عندك فكرة مشروع، لا تكتفي بالحلم. جرّب تدرس مين الزبون، شو المشكلة اللي بتحلّها، قديش التكلفة، وكيف رح توصل للناس. ابدأ بنسخة صغيرة واختبرها قبل ما تحط كل مدّخراتك فيها. الاستشارة من شخص عنده خبرة ممكن توفّر عليك أخطاء كتيرة. خليك متحمّس، بس خلي الحسابات واضحة."],
- ["❤️ الحبّ والحياة الشخصية",
- "الانشغال بالشغل والمال ممكن ياخد من وقتك مع الناس اللي بتحبهم. حاول ما تخلي النجاح المهني يكون على حساب راحتك وعلاقاتك. شارك أحبابك وقتك واهتمامك، حتى لو بأشياء بسيطة. الشخص اللي بيحبك بصدق بيقدّر تعبك، بس كمان بيحتاج حضورك واهتمامك."],
- ["🤝 الأصدقاء والشراكات",
- "اختار شراكاتك بعناية. الصداقة وحدها مش كافية لنجاح مشروع؛ لازم يكون في وضوح بالمسؤوليات والمال والاتفاقات. اكتبوا التفاصيل واتفقوا من البداية، حتى تحافظوا على العلاقة. وبالحياة اليومية، قرّب من الأشخاص اللي بيشجّعوك تتقدّم من دون ما يستغلّوا طيبتك."],
- ["🌱 رسالة النجاح",
- "ما تحكم على نفسك من مرحلة صعبة. النجاح بيتكوّن من قرارات صغيرة: التزام، تعلّم، صبر، ومراجعة للأخطاء. احتفل بالتقدّم حتى لو كان بسيط، واطلب البركة من الله بكل خطوة. لا تخلي الطموح يحوّلك لشخص قاسي على نفسه."]
+ ["💔 Sehnsucht und Erinnerungen","Sehnsucht ist ein Gefühl, kein Beweis dafür, dass eine Beziehung wieder beginnen sollte. Erinnere dich an die ganze Geschichte, nicht nur an die schönsten Momente. Frage dich, ob sich die Gründe für die Trennung wirklich verändert haben.",
+ "الاشتياق شعور، مش دليل إنّ العلاقة لازم ترجع. تذكّر القصة كلها، مش بس اللحظات الحلوة. اسأل حالك إذا الأسباب اللي فرّقتكم تغيّرت فعلاً."],
+ ["📩 Kontakt und Nachrichten","Wenn du über eine Nachricht nachdenkst, überlege zuerst, was du dir davon erhoffst. Möchtest du dich entschuldigen, etwas klären oder nur eine Antwort bekommen? Respektiere die Grenzen des anderen Menschen und auch deine eigenen.",
+ "إذا عم تفكّر تبعت رسالة، اسأل حالك أول شي شو ناطر منها. بدك تعتذر، توضّح شي، أو بس تسمع جواب؟ احترم حدود الشخص التاني وحدودك كمان."],
+ ["🧠 Heilung und Selbstachtung","Heilung verläuft nicht immer gerade. An manchen Tagen fühlst du dich stark, an anderen kommt die Traurigkeit zurück. Das bedeutet nicht, dass du rückwärts gehst. Gib dir Zeit und sprich mit Menschen, die dich unterstützen.",
+ "التعافي مش دايماً خط مستقيم. في أيام بتحسّ حالك قوي، وأيام بيرجع الزعل. هيدا مش معناه إنك رجعت لورا. أعطي حالك وقت واحكي مع ناس بيدعموك."],
+ ["🌱 Neue Begegnungen","Du musst nicht sofort jemand Neues kennenlernen. Wenn du wieder offen für Nähe wirst, achte auf Ehrlichkeit und gegenseitiges Interesse. Vergleiche neue Menschen nicht ständig mit der Vergangenheit. Jede Begegnung verdient es, für sich betrachtet zu werden.",
+ "مش لازم تتعرّف على شخص جديد فوراً. لما ترجع تكون جاهز للقرب، انتبه للصدق والاهتمام المتبادل. ما تقارن كل شخص جديد بالماضي. كل علاقة إلها قصتها."],
+ ["🕊️ Vergebung und Abstand","Vergebung kann dir helfen, innerlich leichter zu werden. Sie verpflichtet dich aber nicht, eine verletzende Beziehung fortzusetzen. Du kannst jemandem Gutes wünschen und trotzdem Abstand halten.",
+ "المسامحة ممكن تريّح قلبك، بس مش معناها ترجع لعلاقة بتوجعك. فيك تتمنّى الخير لشخص وتضلّ محافظ على المسافة."]
  ],
- verse:"وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى",
- reference:"سورة الضحى، الآية 5",
- explanation:"آية فيها رجاء ورحمة. تذكّر إنّ الأمل بالله واسع، وإنّ الرضا نعمة عظيمة، مع الاستمرار بالسعي والعمل."
+ verse:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+ ref:"سورة البقرة، الآية 153",
+ translation:"Gewiss, Allah ist mit den Geduldigen.",
+ meaning:"Geduld bedeutet nicht, Schmerz zu leugnen. Sie bedeutet, sich Zeit zu geben und mit Hoffnung und Vertrauen weiterzugehen."
 },
-
 {
- title:"فنجان العيلة والصلح",
- intro:"هالفنجان موضوعه البيت والعيلة والروابط الإنسانية. يمكن في كلام ما انحكى، أو زعل قديم، أو مسؤولية عم تحملها لحالك. العلاقات القريبة بتحتاج محبة، بس كمان بدها حدود واحترام متبادل.",
-
+ id:4,
+ de:"Geld & Arbeit", ar:"المال والشغل",
+ shortDe:"Verantwortung und neue Ziele", shortAr:"المسؤولية والأهداف الجديدة",
+ image:"https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Diese Tasse erinnert dich an deinen Einsatz, deine Fähigkeiten und deinen Wunsch nach Sicherheit. Vielleicht trägst du finanzielle Verantwortung oder möchtest beruflich etwas verändern. Statt auf ein Wunder zu warten, kannst du mit kleinen, gut geplanten Schritten beginnen.",
+ ar:"هالفنجان بيذكّرك بتعبك وقدراتك ورغبتك بالأمان. يمكن عندك مسؤوليات مادية أو بدك تغيّر شغلك. بدل ما تنطر معجزة، فيك تبلّش بخطوات صغيرة ومدروسة."
+ },
  topics:[
- ["🏡 العيلة والبيت",
- "البيت مش دايماً خالي من الخلافات، حتى بين الناس اللي بيحبوا بعض. إذا في توتر بالعيلة، حاول تختار وقت هادي للحكي، واحكي عن شعورك بدل ما توجّه اتهامات. مش كل مشكلة لازم تنحلّ بيوم واحد. أوقات الاعتذار الصادق أو الاستماع من دون مقاطعة بيكون بداية لتغيير كبير."],
- ["👩‍❤️‍👨 الزواج والشراكة",
- "الحياة الزوجية فيها تفاصيل يومية ومسؤوليات، مش بس لحظات رومانسية. التفاهم بيحتاج حوار عن المال والوقت والأولاد والأهل والاحتياجات الشخصية. إذا في خلاف، ركّزوا على المشكلة بدل ما تجرحوا بعض بالكلام. الاحترام وقت الغضب علامة مهمة على نضج العلاقة."],
- ["💔 الزعل والقطيعة",
- "إذا في شخص بعيد عنك بسبب خلاف، اسأل حالك إذا المصالحة ممكنة وآمنة للطرفين. مش مطلوب منك تتحمّل الأذى حتى تقول إنك سامحت. فيك تسامح بقلبك وتحافظ على مسافة تحمي راحتك. وإذا أنت غلطت، الاعتراف بالخطأ خطوة شجاعة، بس اترك للطرف الآخر حقه بالوقت والمشاعر."],
- ["👭 الأصدقاء",
- "الصديق الحقيقي مش بس اللي بيشاركك الضحك؛ هو كمان اللي بيحترم غيابك وظروفك وبيفرح لنجاحك. راجع علاقاتك من دون قسوة. يمكن في صداقة بحاجة لمحادثة صريحة، ويمكن في علاقة حان وقت تخفّف فيها التوقعات. اختار الرفقة اللي بتزيد حياتك طمأنينة."],
- ["🧠 راحتك النفسية",
- "ما تحمل حالك مسؤولية إسعاد كل الناس. أنت كمان إلك حق ترتاح وتقول لا وتطلب المساعدة. خصّص وقت لنفسك، وابتعد شوي عن النقاشات اللي ما إلها نهاية. وإذا الحزن أو الضغط صار أكبر من قدرتك، الحديث مع مختص أو شخص موثوق ممكن يساعدك."],
- ["🕊️ رسالة التسامح",
- "التسامح مش ضعف، والحدود مش قسوة. فيك تحب الناس وتتمنى لهم الخير، وبنفس الوقت تحافظ على كرامتك وراحتك. ابدأ بالخطوة اللي بتقدر عليها، واترك الأمور اللي مش بإيدك لله."]
+ ["💰 Finanzen und Ausgaben","Schreibe deine Einnahmen und Ausgaben auf. Trenne notwendige Kosten von Dingen, auf die du vorübergehend verzichten kannst. Wenn Schulden oder Verpflichtungen dich belasten, suche seriöse Beratung. Sei vorsichtig bei Versprechen von schnellem Gewinn.",
+ "اكتب دخلك ومصاريفك. فرّق بين الضروريات والأشياء اللي فيك تأجّلها. إذا الديون أو الالتزامات عم تضغط عليك، اطلب نصيحة موثوقة. انتبه من وعود الربح السريع."],
+ ["💼 Beruf und Entwicklung","Überlege, welche Fähigkeiten du bereits hast und welche du ausbauen möchtest. Ein Kurs, ein Gespräch oder eine Bewerbung kann ein sinnvoller Anfang sein. Dokumentiere deine Erfolge und lerne, deine Arbeit selbstbewusst zu präsentieren.",
+ "فكّر شو المهارات اللي عندك وشو بدك تطوّر. دورة أو حوار أو طلب وظيفة ممكن يكونوا بداية مفيدة. سجّل إنجازاتك وتعلّم تعرض شغلك بثقة."],
+ ["🏢 Selbstständigkeit und Projekte","Eine Geschäftsidee braucht einen realistischen Plan. Prüfe Kosten, Zielgruppe, Konkurrenz und mögliche Risiken. Beginne möglichst klein und teste, ob Menschen dein Angebot wirklich brauchen. Hole dir fachlichen Rat, bevor du größere Summen investierst.",
+ "فكرة المشروع بدها خطة واقعية. ادرس التكاليف والزبائن والمنافسة والمخاطر. بلّش صغير واختبر إذا الناس فعلاً بحاجة لخدمتك. استشير أهل الخبرة قبل ما تستثمر مبلغ كبير."],
+ ["🤝 Kolleginnen, Kollegen und Partner","Gute Zusammenarbeit braucht klare Absprachen. Halte Zuständigkeiten und finanzielle Vereinbarungen schriftlich fest. Respektiere andere, aber lass nicht zu, dass deine Arbeit dauerhaft ausgenutzt wird.",
+ "التعاون الناجح بدّه اتفاقات واضحة. وثّق المسؤوليات والاتفاقات المالية. احترم غيرك، بس ما تسمح إنّ تعبك ينستغلّ بشكل دائم."],
+ ["🌟 Erfolg und Balance","Dein Wert ist größer als dein Kontostand oder deine Berufsbezeichnung. Sorge auch für Schlaf, Familie und Erholung. Ein gutes Leben besteht aus mehreren Bereichen, nicht nur aus Arbeit.",
+ "قيمتك أكبر من رصيدك بالبنك أو اسم وظيفتك. اهتم كمان بالنوم والعيلة والراحة. الحياة الحلوة فيها أكتر من الشغل."]
+ ],
+ verse:"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ",
+ ref:"سورة النجم، الآية 39",
+ translation:"Und dass dem Menschen nur zuteilwird, wonach er strebt.",
+ meaning:"Die Stelle erinnert an die Bedeutung des eigenen Bemühens und der Verantwortung für die eigenen Schritte."
+},
+{
+ id:5,
+ de:"Familie & Freunde", ar:"العيلة والأصحاب",
+ shortDe:"Nähe, Vertrauen und Grenzen", shortAr:"القرب والثقة والحدود",
+ image:"https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Menschen in unserem Umfeld können uns Kraft geben, aber manchmal auch Sorgen bereiten. Diese Tasse lädt dich ein, deine Beziehungen mit Ruhe zu betrachten. Wer hört dir zu? Bei wem kannst du du selbst sein? Und wo brauchst du vielleicht eine klare Grenze?",
+ ar:"الناس اللي حوالينا ممكن يعطونا قوة، وأوقات يسبّبوا لنا تعب. هالفنجان بيدعوك تراجع علاقاتك بهدوء. مين بيسمعك؟ مع مين بتكون على طبيعتك؟ ووين يمكن تحتاج تحطّ حدود واضحة؟"
+ },
+ topics:[
+ ["🏡 Familie und Zusammenhalt","Familie bedeutet nicht, dass alle immer derselben Meinung sein müssen. Respektvolle Gespräche und gegenseitiges Zuhören können Spannungen verringern. Du darfst deine Sicht erklären, ohne andere abzuwerten.",
+ "العيلة مش معناها الكل لازم يكون عنده نفس الرأي. الحكي باحترام والاستماع لبعض ممكن يخفّف التوتر. فيك تشرح وجهة نظرك من دون ما تقلّل من غيرك."],
+ ["👭 Wahre Freundschaft","Eine gute Freundschaft zeigt sich in schwierigen und schönen Zeiten. Achte darauf, ob Vertrauen, Ehrlichkeit und gegenseitige Unterstützung vorhanden sind. Du musst nicht jede Beziehung festhalten, nur weil sie schon lange besteht.",
+ "الصداقة الحقيقية بتبين بالأوقات الصعبة والحلوة. انتبه إذا في ثقة وصدق ودعم متبادل. مش لازم تتمسّك بكل علاقة بس لأنها قديمة."],
+ ["🗣️ Missverständnisse und Versöhnung","Wenn dich etwas verletzt hat, versuche, konkret zu erklären, was passiert ist und wie du dich fühlst. Vermeide Vorwürfe und gib dem anderen Raum zu antworten. Eine Entschuldigung ist wertvoll, wenn sie von ehrlicher Veränderung begleitet wird.",
+ "إذا شي وجعك، حاول تشرح شو صار وكيف حسّيت. تجنّب الاتهامات وأعطي الطرف التاني فرصة يردّ. الاعتذار إله قيمة لما يرافقه تغيير صادق."],
+ ["🛡️ Grenzen setzen","Du darfst helfen, ohne dich selbst zu überfordern. Du darfst Nein sagen, ohne lieblos zu sein. Gute Beziehungen respektieren deine Zeit, deine Privatsphäre und deine Entscheidungen.",
+ "فيك تساعد من دون ما تستنزف حالك. وفيك تقول لا من دون ما تكون قاسي. العلاقات الصحية بتحترم وقتك وخصوصيتك وقراراتك."],
+ ["🌷 Dankbarkeit","Nimm dir Zeit, Menschen zu zeigen, dass du sie schätzt. Eine Nachricht, ein Besuch oder ein ehrliches Dankeschön können viel bedeuten. Gleichzeitig darfst du neue Kontakte knüpfen und dein Umfeld erweitern.",
+ "خصّص وقت تفرجي الناس إنك بتقدّرهم. رسالة أو زيارة أو كلمة شكر صادقة ممكن تعني كتير. وبنفس الوقت فيك تتعرّف على ناس جدد وتوسّع دائرتك."]
+ ],
+ verse:"وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",
+ ref:"سورة المائدة، الآية 2",
+ translation:"Und helft einander zu Güte und Gottesbewusstsein.",
+ meaning:"Eine Erinnerung an gegenseitige Hilfe, gute Taten und verantwortungsvolle Gemeinschaft."
+},
+{
+ id:6,
+ de:"Reisen & Veränderung", ar:"السفر والتغيير",
+ shortDe:"Neue Wege und Erfahrungen", shortAr:"طرق وتجارب جديدة",
+ image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Diese Tasse steht für Bewegung, neue Erfahrungen und die Frage, ob du etwas in deinem Leben verändern möchtest. Vielleicht denkst du an eine Reise, einen Umzug oder einen neuen Lebensabschnitt. Prüfe deine Möglichkeiten, ohne dich von Angst oder übertriebener Eile leiten zu lassen.",
+ ar:"هالفنجان رمزه الحركة والتجارب الجديدة والسؤال إذا بدك تغيّر شي بحياتك. يمكن عم تفكّر بسفر أو انتقال أو مرحلة جديدة. ادرس الخيارات وما تخلي الخوف أو الاستعجال يقرّروا عنك."
+ },
+ topics:[
+ ["✈️ Reisen und Urlaub","Eine Reise kann neue Eindrücke schenken und Abstand vom Alltag ermöglichen. Plane Budget, Unterkunft, Dokumente und Sicherheit. Überlege auch, was du von der Reise erwartest: Erholung, Familie, Lernen oder einen neuen Blick auf dein Leben.",
+ "السفر ممكن يعطيك تجارب جديدة ويبعدك شوي عن الروتين. حضّر الميزانية والسكن والأوراق والسلامة. فكّر شو هدف الرحلة: راحة، عيلة، تعلّم أو نظرة جديدة للحياة."],
+ ["🏠 Umzug und Neuanfang","Ein Umzug ist mehr als ein neuer Ort. Er bringt Kosten, Organisation und emotionale Veränderungen mit sich. Vergleiche Möglichkeiten, informiere dich über Arbeit und Alltag und sprich mit Menschen, die den Ort kennen.",
+ "الانتقال مش بس مكان جديد. معه مصاريف وتنظيم وتغييرات نفسية. قارن الخيارات واسأل عن الشغل والحياة اليومية واحكي مع ناس بيعرفوا المنطقة."],
+ ["💼 Neue Chancen","Wenn du beruflich etwas verändern willst, prüfe, welche Kenntnisse und Kontakte dir helfen können. Du musst nicht alles auf einmal ändern. Ein erster kleiner Schritt kann sein, Informationen zu sammeln oder ein Gespräch zu führen.",
+ "إذا بدك تغيّر شغلك، شوف شو المهارات والعلاقات اللي ممكن تساعدك. مش لازم تغيّر كل شي مرة وحدة. أول خطوة ممكن تكون تجمع معلومات أو تعمل مقابلة."],
+ ["❤️ Beziehungen und Entfernung","Veränderungen können Beziehungen auf die Probe stellen. Sprecht offen über Erwartungen, Kontakt und gemeinsame Pläne. Eine gute Verbindung braucht nicht ständig dieselbe Entfernung, aber sie braucht Verlässlichkeit.",
+ "التغيير ممكن يختبر العلاقات. احكوا بصراحة عن التوقعات والتواصل والخطط المشتركة. العلاقة القوية مش شرط يكون فيها نفس المسافة، بس بدها التزام ووضوح."],
+ ["🧭 Mut und Vorbereitung","Mut bedeutet nicht, ohne Plan loszugehen. Informiere dich, prüfe Risiken und bitte Menschen mit Erfahrung um Rat. Du darfst einen Plan ändern, wenn neue Informationen auftauchen.",
+ "الشجاعة مش إنك تمشي بلا خطة. اسأل وتأكد وادرس المخاطر واستشير ناس عندها خبرة. ومن حقك تغيّر خطتك إذا ظهرت معلومات جديدة."]
+ ],
+ verse:"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
+ ref:"سورة الرعد، الآية 11",
+ translation:"Allah ändert nicht den Zustand eines Volkes, bis sie ändern, was in ihnen selbst ist.",
+ meaning:"Die Stelle regt dazu an, bei sich selbst anzufangen und verantwortungsvolle Schritte zur Veränderung zu gehen."
+},
+{
+ id:7,
+ de:"Wünsche & Hoffnung", ar:"الأمنيات والأمل",
+ shortDe:"Deine Träume und Ziele", shortAr:"أحلامك وأهدافك",
+ image:"https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Manche Wünsche begleiten uns über Jahre. Diese Tasse ist eine Einladung, deine Hoffnung nicht zu verlieren und gleichzeitig ehrlich zu prüfen, welche Schritte du selbst gehen kannst. Nicht alles liegt in deiner Hand, aber vieles beginnt mit einer bewussten Entscheidung.",
+ ar:"في أمنيات بترافقنا سنين. هالفنجان دعوة حتى ما تخسر الأمل، وبنفس الوقت تشوف شو الخطوات اللي بإيدك تعملها. مش كل شي بإيدك، بس كتير أمور بتبلّش بقرار واعي."
+ },
+ topics:[
+ ["🌙 Große Wünsche","Schreibe deinen Wunsch auf und frage dich, warum er dir wichtig ist. Teile ihn in kleine, machbare Schritte auf. Wenn er von einer anderen Person abhängt, respektiere deren Freiheit und Entscheidungen.",
+ "اكتب أمنيتك واسأل حالك ليش مهمة إلك. قسّمها لخطوات صغيرة ممكنة. وإذا كانت مرتبطة بشخص تاني، احترم حريته وقراراته."],
+ ["❤️ Wünsche in der Liebe","Vielleicht wünschst du dir eine stabile Beziehung, Versöhnung oder eine neue Begegnung. Achte darauf, dass dein Wunsch nicht deine Selbstachtung verdrängt. Eine gute Beziehung entsteht durch gegenseitige Zustimmung und ehrliche Gefühle.",
+ "يمكن بتتمنّى علاقة مستقرة أو صلح أو تعارف جديد. انتبه إنّ الأمنية ما تلغي احترامك لنفسك. العلاقة الحلوة بدها قبول متبادل ومشاعر صادقة."],
+ ["💼 Berufliche Träume","Ein beruflicher Wunsch braucht einen Weg. Finde heraus, welche Qualifikation, Erfahrung oder Unterstützung dir fehlt. Erlaube dir, dazuzulernen und deine Ziele anzupassen, wenn du neue Möglichkeiten entdeckst.",
+ "الحلم المهني بدّه طريق. اكتشف شو الخبرة أو الشهادة أو الدعم اللي ناقصك. اسمح لحالك تتعلّم وتعدّل أهدافك لما تكتشف فرص جديدة."],
+ ["💰 Sicherheit und Zukunft","Finanzielle Sicherheit wächst oft durch Planung und Gewohnheiten. Setze realistische Ziele und prüfe regelmäßig, ob dein Plan funktioniert. Vergleiche dich nicht mit anderen; deine Lebensumstände sind deine eigenen.",
+ "الأمان المادي غالباً بيكبر بالتخطيط والعادات. حطّ أهداف واقعية وراجع خطتك من وقت للتاني. ما تقارن حالك بغيرك؛ ظروفك إلك وحدك."],
+ ["✨ Hoffnung im Alltag","Hoffnung zeigt sich nicht nur in großen Ereignissen. Manchmal ist sie ein ruhiger Morgen, ein hilfreiches Gespräch oder die Kraft, einen schwierigen Tag zu bewältigen. Erkenne auch die kleinen guten Dinge in deinem Leben.",
+ "الأمل مش بس بالأحداث الكبيرة. أوقات بيكون بصباح هادي أو حوار مفيد أو قوة إنك تتجاوز يوم صعب. انتبه كمان للأشياء الحلوة الصغيرة بحياتك."]
  ],
  verse:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",
- reference:"سورة الزمر، الآية 53",
- explanation:"رسالة عظيمة بعدم اليأس من رحمة الله. مهما كانت التجربة صعبة، باب التوبة والرجاء والعودة إلى الله مفتوح."
+ ref:"سورة الزمر، الآية 53",
+ translation:"Verzweifelt nicht an Allahs Barmherzigkeit.",
+ meaning:"Eine Botschaft der Hoffnung und der Rückkehr zu Allah. Auch nach schwierigen Zeiten bleibt die Tür der Barmherzigkeit offen."
 },
-
 {
- title:"فنجان الأمنيات والصبر",
- intro:"أهلاً فيك بهالفنجان. موضوعه الأمنيات اللي بعدها ساكنة بقلبك، والأهداف اللي يمكن تأخّرت أو تغيّرت. مش كل تأخير معناه رفض، ومش كل طريق صعب معناه إنك ماشي بالمكان الغلط. أوقات منحتاج نراجع خطتنا ونكمّل بطريقة أهدى.",
-
+ id:8,
+ de:"Gesundheit & innerer Frieden", ar:"الصحة وراحة البال",
+ shortDe:"Achtsamkeit und Wohlbefinden", shortAr:"الاهتمام والراحة",
+ image:"https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=85",
+ intro:{
+ de:"Diese Tasse erinnert dich daran, dass du nicht nur funktionieren musst. Ruhe, Unterstützung und ein achtsamer Umgang mit dir selbst sind wichtig. Eine Tassenlesung kann keine gesundheitliche Diagnose stellen und ersetzt keine medizinische Beratung.",
+ ar:"هالفنجان بيذكّرك إنك مش مطلوب منك تضلّ قوي وتشتغل بلا توقف. الراحة والدعم والاهتمام بحالك مهمين. قراءة الفنجان ما بتشخّص أمراض وما بتستبدل رأي الطبيب."
+ },
  topics:[
- ["🌙 الأمنية الكبيرة",
- "فكّر بالأمنية اللي بتتمنّاها من زمان. هل بعدها مناسبة لحياتك اليوم؟ شو الخطوة العملية اللي فيك تعملها تجاهها؟ بدل ما تضلّ تستنى علامة من الخارج، حط موعد صغير للعمل عليها. إذا كانت الأمنية مرتبطة بشخص تاني، تذكّر إنّ مشاعر الناس وقراراتهم إلها حرمتها، وما فينا نتحكّم فيها."],
- ["❤️ أمنية الحب",
- "يمكن تتمنّى علاقة مستقرة أو رجعة شخص من الماضي أو بداية جديدة. اسأل حالك شو نوع الحب اللي بيريّحك، وشو الأمور اللي ما بقى بدك تقبل فيها. ما تربط سعادتك برسالة أو اتصال أو قرار من إنسان آخر. الحب الصحي بيكون فيه اختيار متبادل، وصدق، واهتمام واضح."],
- ["💼 حلم العمل",
- "إذا عندك حلم مهني، حوّله لخطة فيها مراحل. حدّد المهارات المطلوبة، وتعلّم من مصادر موثوقة، واطلب رأي ناس عندها خبرة. ما تخاف تعدّل هدفك إذا اكتشفت إنّ في طريق أنسب. المرونة مش فشل؛ هي قدرة على التكيّف."],
- ["💰 الاستقرار المادي",
- "الأمان المادي أمنية مفهومة، خصوصاً إذا عندك مسؤوليات تجاه عيلتك. اشتغل على عادات مالية صغيرة ومستمرّة، وتجنّب الوعود اللي بتطلب منك تدفع بسرعة أو تخاطر بكل شي. اسأل وتحقّق قبل أي التزام. البركة كمان بتكون بحسن التدبير والقناعة."],
- ["👨‍👩‍👧 أمنيات العيلة",
- "يمكن أمنيتك تشوف أهلك مرتاحين أو تحلّ خلاف أو تبني بيت دافي. اعمل اللي بإيدك من محبة واهتمام ومساعدة، بس ما تنسى إنك مش قادر تتحكّم بكل ظروف الحياة. أحياناً وجودك وسؤالك وكلمتك الطيبة بيكونوا دعم كبير."],
- ["✨ الصبر والأمل",
- "الصبر مش إنك توقف حياتك وتنتظر. الصبر إنك تكمّل بالسعي من دون ما تخسر إنسانيتك، وإنك تتقبّل إنّ بعض الأجوبة بدها وقت. احتفظ بالأمل، بس اربطه بالعمل والدعاء والقرارات الحكيمة. وكل يوم جديد فرصة لتعمل خطوة أحسن."]
+ ["🌿 Körper und Erholung","Achte auf regelmäßige Ruhe, ausreichend Schlaf und Bewegung, die zu dir passt. Wenn du Beschwerden hast oder dir Sorgen um deine Gesundheit machst, wende dich an medizinisches Fachpersonal. Nimm Warnzeichen ernst und verschiebe notwendige Hilfe nicht.",
+ "اهتم بالراحة والنوم الكافي والحركة المناسبة إلك. إذا عندك أعراض أو قلق صحي، راجع مختص طبي. خُد الإشارات بجدّية وما تأجّل المساعدة الضرورية."],
+ ["🧠 Gedanken und Belastung","Wenn deine Gedanken kreisen, kann es helfen, sie aufzuschreiben und eine Sache nach der anderen anzugehen. Sprich mit einer vertrauten Person. Bei anhaltender Belastung kann professionelle Unterstützung sinnvoll sein.",
+ "إذا أفكارك ما عم توقف، جرّب تكتبها وتعالج موضوع واحد كل مرة. احكي مع شخص بتثق فيه. وإذا الضغط مستمر، المساعدة المتخصصة ممكن تفيدك."],
+ ["🕯️ Ruhe und Spiritualität","Gebet, stille Momente und Dankbarkeit können für viele Menschen eine Quelle von Trost sein. Nimm dir Zeit für das, was deinem Herzen guttut. Spirituelle Praxis darf Unterstützung sein, aber sie ersetzt keine notwendige Behandlung.",
+ "الصلاة واللحظات الهادية والشكر ممكن يكونوا مصدر راحة لكتير ناس. خصّص وقت للأشياء اللي بتريح قلبك. الإيمان دعم، بس مش بديل عن العلاج الضروري."],
+ ["🤝 Menschen, die helfen","Du musst nicht alles allein tragen. Bitte um Hilfe, wenn du sie brauchst. Gute Menschen hören zu, respektieren deine Grenzen und nehmen deine Sorgen ernst.",
+ "مش لازم تحمل كل شي لحالك. اطلب المساعدة لما تحتاجها. الناس الطيبين بيسمعوك وبيحترموا حدودك وبيأخدوا همومك بجدّية."],
+ ["🌸 Kleine Schritte","Wähle eine kleine Sache, die dir heute guttut: eine Pause, einen Spaziergang, ein Gespräch oder eine Aufgabe weniger. Kleine Veränderungen können helfen, deinen Alltag freundlicher zu gestalten.",
+ "اختار شغلة صغيرة بتفيدك اليوم: استراحة، مشوار، حوار أو مهمة أقل. التغييرات الصغيرة ممكن تخلي يومك أهدى وألطف."]
  ],
- verse:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",
- reference:"سورة الشرح، الآية 6",
- explanation:"الله يذكّرنا إنّ مع العسر يسراً. خليك متعلّق بالرجاء، واطلب العون من الله، وخد بالأسباب خطوة خطوة."
+ verse:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+ ref:"سورة الرعد، الآية 28",
+ translation:"Wahrlich, im Gedenken Allahs finden die Herzen Ruhe.",
+ meaning:"Eine Erinnerung daran, dass das Gedenken an Allah für gläubige Menschen eine Quelle innerer Ruhe und Trost sein kann."
 }
-
 ];
 
-let currentIndex = -1;
+let language='de';
+let currentCup=0;
+let visitor='';
+
+function t(de,ar){return language==='de'?de:ar}
+
+function toggleLanguage(){
+ language=language==='de'?'ar':'de';
+ document.documentElement.lang=language==='de'?'de':'ar';
+ document.body.classList.toggle('ar',language==='ar');
+ document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ document.getElementById('languageButton').textContent=language==='de'?'🇱🇧 عربي':'🇩🇪 Deutsch';
+ document.getElementById('brandSub').textContent=t('Dein Weg zu Klarheit & Hoffnung','طريقك للوضوح والأمل');
+ document.getElementById('heroTitle').textContent=t('Willkommen bei Elias Spirit','أهلاً وسهلاً بعالم إلياس سبيريت');
+ document.getElementById('heroArabic').textContent=t('أهلاً وسهلاً في عالم إلياس سبيريت','قراءة الفنجان');
+ document.getElementById('heroText').textContent=t('Eine Tasse Kaffee, eine Botschaft vom Herzen und ein Licht auf deinem Weg.','فنجان قهوة ورسالة من القلب ونور على طريقك.');
+ document.getElementById('heroSub').textContent=t('Nimm dir einen Moment Ruhe und entdecke deine persönliche Lesung.','خد لحظة هدوء واكتشف رسالتك الخاصة.');
+ document.getElementById('nameIntro').textContent=t('Gib deinen Namen ein, damit wir dich persönlich begrüßen können.','اكتب اسمك كرمال نرحّب فيك بطريقة خاصة.');
+ document.getElementById('nameLabel').textContent=t('Dein Name','اسمك');
+ document.getElementById('visitorName').placeholder=t('Dein Name...','اسمك هون...');
+ document.getElementById('welcomeButton').textContent=t('Willkommen heißen','رحّب فيّي');
+ document.getElementById('cupSubtitle').textContent=t('Jede Tasse hat eine eigene Geschichte und eine besondere Botschaft.','كل فنجان إلو قصة ورسالة مختلفة.');
+ document.getElementById('verseHeading').textContent=t("Eine Botschaft aus dem Qur'an",'رسالة من القرآن الكريم');
+ document.getElementById('nextButton').textContent=t('Eine andere Tasse wählen','اختار فنجان تاني');
+ document.getElementById('backButton').textContent=t('Zurück zu den Tassen','ارجع للفناجين');
+ document.getElementById('chatTitle').textContent=t('Frage Elias Spirit','اسأل إلياس سبيريت');
+ document.getElementById('chatIntro').textContent=t('Schreibe deine Frage. Du bekommst eine vorbereitete, hilfreiche Antwort.','اكتب سؤالك ورح نجاوبك برسالة جاهزة ومفيدة.');
+ document.getElementById('question').placeholder=t('Deine Frage hier eingeben...','اكتب سؤالك هون...');
+ document.getElementById('sendButton').textContent=t('Frage senden','ابعث السؤال');
+ document.getElementById('hopeTitle').textContent=t('Eine Botschaft der Hoffnung','رسالة أمل');
+ document.getElementById('hopeTranslation').textContent=t('Mit der Schwierigkeit kommt gewiss Erleichterung.','إنّ مع العسر يسراً.');
+ document.getElementById('hopeText').textContent=t('Verliere nicht die Hoffnung. Bitte Allah um Hilfe und gehe deinen Weg Schritt für Schritt.','ما تفقد الأمل. اطلب العون من الله وخد طريقك خطوة خطوة.');
+ document.getElementById('disclaimer').textContent=t('Hinweis: Die Kaffeelesung dient der Unterhaltung und Selbstreflexion. Sie ist keine sichere Vorhersage. Das Verborgene kennt allein Allah.','تنبيه: قراءة الفنجان للتسلية والتأمّل فقط، ومش تنبؤ أكيد بالمستقبل. الغيب عند الله وحده.');
+ document.getElementById('footerText').textContent=t('Glaube · Hoffnung · Frieden · Licht','إيمان · أمل · سلام · نور');
+ document.querySelectorAll('[data-de]').forEach(el=>{
+  el.textContent=t(el.dataset.de,el.dataset.ar);
+ });
+ renderCups();
+ if(document.getElementById('reading').style.display==='block') renderReading();
+ if(visitor) showWelcome();
+}
 
 function welcomeVisitor(){
- const name = document.getElementById('visitorName').value.trim();
- const output = document.getElementById('welcomeMessage');
+ const name=document.getElementById('visitorName').value.trim();
  if(!name){
-   output.textContent = "يا ريت تكتب اسمك بالأول، كرمال نرحّب فيك.";
-   return;
+  document.getElementById('welcomeMessage').textContent=t('Bitte gib zuerst deinen Namen ein.','اكتب اسمك بالأول لو سمحت.');
+  return;
  }
- output.textContent = "أهلاً وسهلاً فيك يا " + name + "، نوّرت عالم إلياس سبيريت. ❤️";
+ visitor=name;
+ showWelcome();
+}
+function showWelcome(){
+ document.getElementById('welcomeMessage').textContent=language==='de'
+ ?'Marhaba '+visitor+'! Schön, dass du bei Elias Spirit bist. Möge Allah dir Frieden, Glück und Klarheit schenken. ✨'
+ :'مرحبا '+visitor+'! نوّرت عالم إلياس سبيريت. الله يعطيك راحة وسلام وخير بحياتك. ✨';
 }
 
-function showRandomReading(){
- let next = Math.floor(Math.random()*readings.length);
- if(readings.length > 1 && next === currentIndex){
-   next = (next+1)%readings.length;
- }
- currentIndex = next;
- renderReading();
-}
-
-function showNextReading(){
- currentIndex = (currentIndex+1)%readings.length;
- renderReading();
-}
-
-function renderReading(){
- const data = readings[currentIndex];
- const container = document.getElementById('reading');
- container.classList.remove('hidden');
- container.replaceChildren();
-
- const number = document.createElement('div');
- number.className='cup-number';
- number.textContent='الفنجان رقم '+(currentIndex+1);
- container.appendChild(number);
-
- const title=document.createElement('h2');
- title.className='reading-title';
- title.textContent=data.title;
- container.appendChild(title);
-
- const intro=document.createElement('p');
- intro.className='reading-intro';
- intro.textContent=data.intro;
- container.appendChild(intro);
-
- data.topics.forEach(topic=>{
-   const section=document.createElement('section');
-   section.className='topic';
-   const heading=document.createElement('h3');
-   heading.textContent=topic[0];
-   const paragraph=document.createElement('p');
-   paragraph.textContent=topic[1];
-   section.append(heading,paragraph);
-   container.appendChild(section);
+function renderCups(){
+ const grid=document.getElementById('cupGrid');
+ grid.replaceChildren();
+ cups.forEach((cup,index)=>{
+  const card=document.createElement('article');
+  card.className='cup-card';
+  card.tabIndex=0;
+  card.setAttribute('role','button');
+  card.setAttribute('aria-label',cup[language==='de'?'de':'ar']);
+  const img=document.createElement('img');
+  img.src=cup.image;img.alt=t('Kaffeetasse für '+cup.de,'فنجان '+cup.ar);
+  img.loading='lazy';
+  const title=document.createElement('h3');
+  title.textContent=t(cup.de,cup.ar);
+  const desc=document.createElement('p');
+  desc.textContent=t(cup.shortDe,cup.shortAr);
+  card.append(img,title,desc);
+  card.onclick=()=>openCup(index);
+  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCup(index)}};
+  grid.appendChild(card);
  });
+}
 
- const verse=document.createElement('div');
- verse.className='verse';
-
- const label=document.createElement('h3');
- label.textContent='رسالة من القرآن الكريم';
-
- const words=document.createElement('div');
- words.className='arabic';
- words.textContent='﴿ '+data.verse+' ﴾';
-
- const reference=document.createElement('small');
- reference.textContent=data.reference;
-
- const explanation=document.createElement('p');
- explanation.textContent=data.explanation;
-
- verse.append(label,words,reference,explanation);
- container.appendChild(verse);
-
- const topButton=document.createElement('button');
- topButton.textContent='اقرأ فنجاناً آخر';
- topButton.onclick=showNextReading;
- container.appendChild(topButton);
+function openCup(index){
+ currentCup=index;
+ renderReading();
+ document.getElementById('reading').style.display='block';
+ document.getElementById('reading').scrollIntoView({behavior:'smooth'});
+}
+function renderReading(){
+ const cup=cups[currentCup];
+ document.getElementById('readingNumber').textContent=t('DEINE PERSÖNLICHE LESUNG · TASSE '+cup.id,'قراءتك الخاصة · الفنجان '+cup.id);
+ document.getElementById('readingTitle').textContent=t(cup.de,cup.ar);
+ document.getElementById('readingImage').src=cup.image;
+ document.getElementById('readingImage').alt=t('Kaffeetasse: '+cup.de,'فنجان: '+cup.ar);
+ document.getElementById('readingIntro').textContent=cup.intro[language];
+ const topics=document.getElementById('readingTopics');
+ topics.replaceChildren();
+ cup.topics.forEach(topic=>{
+  const section=document.createElement('section');
+  section.className='topic';
+  const h=document.createElement('h3');
+  h.textContent=topic[0];
+  const p=document.createElement('p');
+  p.textContent=language==='de'?topic[1]:topic[2];
+  section.append(h,p);topics.appendChild(section);
+ });
+ document.getElementById('verseArabic').textContent='﴿ '+cup.verse+' ﴾';
+ document.getElementById('verseReference').textContent=cup.ref;
+ document.getElementById('verseTranslation').textContent=cup.translation;
+ document.getElementById('verseMeaning').textContent=cup.meaning;
+}
+function nextReading(){
+ let next=Math.floor(Math.random()*cups.length);
+ if(next===currentCup)next=(next+1)%cups.length;
+ openCup(next);
+}
+function backToCups(){
+ document.getElementById('reading').style.display='none';
+ document.getElementById('cups').scrollIntoView({behavior:'smooth'});
 }
 
 function answerQuestion(){
- const question=document.getElementById('question').value.trim();
- const answer=document.getElementById('chatAnswer');
- if(!question){
-   answer.textContent='اكتب سؤالك بالأول، وأنا هون حتى ساعدك برسالة لطيفة.';
-   return;
+ const q=document.getElementById('question').value.trim().toLowerCase();
+ const out=document.getElementById('chatAnswer');
+ if(!q){
+  out.textContent=t('Bitte schreibe zuerst eine Frage.','اكتب سؤالك بالأول.');
+  return;
  }
- const q=question.toLowerCase();
- let message='يمكن سؤالك بحاجة لتفكير أعمق. خُد وقتك، وما تستعجل بأي قرار مهم. تذكّر إنّك بتستحق الاحترام والراحة، وإنّ الدعاء والأخذ بالأسباب بيساعدوك تمشي بخطوات أوضح.';
-
- if(/حب|حبيب|حبيبة|عشق|عاطف|زواج|ارتباط/.test(q)){
-   message='بموضوع الحب، حاول تميّز بين الكلام والأفعال. العلاقة الصحية فيها وضوح واحترام واهتمام متبادل. ما تستعجل، وما تتنازل عن كرامتك كرمال ترضي حدا.';
- }else if(/رجوع|رجع|السابق|الاكس|انفصال|فراق/.test(q)){
-   message='بالنسبة للماضي، اسأل حالك إذا المشكلة اللي سبّبت البعد تغيّرت فعلاً. الاشتياق شعور طبيعي، بس القرار بدّه تفكير وحدود واضحة واحترام للطرفين.';
- }else if(/مال|مصاري|رزق|فلوس|دين/.test(q)){
-   message='بالمال، حاول ترتّب أولوياتك وتكتب دخلك ومصاريفك. تجنّب الوعود بالربح السريع، وخد قراراتك بعد ما تفهم المخاطر.';
- }else if(/شغل|عمل|وظيف|مشروع|مهنة/.test(q)){
-   message='بالشغل، ركّز على مهارة جديدة وخطوة عملية صغيرة. اسأل عن الفرص، حضّر حالك، وما تخلي الخوف يمنعك من التطوّر.';
- }else if(/سفر|هجرة|طريق|انتقال/.test(q)){
-   message='إذا عم تفكّر بالسفر أو الانتقال، ادرس الأوراق والتكاليف والهدف من الخطوة. الحماس مهم، والتحضير مهم كمان.';
- }else if(/عيلة|اهل|أهل|أم|اب|أب|أخ|اخت|أخت/.test(q)){
-   message='بالعيلة، جرّب الحوار الهادي والحدود الواضحة. المحبة ما بتعني إنك تتحمّل كل شي وحدك.';
- }else if(/حزن|تعب|خوف|قلق|ضيق/.test(q)){
-   message='بعرف إنّ القلق والتعب مش سهلين. خُد نفس، احكي مع شخص بتثق فيه، واطلب مساعدة مختص إذا الضغط عم يأثر على حياتك. ما لازم تواجه كل شي وحدك.';
- }
-
- answer.textContent=message;
+ const responses=[
+  {keys:['liebe','beziehung','verliebt','حُب','حب','علاقة','عاطف'],de:'In der Liebe sind Ehrlichkeit, Respekt und gegenseitiges Interesse wichtig. Achte auf die Taten und nicht nur auf Worte. Du verdienst eine Beziehung, in der du dich sicher und wertgeschätzt fühlst.',ar:'بالحب الصدق والاحترام والاهتمام المتبادل مهمين. انتبه للأفعال مش بس للكلام. إنت بتستحق علاقة تحسّ فيها بالأمان والتقدير.'},
+  {keys:['ex','exfreund','zurück','trennung','السابق','رجوع','فراق','انفصال'],de:'Bevor du an eine Rückkehr denkst, frage dich, ob sich die Gründe für die Trennung verändert haben. Sehnsucht ist verständlich, aber eine gute Entscheidung braucht Klarheit und gegenseitigen Respekt.',ar:'قبل ما تفكّر بالرجعة، اسأل حالك إذا الأسباب اللي فرّقتكم تغيّرت. الاشتياق طبيعي، بس القرار بدّه وضوح واحترام من الطرفين.'},
+  {keys:['geld','finanz','schulden','arbeit','job','مال','مصاري','شغل','وظيفة','رزق'],de:'Ordne deine Einnahmen, Ausgaben und Ziele. Prüfe berufliche Möglichkeiten und sei vorsichtig bei Versprechen von schnellem Gewinn. Kleine, gut geplante Schritte können viel bewirken.',ar:'رتّب دخلك ومصاريفك وأهدافك. فتّش عن فرص شغل وانتبه من وعود الربح السريع. الخطوات الصغيرة والمدروسة بتعمل فرق.'},
+  {keys:['familie','eltern','freund','عيلة','اهل','أهل','أصحاب','صديق'],de:'Gute Beziehungen brauchen Zuhören und klare Grenzen. Sprich ruhig über das, was dich belastet, und suche Menschen, bei denen du dich respektiert fühlst.',ar:'العلاقات الحلوة بدها استماع وحدود واضحة. احكي بهدوء عن الشي اللي مضايقك وقرّب من الناس اللي بيحترموك.'},
+  {keys:['reise','reisen','umzug','auswandern','سفر','هجرة','انتقال'],de:'Wenn du eine Veränderung planst, prüfe Kosten, Unterlagen, Sicherheit und deine Ziele. Gute Vorbereitung hilft dir, mit mehr Ruhe zu entscheiden.',ar:'إذا عم تخطّط لتغيير أو سفر، ادرس المصاريف والأوراق والسلامة وهدفك. التحضير الجيد بيساعدك تقرّر براحة.'},
+  {keys:['angst','traurig','stress','sorge','خوف','حزن','قلق','تعب'],de:'Es ist in Ordnung, nicht immer stark zu sein. Sprich mit einem vertrauten Menschen und hole dir professionelle Unterstützung, wenn die Belastung anhält. Du musst nicht alles allein tragen.',ar:'مش لازم تكون قوي كل الوقت. احكي مع شخص بتثق فيه واطلب مساعدة مختص إذا التعب مستمر. مش مطلوب منك تحمل كل شي لحالك.'}
+ ];
+ const found=responses.find(r=>r.keys.some(k=>q.includes(k)));
+ out.textContent=found?found[language]:t(
+  'Danke für deine Frage. Nimm dir Zeit, prüfe deine Möglichkeiten und triff wichtige Entscheidungen nicht aus Angst oder Eile. Bitte Allah um Führung und hole dir Rat bei vertrauenswürdigen Menschen.',
+  'شكراً على سؤالك. خُد وقتك وادرس خياراتك وما تاخد قرارات مهمة من الخوف أو الاستعجال. اطلب الهداية من الله واستشير ناس بتثق فيهم.'
+ );
 }
+renderCups();
 </script>
 </body>
 </html>
