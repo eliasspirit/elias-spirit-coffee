@@ -4,443 +4,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#170e25">
-<title>Elias Spirit | قراءة الفنجان</title>
-
+<title>Elias Spirit – قراءة الفنجان</title>
 <style>
-:root{
- --gold:#d8b46b;
- --gold2:#f5dfa4;
- --purple:#190f29;
- --cream:#f5ecdf;
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --gold:#d8b46a;
+  --gold-light:#f5dfa4;
+  --purple:#160e29;
+  --purple2:#24153b;
+  --cream:#fff8e9;
 }
 *{box-sizing:border-box}
 body{
- margin:0;color:var(--cream);
- background:radial-gradient(ellipse at 50% 0%,#50305e 0%,#21132f 45%,#100a19 100%);
- font-family:Tahoma,Arial,sans-serif;
- text-align:center;
+  margin:0;
+  color:var(--cream);
+  font-family:'Cairo',sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#39204e 0%,transparent 55%),
+    linear-gradient(145deg,#10091d,#211333 55%,#10091d);
+  min-height:100vh;
 }
-header{padding:30px 15px 18px}
-.logo{color:var(--gold2);font-size:30px;font-weight:bold;letter-spacing:1px}
-.subtitle{line-height:2;color:#e5d6c1}
-.container{max-width:950px;margin:auto;padding:12px}
+header{text-align:center;padding:32px 16px 18px}
+.brand{
+  color:var(--gold-light);
+  font-family:'Amiri',serif;
+  font-size:42px;
+  letter-spacing:2px;
+}
+.subtitle{color:#d9c8e8;font-size:14px}
+main{width:min(1000px,94%);margin:auto}
 .panel{
- background:linear-gradient(145deg,#ffffff0d,#ffffff04);
- border:1px solid #b18b4d;border-radius:22px;
- padding:20px;margin:18px 0;
- box-shadow:0 12px 35px #0005;
+  background:linear-gradient(145deg,#2b1b40dd,#160e27ee);
+  border:1px solid #b993514d;
+  border-radius:22px;
+  padding:22px;
+  margin:18px 0;
+  box-shadow:0 12px 40px #0005;
 }
-h2,h3{color:var(--gold2)}
+h2{color:var(--gold-light);font-family:'Amiri',serif;font-size:27px;margin:0 0 12px}
+h3{color:var(--gold-light);font-family:'Amiri',serif;font-size:23px}
+p{line-height:2}
+.scene{
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  background:#100b18;
+  border:1px solid #c9a45a66;
+  min-height:220px;
+}
+.scene video{
+  width:100%;
+  display:block;
+  max-height:570px;
+  object-fit:cover;
+  background:#100b18;
+}
+.scene-note{
+  padding:12px;
+  color:#e7d8bd;
+  text-align:center;
+  font-size:13px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+}
+label{display:block;color:#ead9b9;margin-bottom:7px}
+input,select{
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid #a98753;
+  background:#120c20;
+  color:white;
+  font-family:inherit;
+  font-size:15px;
+}
 button{
- border:1px solid #e4c47f;border-radius:13px;
- padding:14px 22px;margin:7px;
- background:linear-gradient(110deg,#8c6330,#e4c77f);
- color:#21152a;font-weight:bold;font-size:16px;
- cursor:pointer;
+  border:1px solid #f1d28c;
+  border-radius:12px;
+  padding:13px 22px;
+  color:#24152b;
+  background:linear-gradient(135deg,#f3d994,#bd914b);
+  font-family:inherit;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
 }
-button:hover{filter:brightness(1.15)}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 button.secondary{
- background:#2b1b3c;color:#f5dfa4;
+  color:var(--gold-light);
+  background:#241632;
+  border-color:#a98753;
 }
-button:disabled{opacity:.5}
-.reader{
- display:flex;align-items:center;justify-content:center;
- gap:18px;flex-wrap:wrap;
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#result{display:none}
+.pattern-wrap{
+  display:flex;
+  justify-content:center;
+  margin:15px auto;
 }
-.reader-art{
- width:125px;height:135px;position:relative;
+.pattern{
+  width:min(100%,340px);
+  height:250px;
+  background:radial-gradient(ellipse at center,#fff9e9 0%,#e6d6b7 65%,#b49a70 100%);
+  border-radius:50% 50% 45% 45%;
+  border:9px solid #d5bd91;
+  box-shadow:inset 0 0 22px #6d4b2b66,0 12px 25px #0007;
 }
-.reader-art .body{
- position:absolute;bottom:0;left:15px;
- width:95px;height:85px;
- background:linear-gradient(100deg,#17131b,#403044,#17131b);
- border-radius:45px 45px 12px 12px;
+.reading{
+  border-right:3px solid var(--gold);
+  padding:12px 17px;
+  margin:16px 0;
+  background:#ffffff08;
+  border-radius:8px;
 }
-.reader-art .head{
- position:absolute;top:7px;left:43px;
- width:40px;height:48px;
- background:#17121b;border-radius:50%;
- box-shadow:0 -8px 0 3px #100c14;
+.reading p{margin:0}
+.verse{
+  background:#211632;
+  border:1px solid #b9935166;
+  padding:18px;
+  border-radius:15px;
+  text-align:center;
 }
-.reader-art .shoulder{
- position:absolute;top:50px;left:8px;
- width:110px;height:30px;
- background:#211629;border-radius:50%;
+.verse .arabic{
+  font-family:'Amiri',serif;
+  font-size:25px;
+  line-height:2;
+  color:#f6dfa5;
 }
-.reader-art .arm{
- position:absolute;top:68px;left:5px;
- width:95px;height:16px;
- background:#b68a62;border-radius:20px;
- transform:rotate(-12deg);
+.encouragement{color:#e8c982;font-weight:700}
+.disclaimer{font-size:12px;color:#c6b8d1;text-align:center}
+footer{text-align:center;padding:25px;color:#bba9ca;font-size:12px}
+@media(max-width:600px){
+  .brand{font-size:34px}
+  .panel{padding:16px}
+  .actions button{width:100%}
 }
-.reader-art .head:after{
- content:"";position:absolute;inset:-8px;
- background:#17121b;border-radius:50%;
-}
-.reader-copy{max-width:440px;line-height:2}
-#cupNumber{color:var(--gold2);font-size:19px;margin:10px}
-.cup-scene{
- width:100%;max-width:440px;margin:10px auto 0;
- position:relative;
-}
-#cupSvg{width:100%;overflow:visible;
- filter:drop-shadow(0 15px 18px #0009)}
-.cup-bob{transform-origin:170px 170px;animation:bob 4s ease-in-out infinite}
-@keyframes bob{
- 0%,100%{transform:translateY(0) rotate(-1deg)}
- 50%{transform:translateY(-8px) rotate(1deg)}
-}
-.steam{
- fill:none;stroke:#f4dfbb;stroke-width:4;
- stroke-linecap:round;opacity:0;
- animation:steam 3s ease-in-out infinite;
-}
-.steam.s2{animation-delay:1s}
-.steam.s3{animation-delay:2s}
-@keyframes steam{
- 0%{opacity:0;transform:translateY(15px)}
- 30%{opacity:.65}
- 100%{opacity:0;transform:translateY(-35px)}
-}
-.gold-glow{animation:glow 3s ease-in-out infinite}
-@keyframes glow{50%{opacity:.3}}
-.reading{text-align:right;line-height:2.1}
-.reading h3{margin:18px 0 5px}
-.reading p{margin:0 0 13px;color:#f1e5d5}
-.quran{
- border:1px solid var(--gold);border-radius:18px;
- padding:20px;margin-top:20px;
- background:linear-gradient(140deg,#4a3054,#21152f);
-}
-.quran-verse{font-size:25px;line-height:2;color:#f7dda0}
-.reference{color:var(--gold);font-size:14px}
-#motivation{line-height:2}
-.note{font-size:13px;line-height:2;color:#cbbba7}
-.hidden{display:none}
-footer{padding:28px;color:#c7a96d}
 </style>
 </head>
-
 <body>
+
 <header>
- <div class="logo">✦ ELIAS SPIRIT ✦</div>
- <h1 style="color:#f0d18a">قراءة الفنجان</h1>
- <div class="subtitle">
-  أهلا وسهلا فيك… نورتنا! ☕<br>
-  ريّح قلبك، ركّز بنيّتك، وخلّينا نكتشف رموز الفنجان سوا.
- </div>
+  <div class="brand">Elias Spirit</div>
+  <div class="subtitle">قراءة الفنجان • رسالة رمزية لقلبك وروحك</div>
 </header>
 
-<main class="container">
+<main>
+  <section class="panel">
+    <h2>أهلاً فيك بعالم Elias Spirit ✨</h2>
+    <p>
+      خُد نفس عميق، ريّح بالك، وخلّينا نكتشف الرموز اللي ممكن تشوفها بفنجانك.
+      كل فنجان إلو شكل مختلف وقراءة مختلفة.
+    </p>
+  </section>
 
- <section class="panel reader">
-  <div class="reader-art" aria-label="رجل من دون وجه">
-   <div class="head"></div>
-   <div class="shoulder"></div>
-   <div class="body"></div>
-   <div class="arm"></div>
-  </div>
-  <div class="reader-copy">
-   <h2>رفيقك بقراءة الفنجان</h2>
-   <p>أهلا فيك يا غالي! أنا هون لنقرأ الرموز سوا.
-   خُد نفس، وخلّي هاللحظة إلك.</p>
-   <button class="secondary" onclick="speakGreeting()">🔊 اسمع الترحيب</button>
-  </div>
- </section>
+  <section class="panel">
+    <h2>لحظة قراءة الفنجان ☕</h2>
+    <div class="scene">
+      <video id="coffeeVideo" autoplay muted loop playsinline controls>
+        <source src="coffee-reading.mp4" type="video/mp4">
+      </video>
+      <div class="scene-note">
+        مشهد قراءة الفنجان – الشاب جالس إلى الطاولة، ووجهه غير ظاهر.
+      </div>
+    </div>
+    <p class="disclaimer">
+      ملاحظة: أضف فيديو باسم coffee-reading.mp4 إلى مجلد الموقع.
+      لازم يكون الفيديو بلا صوت، ويُظهر قلب الفنجان ووضعه على الصحن وتأمّل الرواسب.
+    </p>
+  </section>
 
- <section class="panel">
-  <h2>☕ فنجانك اليوم</h2>
-  <p class="subtitle">كل مرة في فنجان جديد، ورموز جديدة، ورسائل مختلفة.</p>
+  <section class="panel">
+    <h2>خلّينا نبلّش 🌙</h2>
+    <div class="form-grid">
+      <div>
+        <label for="visitor">شو منناديك؟</label>
+        <input id="visitor" placeholder="اسمك (اختياري)">
+      </div>
+      <div>
+        <label for="topic">شو الموضوع اللي ببالك؟</label>
+        <select id="topic">
+          <option value="all">قراءة عامة</option>
+          <option value="love">الحب والمشاعر</option>
+          <option value="relationship">العلاقة والارتباط</option>
+          <option value="family">العيلة والأهل</option>
+          <option value="work">الشغل والنجاح</option>
+          <option value="money">المصاري والاستقرار</option>
+          <option value="travel">السفر والتغيير</option>
+          <option value="self">النفس والقوة الداخلية</option>
+          <option value="friendship">الصداقة والثقة</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button onclick="readCup()">اقرألي فنجاني ✨</button>
+      <button class="secondary" onclick="newCup()">فنجان جديد ☕</button>
+    </div>
+  </section>
 
-  <div class="cup-scene">
-   <svg id="cupSvg" viewBox="0 0 340 300" role="img" aria-label="فنجان قهوة متحرك">
-    <defs>
-     <linearGradient id="porcelain" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#fff9ed"/>
-      <stop offset=".45" stop-color="#d5c3a9"/>
-      <stop offset="1" stop-color="#8f7965"/>
-     </linearGradient>
-     <radialGradient id="coffee">
-      <stop offset="0" stop-color="#71432a"/>
-      <stop offset=".7" stop-color="#321b12"/>
-      <stop offset="1" stop-color="#170c09"/>
-     </radialGradient>
-     <linearGradient id="gold" x1="0" x2="1">
-      <stop stop-color="#8b632f"/>
-      <stop offset=".5" stop-color="#f8df9b"/>
-      <stop offset="1" stop-color="#956b32"/>
-     </linearGradient>
-    </defs>
+  <section class="panel" id="result">
+    <h2 id="resultTitle">قراءة فنجانك</h2>
+    <div class="pattern-wrap">
+      <div class="pattern" id="pattern"></div>
+    </div>
+    <p id="cupNumber" class="disclaimer"></p>
+    <div id="readings"></div>
 
-    <path class="steam" d="M125 85 Q105 58 128 35"/>
-    <path class="steam s2" d="M165 78 Q145 50 169 24"/>
-    <path class="steam s3" d="M205 83 Q225 55 203 32"/>
-
-    <ellipse cx="170" cy="252" rx="125" ry="22" fill="#000" opacity=".35"/>
-    <ellipse cx="170" cy="230" rx="130" ry="29" fill="url(#porcelain)" stroke="url(#gold)" stroke-width="5"/>
-    <ellipse cx="170" cy="228" rx="94" ry="16" fill="#29160e"/>
-
-    <g class="cup-bob">
-     <path d="M240 110 Q315 85 299 159 Q288 201 239 174"
-       fill="none" stroke="url(#gold)" stroke-width="21"/>
-     <path d="M242 115 Q297 99 286 155 Q277 179 242 166"
-       fill="none" stroke="#d7c7ae" stroke-width="11"/>
-
-     <path d="M75 100 Q67 205 110 218 Q170 244 230 218 Q273 195 265 100Z"
-       fill="url(#porcelain)" stroke="url(#gold)" stroke-width="5"/>
-     <path d="M94 133 Q170 151 246 133" fill="none" stroke="#b48b4e" stroke-width="3"/>
-     <path d="M105 193 Q170 218 235 193" fill="none" stroke="#9d7843" stroke-width="2"/>
-
-     <ellipse cx="170" cy="101" rx="96" ry="30"
-       fill="#f3e7d6" stroke="url(#gold)" stroke-width="5"/>
-     <ellipse cx="170" cy="103" rx="81" ry="21" fill="url(#coffee)"/>
-     <g id="grounds"></g>
-     <path class="gold-glow" d="M90 105 Q170 126 250 105"
-       fill="none" stroke="#f4d28a" stroke-width="2" opacity=".7"/>
-    </g>
-   </svg>
-  </div>
-
-  <div id="cupNumber">الفنجان رقم 1 من 100</div>
-  <button onclick="readCup()">☕ إقرألي فنجاني</button>
-  <button class="secondary" onclick="newCup()">✨ فنجان جديد</button>
-  <button class="secondary" onclick="speakReading()">🔊 إسمع القراءة</button>
-  <p class="note">كل فنجان إلو رقم ورسمة مختلفة.</p>
- </section>
-
- <section class="panel hidden" id="results">
-  <h2>🔮 قراءة فنجانك</h2>
-  <div id="reading" class="reading"></div>
-
-  <div class="quran">
-   <h2>🌙 آية من القرآن الكريم</h2>
-   <div class="quran-verse" id="quranVerse"></div>
-   <p class="reference" id="quranReference"></p>
-   <h3>💛 كلمة بتقوّي قلبك</h3>
-   <p id="motivation"></p>
-  </div>
- </section>
-
- <p class="note">
-  قراءة الفنجان هون للتسلية والتأمل، وما بتكشف الغيب أو بتضمن أحداث المستقبل.
-  الآيات القرآنية للتذكير والطمأنينة، وليست تنبؤات.
- </p>
+    <div class="verse">
+      <h3>آية كريمة 🤍</h3>
+      <div class="arabic" id="verseText"></div>
+      <p id="verseReference"></p>
+      <p class="encouragement" id="encouragement"></p>
+    </div>
+    <p class="disclaimer">
+      قراءة الفنجان هون للتسلية والتأمل الرمزي، وما بتكشف الغيب أو بتضمن أحداث بالمستقبل.
+      والآية الكريمة تذكرة إيمانية مستقلة، مش علامة أو تنبؤ من الفنجان.
+    </p>
+  </section>
 </main>
 
-<footer>✦ Elias Spirit ✦</footer>
+<footer>
+  Elias Spirit © 2026 – بكل محبة 🤍
+</footer>
 
 <script>
 const readings = {
-"❤️ الحب والمشاعر":[
-"في موضوع عاطفي بعده ما أخد حقّه بالحكي. يمكن في شخص عم يحاول يقرّب منك، بس متردّد وخايف من ردّة فعلك. ما تستعجل، وخلي الأفعال تفرجيك الحقيقة. إنت بتستاهل حب فيه وضوح واهتمام.",
-"قلبك يمكن تعبان من قصة قديمة، بس هيدا ما بيعني إنو كل القصص رح تكون متلها. ما تقارن كل شخص جديد باللي مرقوا قبله. عطِ حالك فرصة تتعرّف وتفهم شو بدك عن جد.",
-"مبين إنك بدك اهتمام صادق، مش كلام حلو وبس. في فرق بين حدا بيقول إنو بيحبّك وحدا بيبرهنلك هالشي كل يوم. انتبه للتفاصيل الصغيرة، لأنّها بتكشف كتير.",
-"في مشاعر متخبّاية أو حكي ما انقال. يمكن أنت ناطر مبادرة من شخص معيّن، أو يمكن هو ناطر منك إشارة. ما تخلي التخمين يتعبك؛ الوضوح أحسن من ألف احتمال.",
-"يمكن عم تفكّر إذا العلاقة اللي بحياتك عم تعطيك الأمان اللي بتحتاجه. الحب مش بس شوق، الحب كمان احترام وثقة وراحة. احكي عن احتياجاتك وما تخاف تطلب علاقة صحية."
+love: [
+"في رمز بهالفنجان بيذكّرنا إنو القلب أوقات بيضل حامل حكي ما قدر يقولو. يمكن في مشاعر بعدها موجودة، ويمكن في ذكرى بعدها بتزور بالك. بس الأهم إنك ما تنسى إنك بتستاهل حب واضح، واهتمام ما بيخلّيك كل يوم تسأل عن مكانتك.",
+"مبين من شكل الرموز كأنو في مساحة بدها تنفتح للحب من جديد. مش ضروري يكون شخص من الماضي؛ يمكن تكون بداية مختلفة، أو طريقة جديدة بتشوف فيها حالك. خليك منفتح، بس ما تتنازل عن راحتك وكرامتك كرمال حدا.",
+"هالقراءة بتدعوك تنتبه للتفاصيل الصغيرة: كلمة حلوة، اهتمام صادق، أو تصرّف بيحكي أكتر من ألف وعد. الحب مش بس كلام، الحب كمان أمان واحترام واستمرارية.",
+"يمكن بقلبك سؤال عن شخص ما عم يعبّر عن اللي جوّاتو. ما فينا نعرف شو عم يفكّر من شكل الفنجان، بس فيك تراقب أفعالو وتحكي بصراحة عن اللي ناقصك. الوضوح أريح من الانتظار الطويل.",
+"في معنى رمزي عن الاشتياق والحنين. إذا في حدا مشتاقلو، اسأل حالك إذا رجعتو لبعض رح تكون بداية صحية، أو رجعة لنفس التعب القديم. قلبك مهم، وراحتك كمان مهمة."
 ],
-"💭 الاشتياق والأفكار":[
-"في حدا ممكن يكون عم يرجع بذاكرتو لمواقف جمعتكن. يمكن في اشتياق، بس الاشتياق لحالو مش دليل إنو الشخص جاهز يرجع أو يصلّح اللي صار. خليك واقعي واحمي قلبك.",
-"في كلام بقلبك بعدك ما قدرت تقولو. يمكن خايف تخسر شخص، أو خايف تسمع جواب ما بيعجبك. بس كتمان كل شي بيزيد التعب. جرّب تعبّر عن حالك بطريقة هادية وواضحة.",
-"الرسمة بتشبه طريق طويل بين شخصين. يمكن صار في بُعد أو قلّ التواصل، بس بعد في أسئلة براسك. اسأل حالك إذا بدك الشخص نفسه، أو بدك الإحساس الحلو اللي كنت تحسّه معه.",
-"في ذكرى عم ترجع على بالك من وقت للتاني. مش ضروري ترجع تعيشها حتى تفهمها. أوقات منحتاج نتذكّر لنتعلّم، وبعدين نكمّل طريقنا.",
-"يمكن في شخص عم يسأل عنك أو بيتذكّرك من بعيد، بس ما تبني قرارك على إشارات مبهمة. اللي عنده نية واضحة بيقدر يحكي معك بصراحة."
+relationship: [
+"الرمز هون بيحكي عن علاقة بدها توازن. مش لازم طرف واحد يضل يعطي ويستنى. العلاقة الحلوة فيها اهتمام متبادل، ووقت للحكي، وقدرة على حل الخلافات من دون تجريح.",
+"إذا في موضوع ارتباط أو زواج ببالك، خُد وقتك لتعرف الشخص على حقيقته. الحب مهم، بس كمان التفاهم والمسؤولية والاحترام والأمان اليومي.",
+"في إشارة رمزية لباب حوار لازم ينفتح. يمكن في كلام متراكم أو سوء فهم. جرّب تحكي بهدوء وتسمع كمان، بدل ما تترك التخمين يكبّر المسافة.",
+"إذا عم تفكر بالانفصال أو الاستمرار، ما تخلي قراءة رمزية تقرر عنك. فكّر بسلامتك وكرامتك، وبإذا العلاقة فيها احترام وتغيير حقيقي، مش وعود وبس.",
+"هالفنجان بيذكّرك إنو الغيرة مش دليل حب لحالها، والثقة ما بتنبنى بالمراقبة. بتنبنى بالصدق والحدود الواضحة والتصرفات المتناسقة."
 ],
-"💍 الزواج والعلاقة":[
-"في رغبة بالاستقرار وبعلاقة فيها أمان واحترام. يمكن عم تفكّر إذا الشخص اللي بحياتك مناسب للمستقبل. خُد وقتك وشوف إذا في تفاهم حقيقي بيناتكن.",
-"إذا موضوع الزواج شاغل بالك، تذكّر إنو القرار الكبير بدّه راحة وقناعة، مش ضغط من الناس أو خوف من التأخير. اختار اللي بيحترمك وبيفهمك.",
-"في حديث مهم ممكن ينفتح بينك وبين الشريك عن المستقبل والمسؤولية. حاول تسمع متل ما بتحكي، لأنّ التفاهم بيبلّش لما الطرفين يحسّوا إنّن مسموعين.",
-"يمكن تكون عم تسأل حالك إذا العلاقة بعدها بتستاهل المحاولة. فكّر بالاحترام والثقة والجهد من الطرفين، مش بس بالذكريات الحلوة.",
-"رمز الباب بيوحي بمرحلة جديدة بالعلاقة، أو بقرار بدّه شجاعة. ما في جواب جاهز؛ الأهم تكون مرتاح وما تتنازل عن كرامتك."
+family: [
+"في معنى عن دفى العيلة، وعن أهمية كلمة طيبة بين الأهل والأولاد. أوقات أبسط سؤال مثل كيفك؟ بيعمل فرق كبير بقلب حدا قريب منك.",
+"يمكن في مسؤوليات عائلية عم تاخد من طاقتك. حاول تساعد قد ما فيك، بس تذكّر إنك كمان بحاجة لراحة وحدود صحية.",
+"الرموز بتدعوك تصلّح علاقة فيها زعل إذا كان هالشي آمن ومناسب إلك. مش كل خلاف لازم يضل مفتوح، ومش كل صلح لازم يكون على حساب كرامتك.",
+"إذا بالك مشغول بالأولاد أو بتكوين عيلة، خفّف الضغط عن حالك. هيدي مواضيع بدها حوار وتخطيط ودعم، وما في رمز بالفنجان بيقدر يتنبأ بالحمل أو يحدد نتيجته.",
+"في تذكير إنو العيلة مش بس قرابة؛ هي كمان حنان واحترام ووجود. قرّب من الناس اللي بتحسّ معهن بالأمان."
 ],
-"🏡 العيلة والأولاد":[
-"في موضوع عائلي بدّه حكي هادي ومن دون عصبية. يمكن كل شخص شايف القصة من زاوية مختلفة، بس كلمة طيبة ممكن تفتح باب تفاهم.",
-"مبين إنك شايل همّ حدا من العيلة وعم تفكّر فيه كتير. ما تنسى إنك كمان بحاجة لراحة، ومش لازم تحمل كل المسؤوليات لحالك.",
-"العيلة إلها مكانة كبيرة بقلبك، بس أوقات لازم تحط حدود صحية حتى تضل المحبة موجودة من دون ضغط أو زعل متراكم.",
-"إذا بالك مشغول بموضوع الأولاد أو تكوين عيلة، خُد وقتك بالحكي والتخطيط. هالقراءة ما بتقدر تحدد حمل أو نتيجة صحية؛ هيدي أمور إلها طرقها الطبية الخاصة.",
-"في فرصة لتقريب المسافات بينك وبين شخص من العيلة. يمكن مكالمة أو زيارة صغيرة تعمل فرق أكبر من اللي متوقّعه."
+work: [
+"في معنى رمزي عن فرصة لتطوّر مهارة عندك. يمكن خطوة صغيرة بالشغل اليوم تفتحلك مجال أكبر بكرا. حضّر حالك، وتعلّم، وما تستهين بتعبك.",
+"إذا حاسس إنك واقف بمحلّك، جرّب تقسّم هدفك لخطوات واضحة. مش ضروري يتغيّر كل شي بيوم واحد؛ الاستمرار أوقات أقوى من الحماس المؤقت.",
+"الرمز بيذكّرك إنو نجاحك ما لازم يكون على حساب صحتك وراحتك. نظّم وقتك، واطلب حقك بطريقة واضحة ومحترمة.",
+"يمكن عندك فكرة مشروع أو تغيير مهني. اكتب الإيجابيات والمخاطر والتكاليف، وخد قرارك على معلومات حقيقية مش على الخوف أو الاندفاع.",
+"في معنى عن تقدير الذات. ما تقيس قيمتك بس برأي مدير أو زميل. شغلك مهم، بس قيمتك أكبر من منصب أو راتب."
 ],
-"💼 الشغل والنجاح":[
-"في فكرة مهنية عم تكبر براسك، ويمكن بعدك مش عارف من وين تبدأ. قسّمها لخطوات صغيرة، وما تستنى الظروف تكون مثالية حتى تتحرّك.",
-"يمكن تكون حاسس إنو تعبك مش عم ينعرف متل ما لازم. وثّق شغلك واحكي عن إنجازاتك بثقة، وما تقلّل من قيمة اللي عم تعمله.",
-"رمز الطريق بيوحي بتغيير مهني أو خيار جديد. قبل ما تقرّر، قارن بين الفرص وشوف أي طريق بيعطيك تعلّم واستقرار أكتر.",
-"في تعاون أو تعارف مهني ممكن يفيدك. خليك منفتح على الأفكار الجديدة، بس اتفق من الأول على المسؤوليات والتفاصيل.",
-"إذا عم تدور على شغل، ما تعتبر التأخير رفض نهائي. راجع سيرتك الذاتية، وسّع بحثك، واطلب مساعدة من ناس بتثق فيهن."
+money: [
+"هالقراءة بتدعوك للتنظيم المالي. راجع مصاريفك، حدّد أولوياتك، وحاول تحط مبلغ صغير جانباً إذا بتقدر. الاستقرار غالباً بيبلّش بخطوات واقعية.",
+"إذا في قرار مالي ببالك، ما تستعجل. قارن الخيارات وافهم الشروط والمخاطر قبل ما تلتزم. ما في قراءة فنجان بتضمن ربح أو ثروة.",
+"في معنى رمزي عن الصبر وبناء الأساس. مش كل تقدّم بيكون سريع وواضح، بس العادات الصغيرة ممكن تعمل فرق مع الوقت.",
+"يمكن عم تحمل همّ مصاريف أو التزامات. جرّب تطلب مساعدة أو تستشير شخص موثوق إذا احتجت، وما تخجل إنك ترتّب أمورك خطوة خطوة.",
+"الرمز بيذكّرك إنو المصاري وسيلة للاستقرار، مش مقياس لقيمتك. اهتم بأمانك المالي، وبنفس الوقت ما تنسى الأشياء اللي بتعطي حياتك معنى."
 ],
-"💰 المال والاستقرار":[
-"في بالك موضوع مصاري أو التزام مالي عم ياخد من تفكيرك. حاول ترتّب أولوياتك وتعرف وين عم تروح المصاريف قبل ما تاخد قرار كبير.",
-"الاستقرار بيجي من خطوات صغيرة ومنظّمة، مش من مغامرة مستعجلة. خُد وقتك قبل أي اتفاق مالي واقرأ التفاصيل منيح.",
-"يمكن عندك رغبة تفتح مشروع أو تزيد دخلك. الفكرة بدها دراسة وتخطيط، واسأل عن التفاصيل قبل ما تحط مصرياتك فيها.",
-"ما تقيس نجاحك بسرعة غيرك. كل شخص عنده ظروفه وطريقه. ركّز على تقدّمك وعلى القرارات اللي بتقدر تتحكّم فيها.",
-"في فرصة تتعلّم مهارة أو تطوّر شغلك بطريقة تساعدك مادياً على المدى الطويل. الاستثمار بقدراتك ممكن يكون خطوة مفيدة."
+travel: [
+"في معنى عن التغيير والخروج من الروتين. يمكن رحلة، تعلّم جديد، أو حتى تغيير بسيط بطريقة يومك. خلي فضولك حيّ، وخطّط قبل أي خطوة كبيرة.",
+"إذا السفر ببالك، حضّر أوراقك وميزانيتك وتفاصيلك العملية. الأمل حلو، والتخطيط بيساعده يصير خطوة واقعية.",
+"الرموز بتذكّرك إنو أوقات التغيير بيبلّش من جوّاتنا قبل ما يتغيّر المكان. اسأل حالك شو بدك تترك وراك، وشو بدك تاخد معك.",
+"يمكن في قرار مأجّلو من فترة. اكتب شو بتربح وشو بتخسر، واحكي مع شخص بتثق فيه. القرار الأفضل هو اللي بتفهم تبعاته.",
+"في دعوة لتجربة شي جديد ولو صغير. تعرّف على مكان، شخص، أو فكرة مختلفة. مش كل تغيير لازم يكون كبير ليكون إلو معنى."
 ],
-"🧿 الصداقة والناس":[
-"يمكن في صداقة بدها توضيح، لأنّ في شغلات انفهِمت غلط أو ضلّت بالقلب. إذا العلاقة بتهمّك، احكي بصراحة ومن دون اتهامات.",
-"مش كل حدا قريب منك بيعرف شو عم تمرق فيه. اختار مين بتشاركه أسرارك، وخلي الثقة تنبنى شوي شوي.",
-"في شخص بحياتك بيقدّر وجودك حتى لو ما بيعرف يعبّر كتير. انتبه للناس اللي بتوقف حدّك بالأفعال مش بس بالحكي.",
-"إذا حسّيت إنك عم تعطي أكتر ما عم تاخد، وقف شوي وراجع حدودك. الصداقة الحلوة فيها اهتمام متبادل.",
-"يمكن تتعرّف على ناس جداد من خلال شغل أو مناسبة أو نشاط بتحبّه. خليك على طبيعتك وما تضطر تمثّل شخصية مش إنت."
+self: [
+"أهم رسالة بهالفنجان إنك ما تنسى حالك. إنت كمان بتستاهل اهتمامك ووقتك وحنانك. ما لازم تكون قوي طول الوقت.",
+"يمكن مرقت بفترة ضغط وخليت احتياجاتك لآخر اللائحة. جرّب ترجع للأشياء اللي بتريحك: نوم كافي، مشي، حكي مع شخص آمن، ووقت إلك.",
+"في معنى عن بداية صفحة جديدة مع نفسك. سامح حالك على أخطاء تعلّمت منها، وخلي التجربة تعلّمك بدل ما تضل تعاقبك.",
+"ما تقارن طريقك بطريق غيرك. كل شخص عنده ظروفه وتوقيته. ركّز على تقدّمك ولو كان بسيط، واحتفل بالخطوات الصغيرة.",
+"هالرمز بيذكّرك إنو الحدود مش قسوة. فيك تحب الناس وتحترمهم، وبنفس الوقت تقول لا للأشياء اللي بتتعبك."
 ],
-"✈️ السفر والتغيير":[
-"رمز الطريق بيوحي بالتغيير والخروج من الروتين. يمكن نفسك تسافر، أو تغيّر جو، أو تبلّش تجربة مختلفة.",
-"في قرار عم تأجّله لأنك خايف من المجهول. جرّب تجمع المعلومات وتدرس الخيارات بدل ما تضلّ واقف بين الخوف والرغبة.",
-"يمكن يكون في حنين لمكان أو بلد أو ناس بعيدين عنك. حافظ على التواصل، وحط خطة واقعية إذا بدك تزور أو تنتقل.",
-"التغيير مش دايماً بيكون سفر. أوقات بيبلّش من عادة جديدة، أو طريقة تفكير مختلفة، أو قرار صغير بتاخده لمصلحتك.",
-"إذا عندك خطة انتقال أو سفر، انتبه للأوراق والميزانية والتفاصيل العملية. الحلم الحلو بيصير أقرب لما يكون إلو ترتيب."
+friendship: [
+"في معنى عن الصداقة اللي بتبين وقت الحاجة، مش بس وقت الضحك. قرّب من الناس اللي بتسمعك وبتحترم خصوصيتك.",
+"إذا في زعل بينك وبين صديق، يمكن الحوار الصريح يساعد. بس الصداقة الصحية بدها اعتذار وتغيير من الطرفين، مش طرف واحد دايماً يتنازل.",
+"الرمز بيدعوك تنتبه للثقة. مش لازم تحكي كل أسرارك بسرعة؛ خلي الوقت والمواقف يفرجوك مين بيحافظ على كلامك.",
+"يمكن في فرصة تتعرف على ناس جدد من خلال اهتمام أو نشاط بتحبّه. خليك على طبيعتك، وما تضغط على حالك لترضي الكل.",
+"في تذكير إنو الوحدة أوقات بتكون أريح من صحبة بتستنزفك. اختار العلاقات اللي بتحسّ فيها إنك مقبول ومحترم."
 ],
-"🌙 النفس والقوة الداخلية":[
-"يمكن عم تعطي غيرك اهتمام أكتر من اللي عم تعطيه لحالك. تذكّر إنك كمان بتستاهل الراحة والحنان والوقت الخاص فيك.",
-"في تعب قديم بعده مأثّر على ثقتك بنفسك. ما تستعجل تتخطّاه، وخلي كل خطوة صغيرة دليل إنك عم ترجع توقف على إجريك.",
-"الفنجان بيحكي عن صفحة بدك تسكّرها بقلبك. مش ضروري تنسى كل شي، بس فيك تختار ما تخلي الماضي يتحكّم بكل قرار جديد.",
-"يمكن محتاج تبعد شوي عن الضجيج وتسمع صوتك الداخلي. خُد وقت للراحة، واكتب شو بدك فعلاً بعيداً عن توقعات الناس.",
-"عندك قوة يمكن إنت مش منتبهلها. كل مرة مرقت بظرف صعب وتابعت، كنت عم تثبت لحالك إنك قادر تتعلّم وتكمّل."
-],
-"✨ المفاجآت والفرص":[
-"في تفصيل صغير ممكن يلفت انتباهك ويفتح قدّامك فكرة جديدة. خليك منتبه للفرص، بس ما تعتبر كل صدفة وعد أكيد.",
-"يمكن توصلك رسالة أو يصير حديث كنت ناطره. استقبل الأمور بهدوء، وخلي الحكم على الموقف بعد ما تعرف كل التفاصيل.",
-"في باب جديد ممكن يفتح من خلال شخص أو تجربة. اسأل، تعلّم، وجرّب إذا كانت الخطوة مناسبة إلك.",
-"الرسمة فيها شكل نجمة، ورمزها هون هو الأمل والطموح. حط هدف واضح واشتغل عليه بدل ما تضلّ ناطر اللحظة المثالية.",
-"يمكن تتغيّر نظرتك لموضوع كنت شايفه بطريقة وحدة. أوقات الحل بيكون موجود بس بدّه زاوية نظر مختلفة."
+all: [
+"في هالفنجان معنى عن مرحلة عم تعيد فيها ترتيب أفكارك. يمكن مش كل الأجوبة واضحة هلّق، بس فيك تبدأ بخطوة صغيرة وتترك الباقي يتوضّح مع الوقت.",
+"الرمز بيحكي عن الصبر. مش كل شي بيتأخر يعني ضاع، ومش كل باب بينسكر يعني الطريق خلص. خليك واقعي ومتفائل بنفس الوقت.",
+"يمكن في حكي بقلبك بعده ما طلع. جرّب تعبّر عن اللي بتحس فيه بطريقة هادية وواضحة، بدل ما تتركه يتراكم.",
+"في معنى عن التوازن بين العطاء والأخذ. ساعد غيرك، بس ما تنسى حاجاتك وحدودك. راحتك مش أنانية.",
+"هالقراءة بتدعوك تنتبه للفرص الصغيرة حواليك. أوقات التغيير بيبلّش بفكرة، مكالمة، أو قرار بسيط بتاخده اليوم."
 ]
 };
 
-const quranVerses=[
-{v:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",r:"سورة الشرح – الآية 6",m:"يمكن عم تمرق بفترة صعبة، بس ما تفقد الأمل. خليك صبور، وذكّر حالك إنو الأيام بتتغيّر."},
-{v:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",r:"سورة الزمر – الآية 53",m:"ما تيأس من رحمة ربنا. حتى لو تعبت، فيك ترجع تبلّش من جديد وتسامح حالك."},
-{v:"فَإِنِّي قَرِيبٌ",r:"سورة البقرة – الآية 186",m:"إذا في شي بقلبك وما قدرت تحكيه لحدا، خُد لحظة وادعي من قلبك."},
-{v:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",r:"سورة البقرة – الآية 153",m:"ما تخلي التأخير يكسرك. خليك ثابت، واشتغل على اللي بإيدك."},
-{v:"وَلَا تَهِنُوا وَلَا تَحْزَنُوا",r:"سورة آل عمران – الآية 139",m:"ما تسمح لخيبة أو تجربة صعبة تنسيك قيمتك. قوم من جديد."},
-{v:"وَقُل رَّبِّ زِدْنِي عِلْمًا",r:"سورة طه – الآية 114",m:"كل يوم في فرصة تتعلّم شي جديد. ما توقف تطوّر حالك."},
-{v:"وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ",r:"سورة هود – الآية 88",m:"إعمل اللي عليك، وخطّط منيح، واستعن بربنا بكل خطوة."},
-{v:"فَاذْكُرُونِي أَذْكُرْكُمْ",r:"سورة البقرة – الآية 152",m:"خلي ذكر الله قريب من قلبك، وخصّص لحالك وقت للهدوء والدعاء."},
-{v:"وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ",r:"سورة البقرة – الآية 45",m:"وقت تتعب، خُد نفس وارجع لربنا بالصلاة والدعاء."},
-{v:"رَبِّ اشْرَحْ لِي صَدْرِي",r:"سورة طه – الآية 25",m:"إذا بالك مشغول وقلبك مضغوط، اطلب من ربنا راحة البال والوضوح."},
-{v:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",r:"سورة آل عمران – الآية 173",m:"اعمل اللي بتقدر عليه، واترك اللي خارج قدرتك على الله."},
-{v:"وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى",r:"سورة الضحى – الآية 5",m:"ما تحكم على حياتك من مرحلة وحدة. خليك متفائل وكمّل سعيك."},
-{v:"وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ",r:"سورة الحديد – الآية 4",m:"حتى بالأوقات اللي بتحس فيها بالوحدة، تذكّر قرب الله."},
-{v:"إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ",r:"سورة آل عمران – الآية 159",m:"توكل على الله وخُد بالأسباب. حط هدف وبلّش خطوة خطوة."},
-{v:"إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ",r:"سورة التوبة – الآية 120",m:"ما تستهين بأي خير بتعمله. خليك صاحب قلب طيب ونيّة صافية."},
-{v:"أَلَيْسَ اللَّهُ بِكَافٍ عَبْدَهُ",r:"سورة الزمر – الآية 36",m:"لما تحس بالخوف، فيك تلجأ لربنا وتطلب منه القوة والطمأنينة."},
-{v:"لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",r:"سورة التوبة – الآية 40",m:"إذا قلبك حزين، احكي مع شخص بتثق فيه، واطلب من الله السكينة."},
-{v:"إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ",r:"سورة البقرة – الآية 222",m:"ما تخلي الماضي يمنعك تتغيّر. التوبة وبداية جديدة ممكن يفتحوا طريق أحسن."},
-{v:"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى",r:"سورة النجم – الآية 39",m:"تعبك وسعيك مهمّين. ركّز على خطواتك وما تستسلم من أول عقبة."},
-{v:"ادْعُونِي أَسْتَجِبْ لَكُمْ",r:"سورة غافر – الآية 60",m:"قرّب من ربنا بالدعاء، واطلب منه الخير والهداية وراحة القلب."}
+const verses = [
+{t:"وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",r:"سورة الضحى – الآية ٥",m:"خلّي أملك بالله كبير، وخد يومك خطوة خطوة."},
+{t:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",r:"سورة الشرح – الآية ٥",m:"حتى بالأيام الصعبة، تذكّر إنو الصبر والقوة بيساعدوك تكمل."},
+{t:"لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",r:"سورة التوبة – الآية ٤٠",m:"إنت مش مضطر تواجه كل شي بقلب خايف. استمدّ القوة من إيمانك."},
+{t:"وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ",r:"سورة الحديد – الآية ٤",m:"خلي قلبك مطمّن، وخلّي خطواتك مليانة خير."},
+{t:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",r:"سورة البقرة – الآية ١٥٣",m:"الصبر مش ضعف؛ أوقات هو أكبر دليل على القوة."},
+{t:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",r:"سورة الطلاق – الآية ٣",m:"اسعى وخطّط، وتوكّل على الله بقلب مطمّن."},
+{t:"رَبِّ اشْرَحْ لِي صَدْرِي",r:"سورة طه – الآية ٢٥",m:"اطلب راحة القلب ووضوح الفكر، وخد وقتك."},
+{t:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",r:"سورة الشرح – الآية ٦",m:"ما تفقد الأمل، وخلي عندك ثقة إنك قادر تتجاوز الصعوبات."},
+{t:"وَقُل رَّبِّ زِدْنِي عِلْمًا",r:"سورة طه – الآية ١١٤",m:"كل يوم في فرصة تتعلّم وتكبر وتفهم حالك أكتر."},
+{t:"أَلَيْسَ اللَّهُ بِكَافٍ عَبْدَهُ",r:"سورة الزمر – الآية ٣٦",m:"خلي ثقتك بالله سند إلك بكل مرحلة."}
 ];
 
-const extraMotivation=[
-"إنت بتستاهل راحة البال، وما لازم ترضي كل الناس على حساب حالك.",
-"خلي قلبك طيب، بس ما تنسى تحط حدود وتحافظ على كرامتك.",
-"بلّش من مطرح ما إنت، مش لازم تكون كل الظروف مثالية.",
-"ما تقيس قيمتك باهتمام شخص أو برأي حدا فيك.",
-"كل مرحلة صعبة ممكن تعلّمك شي جديد عن حالك.",
-"سامح حالك على اللي فات، وتعلّم وخليك مكفّي لقدّام.",
-"خلي أملك بالله كبير، وخطواتك بالحياة مدروسة."
-];
+const topics = {
+love:"الحب والمشاعر",
+relationship:"العلاقة والارتباط",
+family:"العيلة والأهل",
+work:"الشغل والنجاح",
+money:"المصاري والاستقرار",
+travel:"السفر والتغيير",
+self:"النفس والقوة الداخلية",
+friendship:"الصداقة والثقة",
+all:"قراءة عامة"
+};
 
-let cupNumber=1;
-let currentSpeech="";
+let currentCup = 0;
+let seed = 0;
 
-function randomSeed(seed){
- let x=Math.sin(seed*127.1+311.7)*43758.5453;
- return x-Math.floor(x);
+function randomCup(){
+  currentCup = Math.floor(Math.random()*100)+1;
+  seed++;
+  return currentCup;
 }
 
-function drawCup(n){
- const g=document.getElementById("grounds");
- g.innerHTML="";
- const count=40+(n%35);
- for(let i=0;i<count;i++){
-  const rand=randomSeed(n*19+i*7);
-  const rand2=randomSeed(n*31+i*11);
-  const rand3=randomSeed(n*43+i*13);
-  const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
-  c.setAttribute("cx",95+rand*150);
-  c.setAttribute("cy",82+rand2*37);
-  c.setAttribute("r",1.5+rand3*5);
-  c.setAttribute("fill",i%3===0?"#1b0d08":"#58321e");
-  c.setAttribute("opacity",.55+rand3*.4);
-  g.appendChild(c);
- }
- for(let i=0;i<8;i++){
-  const x=105+randomSeed(n*71+i*5)*120;
-  const y=85+randomSeed(n*83+i*9)*30;
-  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
-  path.setAttribute("d",`M${x} ${y} q 9 -10 17 2 t 17 0`);
-  path.setAttribute("stroke","#29150d");
-  path.setAttribute("stroke-width",2+randomSeed(n+i)*3);
-  path.setAttribute("fill","none");
-  g.appendChild(path);
- }
- document.getElementById("cupNumber").textContent=
-  "الفنجان رقم "+n+" من 100";
-}
-
-function newCup(){
- cupNumber=cupNumber%100+1;
- drawCup(cupNumber);
- document.getElementById("results").classList.add("hidden");
- currentSpeech="";
+function patternSVG(number){
+  const count = 9 + (number % 13);
+  let shapes = "";
+  for(let i=0;i<count;i++){
+    const x = 25 + ((i*37 + number*13)%290);
+    const y = 20 + ((i*53 + number*19)%210);
+    const rx = 5 + ((i*7+number)%20);
+    const ry = 3 + ((i*11+number)%12);
+    const rotate = (i*29+number*7)%180;
+    shapes += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rotate} ${x} ${y})" fill="#57351f" opacity=".${45+(i%5)*10}"/>`;
+  }
+  for(let i=0;i<5;i++){
+    const x=35+((i*61+number*17)%260);
+    const y=30+((i*43+number*23)%190);
+    shapes += `<path d="M ${x} ${y} q 18 10 5 28 q -12 12 9 23" fill="none" stroke="#57351f" stroke-width="${2+i%3}" opacity=".7"/>`;
+  }
+  return `<svg viewBox="0 0 340 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${shapes}</svg>`;
 }
 
 function readCup(){
- drawCup(cupNumber);
- const output=document.getElementById("reading");
- output.innerHTML="";
- let spoken=[];
- const entries=Object.entries(readings);
- const shift=(cupNumber-1)%entries.length;
+  const topic = document.getElementById("topic").value;
+  const name = document.getElementById("visitor").value.trim();
+  const number = randomCup();
+  const pool = readings[topic] || readings.all;
+  const offset = (number-1)%pool.length;
+  const selected = [
+    pool[offset],
+    pool[(offset+2)%pool.length],
+    pool[(offset+4)%pool.length]
+  ];
+  const verse = verses[(number-1)%verses.length];
 
- entries.forEach((entry,i)=>{
-  const category=entries[(i+shift)%entries.length];
-  const options=category[1];
-  const index=(cupNumber*3+i*2)%options.length;
-  const text=options[index];
-  const section=document.createElement("section");
-  const heading=document.createElement("h3");
-  const paragraph=document.createElement("p");
-  heading.textContent=category[0];
-  paragraph.textContent=text;
-  section.append(heading,paragraph);
-  output.appendChild(section);
-  spoken.push(category[0]+". "+text);
- });
-
- const q=quranVerses[(cupNumber-1)%quranVerses.length];
- document.getElementById("quranVerse").textContent=q.v;
- document.getElementById("quranReference").textContent=q.r;
- document.getElementById("motivation").textContent=
-  q.m+" "+extraMotivation[(cupNumber-1)%extraMotivation.length];
-
- currentSpeech=spoken.join(" ");
- document.getElementById("results").classList.remove("hidden");
- document.getElementById("results").scrollIntoView({behavior:"smooth"});
+  document.getElementById("result").style.display="block";
+  document.getElementById("resultTitle").textContent =
+    name ? `يا أهلا ${name}، هيدي قراءة فنجانك 🤍` : "هيدي قراءة فنجانك 🤍";
+  document.getElementById("cupNumber").textContent =
+    `الفنجان رقم ${number} من ١٠٠ – ${topics[topic]}`;
+  document.getElementById("pattern").innerHTML=patternSVG(number);
+  document.getElementById("readings").innerHTML=selected.map((text,i)=>`
+    <div class="reading">
+      <h3>${["الرمز الأول","الرمز الثاني","رسالة إلك"][i]}</h3>
+      <p>${text}</p>
+    </div>`).join("");
+  document.getElementById("verseText").textContent=verse.t;
+  document.getElementById("verseReference").textContent=verse.r;
+  document.getElementById("encouragement").textContent=verse.m;
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 
-function speakGreeting(){
- speak("أهلا فيك، نورتني! ريّح قلبك، وخد نفس، وخلّينا نقرأ رموز الفنجان سوا.");
-}
-
-function speakReading(){
- if(!currentSpeech){
+function newCup(){
   readCup();
- }
- speak(currentSpeech);
 }
-
-function speak(text){
- if(!("speechSynthesis" in window)){
-  alert("ميزة الصوت مش مدعومة بهالمتصفح.");
-  return;
- }
- window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="ar-LB";
- utterance.rate=.88;
- utterance.pitch=.82;
- window.speechSynthesis.speak(utterance);
-}
-
-drawCup(1);
 </script>
 </body>
 </html>
