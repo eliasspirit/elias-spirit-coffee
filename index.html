@@ -373,6 +373,12 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
 .pickone{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px;text-align:center}
 .pickone .btn{min-width:220px;justify-content:center}
 .picknote{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7;max-width:44ch}
+.pickchoice{display:none;flex-direction:column;align-items:center;gap:12px;padding:14px 0 6px;text-align:center}
+.pickchoice.on{display:flex;animation:fadein .35s ease}
+.chooseq{margin:0;color:var(--text);font-size:1.05rem;line-height:1.8;max-width:40ch}
+.pickerow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pickerow .btn{justify-content:center}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -421,9 +427,16 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
    <input type="text" id="visitorName" maxlength="40" autocomplete="nickname" placeholder="اكتب اسمك هون...">
    <small id="nameHint">اكتب اسمك أو اسم مستعار، وبنناديك فيه بالقراءة. اختياري.</small>
   </div>
-  <div class="pickone">
+  <div class="pickone" id="pickSingle">
    <button class="btn btn-gold" id="pickCup" type="button">افتح فنجان</button>
    <p class="picknote" id="pickNote">اضغط وبيطلعلك فنجان، واقرا اللي فيه على مهلك.</p>
+  </div>
+  <div class="pickchoice" id="pickChoice">
+   <p class="chooseq" id="chooseQ">بدك تصوّر فنجانك أو بدك فنجان عشوائي؟</p>
+   <div class="pickerow">
+    <button class="btn btn-ghost" id="choosePhoto" type="button">صوّر فنجانك</button>
+    <button class="btn btn-gold" id="chooseRandom" type="button">فنجان عشوائي</button>
+   </div>
   </div>
  </section>
 
@@ -578,6 +591,7 @@ window.COF.ar={
   greet:'اسمع يا {n}، ',
   ctaCups:'اختار فنجانك',
   pickBtn:'افتح فنجان',pickNote:'اضغط وبيطلعلك فنجان، واقرا اللي فيه على مهلك.',
+  chooseQ:'بدك تصوّر فنجانك أو بدك فنجان عشوائي؟',choosePhoto:'صوّر فنجانك',chooseRandom:'فنجان عشوائي',
   ctaPhoto:'صوّر فنجانك وابعته',
   cupsTitle:'الفناجين',
   cupsSub:'كل فنجان قصة، وكل قراءة مفصّلة على مهلك.',
@@ -860,6 +874,7 @@ window.COF.en={
   greet:'Listen, {n}, ',
   ctaCups:'Choose your cup',
   pickBtn:'Open a cup',pickNote:'Tap and a cup comes to you — read it slowly.',
+  chooseQ:'Do you want to photograph your cup, or would you like a random cup?',choosePhoto:'Photograph my cup',chooseRandom:'Random cup',
   ctaPhoto:'Photograph your cup',
   cupsTitle:'The Cups',
   cupsSub:'Every cup holds a story, and every reading is detailed. Take your time.',
@@ -1142,6 +1157,7 @@ window.COF.de={
   greet:'Hör zu, {n}, ',
   ctaCups:'Wähle deine Tasse',
   pickBtn:'Tasse öffnen',pickNote:'Tippe und eine Tasse kommt zu dir — lies sie in Ruhe.',
+  chooseQ:'Möchtest du deine Tasse fotografieren oder eine zufällige Tasse?',choosePhoto:'Tasse fotografieren',chooseRandom:'Zufällige Tasse',
   ctaPhoto:'Fotografiere deine Tasse',
   cupsTitle:'Die Tassen',
   cupsSub:'Jede Tasse trägt eine Geschichte, und jede Lesung ist ausführlich. Nimm dir Zeit.',
@@ -2429,7 +2445,7 @@ function applyStatic(){
  var map={
   brandSub:'brandSub',langLbl:'langLbl',heroKick:'heroKick',heroTitle:'heroTitle',heroSub:'heroSub',heroSub2:'heroSub2',
   langNote:'langNote',langHint:'langHint',ctaCups:'ctaCups',ctaPhoto:'ctaPhoto',cupsTitle:'cupsTitle',cupsSub:'cupsSub',
-  pickCup:'pickBtn',pickNote:'pickNote',phTitle:'phTitle',phSub:'phSub',dropText:'dropText',dropHint:'dropHint',previewNote:'previewNote',
+  pickCup:'pickBtn',pickNote:'pickNote',chooseQ:'chooseQ',choosePhoto:'choosePhoto',chooseRandom:'chooseRandom',phTitle:'phTitle',phSub:'phSub',dropText:'dropText',dropHint:'dropHint',previewNote:'previewNote',
   sendPhoto:'sendWa',clearPhoto:'clearPhoto',st1:'st1',st2:'st2',st3:'st3',photoWaNote:'photoWaNote',
   askTitle:'askTitle',askSub:'askSub',sendButton:'askBtn',askHint:'askHint',nextButton:'next',
   hopeTr:'hopeTr',hopeText:'hopeText',disclaimer:'disclaimer',footerNote:'footerNote',footBack:'footBack',
@@ -2826,7 +2842,9 @@ function bind(){
   btns[i].addEventListener('click',function(){setLang(this.getAttribute('data-lang'))});
  }
  if($('cupMore')) $('cupMore').onclick=function(){ shown=Math.min(shown+PAGE,TOTAL); renderCups(); };
- [ $('pickCup'), $('ctaCups') ].forEach(function(btn){ if(!btn) return; btn.onclick=function(e){ e.preventDefault(); openCup(Math.floor(Math.random()*PHN)); }; });
+ [ $('pickCup'), $('ctaCups'), $('chooseRandom') ].forEach(function(btn){ if(!btn) return; btn.onclick=function(e){ e.preventDefault(); openCup(Math.floor(Math.random()*PHN)); }; });
+ var cph=$('choosePhoto');
+ if(cph) cph.onclick=function(e){ e.preventDefault(); $('photo').scrollIntoView({behavior:'smooth',block:'start'}); };
  $('nextButton').onclick=function(){
   var n=Math.floor(Math.random()*TOTAL);
   if(n===curIdx)n=(n+1)%TOTAL;
@@ -2844,8 +2862,16 @@ function bind(){
  cup.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tapCup()}});
  var vn=$('visitorName');
  if(visitor)vn.value=visitor;
+ function syncPick(){
+  var has=vn.value.trim().length>0;
+  var a1=$('pickSingle'), b1=$('pickChoice');
+  if(a1) a1.style.display=has?'none':'';
+  if(b1) b1.className='pickchoice'+(has?' on':'');
+ }
+ syncPick();
  vn.addEventListener('input',function(){
   visitor=vn.value.trim();
+  syncPick();
   try{localStorage.setItem('cof_name',visitor)}catch(e){}
   if(document.body.classList.contains('reading-mode'))renderReading();
  });
