@@ -479,7 +479,6 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
     <div class="step"><span class="n">1</span><p id="st1">اشرب قهوتك على راحتك، وخلّي شوي قهوة بأسفل الفنجان.</p></div>
     <div class="step"><span class="n">2</span><p id="st2">قلّب الفنجان على الصحنة، وخلّيه دقيقة، بعدين ارفعه.</p></div>
     <div class="step"><span class="n">3</span><p id="st3">صوّر الفنجان من فوق بضو واضح، وابعث الصورة عالواتساب مع اسمك.</p></div>
-    <p class="hintline" id="photoWaNote">القراءة الحقيقية بتيجي عالواتساب، والخدمة مجانية.</p>
    </div>
   </div>
  </section>
@@ -2400,9 +2399,20 @@ function uniqFrom(arr,count,seed){
  return out;
 }
 
+function tSeed(){
+ var d=new Date();
+ var y=d.getFullYear(), mo=d.getMonth()+1, da=d.getDate(), hr=d.getHours();
+ var start=new Date(y,0,1);
+ var wk=Math.floor(((d-start)/86400000+start.getDay())/7);
+ return (y%100)*911+mo*53+wk*17+da*7+hr*3;
+}
+function tSeedMin(){
+ var d=new Date();
+ return tSeed()*7+d.getMinutes()*131+d.getSeconds()*3;
+}
 function readingFor(i){
- var d=D(), seed=i+1;
- var theme=d.themes[i%d.themes.length];
+ var d=D(), seed=i+1+tSeed();
+ var theme=d.themes[(i+tSeedMin())%d.themes.length];
  var syms=uniqFrom(d.symbols,3,seed);
  var blocks=DOMS.map(function(k,j){
   var dom=d.dom[k];
@@ -2465,7 +2475,7 @@ function applyStatic(){
   brandSub:'brandSub',langLbl:'langLbl',heroKick:'heroKick',heroTitle:'heroTitle',heroSub:'heroSub',heroSub2:'heroSub2',
   langNote:'langNote',langHint:'langHint',ctaCups:'ctaCups',ctaPhoto:'ctaPhoto',cupsTitle:'cupsTitle',cupsSub:'cupsSub',
   pickCup:'pickBtn',pickNote:'pickNote',chooseQ:'chooseQ',choosePhoto:'choosePhoto',chooseRandom:'chooseRandom',phTitle:'phTitle',phSub:'phSub',dropText:'dropText',dropHint:'dropHint',previewNote:'previewNote',
-  sendPhoto:'sendWa',clearPhoto:'clearPhoto',st1:'st1',st2:'st2',st3:'st3',photoWaNote:'photoWaNote',
+  sendPhoto:'sendWa',clearPhoto:'clearPhoto',st1:'st1',st2:'st2',st3:'st3',
   askTitle:'askTitle',askSub:'askSub',sendButton:'askBtn',nextButton:'next',
   hopeTr:'hopeTr',hopeText:'hopeText',disclaimer:'disclaimer',footerNote:'footerNote',footBack:'footBack',footCoffee:'coffeeLink',
   nameLabel:'nameLabel',nameHint:'nameHint',rdLoadTxt:'loading',backToCups2:'backPage',backButton:'backPage',
@@ -2627,7 +2637,7 @@ function setupAsk(){
  $('chatSend').textContent=u.send;
  $('chatAsk').style.display='';
  $('chatNote').textContent=u.askNote;
- var seed=curIdx+1, blocks=curRd?curRd.blocks:[];
+ var seed=curIdx+1+tSeed(), blocks=curRd?curRd.blocks:[];
  var picks=uniqFrom(blocks,Math.min(5,blocks.length),seed*13+7);
  qset=picks.map(function(b,ix){
   var tt=b.title;
@@ -2660,8 +2670,8 @@ function answerFor(key,idx){
   var dd=D().dom[key]; pool=dd.a.concat(dd.m).concat(dd.o);
  }else pool=ex.pools[key];
  if(!pool)pool=ex.pools.future;
- var three=uniqFrom(pool,3,(curIdx+1)*97+idx*29);
- var op=pick(ex.qOpen,curIdx+1,idx*5+2);
+ var three=uniqFrom(pool,3,(curIdx+1+tSeed())*97+idx*29);
+ var op=pick(ex.qOpen,curIdx+1+tSeed(),idx*5+2);
  if(!/[.:!?،:]$/.test(op))op+=L==='ar'?' —':':';
  return op+' '+three[0]+' '+three[1]+' '+three[2];
 }
@@ -2695,7 +2705,7 @@ function askTyped(){
   words.forEach(function(w){if(tt.indexOf(w)>=0)sc+=2});
   if(sc>bestScore){bestScore=sc;best=b;}
  });
- var key=best?best.key:pick(curRd.blocks,curIdx+1,askedCount*13+5).key;
+ var key=best?best.key:pick(curRd.blocks,curIdx+1+tSeed(),askedCount*13+5).key;
  askQuestion(val,key);
  $('chatQ').value='';
 }
@@ -2752,12 +2762,16 @@ function showSymbols(){
  var w=$('symMarks'); if(!w) return;
  hideSymbols();
  var d=D();
- var list=uniqFrom(d.symbols,6,(curIdx+1)*31+5);
+ var sd=(curIdx+1)*31+5+tSeedMin();
+ var want=4+Math.abs(sd)%3;
+ var list=uniqFrom(d.symbols,Math.max(want,4),sd);
  var sr=$('stage').getBoundingClientRect(), cr=$('cup3d').getBoundingClientRect();
  if(!sr.width||!cr.width) return;
  var narrow=sr.width<560;
  var spots=narrow?[[0.28,0.27],[0.66,0.4],[0.3,0.68],[0.66,0.8]]:[[0.3,0.33],[0.7,0.44],[0.46,0.6],[0.28,0.8],[0.72,0.76],[0.5,0.92]];
  var mx=sr.width*0.09, my=sr.height*0.06;
+ var rot=Math.abs(sd)%spots.length;
+ spots=spots.slice(rot).concat(spots.slice(0,rot));
  list.slice(0,spots.length).forEach(function(s,i){
   var el=document.createElement('span'); el.className='sym';
   var x=cr.left-sr.left+cr.width*spots[i][0], y=cr.top-sr.top+cr.height*spots[i][1];
