@@ -1549,8 +1549,8 @@ function cupSvg(){
  var res='';
  var s=97531;
  function r(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;}
- for(var k=0;k<9;k++){
-  var cx=40+r()*40, cy=86+r()*14, rx=1.6+r()*4.2, ry=1+r()*2.4;
+ for(var k=0;k<12;k++){
+  var cx=38+r()*44, cy=70+r()*28, rx=1.8+r()*4.6, ry=1.1+r()*2.8;
   res+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="#e6d3ae" opacity="'+(0.35+r()*0.4).toFixed(2)+'"/>';
  }
  return '<svg viewBox="0 0 120 116" aria-hidden="true">'+
