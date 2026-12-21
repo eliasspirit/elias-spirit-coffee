@@ -123,9 +123,11 @@ body[dir="ltr"] .sec-head h2{font-family:'Cormorant Garamond',Georgia,serif}
 body[dir="ltr"] .rd-meta h2{font-family:'Cormorant Garamond',Georgia,serif}
 .rbody p{color:#e8dcc4;font-size:14.5px;margin-bottom:12px}
 .rd-intro{border-inline-start:3px solid var(--gold);padding-inline-start:14px;margin-bottom:20px}
-.topic{margin:18px 0;padding:16px 18px;border:1px solid rgba(216,173,97,.16);border-radius:14px;background:rgba(255,255,255,.017)}
+.topic{margin:0;padding:16px 18px;border:1px solid rgba(216,173,97,.16);border-radius:14px;background:rgba(255,255,255,.017)}
 .topic h3{font-size:14px;color:var(--gold2);margin-bottom:8px;letter-spacing:.3px}
-.topic p{font-size:14px;color:#e2d6bf;margin:0}
+.topic p{font-size:14px;color:#e2d6bf;margin:0 0 9px}
+.topic p:last-child{margin-bottom:0}
+#readingTopics{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:20px 0}
 .symbols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:8px 0 4px}
 .sym{border:1px solid rgba(216,173,97,.18);border-radius:14px;padding:13px 15px;background:rgba(216,173,97,.045)}
 .sym b{display:block;color:var(--gold2);font-size:13.5px;margin-bottom:5px}
@@ -253,6 +255,37 @@ footer .fback a{color:var(--gold2);border-bottom:1px solid var(--line)}
 .rd-load .dots i:nth-child(3){animation-delay:.4s}
 @keyframes bl{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
 
+
+/* reading page view */
+#readingView{display:none}
+body.reading-mode #readingView{display:block}
+body.reading-mode #homeView{display:none}
+body.reading-mode footer{display:none}
+body.reading-mode{background:radial-gradient(1000px 600px at 50% -10%,#2a1f0e 0%,#0d0a06 48%,#090805 100%)}
+.rd-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:16px 0 6px}
+.rd-nav .btn{font-size:13px;padding:9px 18px}
+.rd-hero{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;align-items:center;margin:10px 0 18px}
+.stage{position:relative;height:430px;border-radius:22px;overflow:hidden;perspective:1000px;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 76%,#2e2314 0%,#130e08 58%,#0a0705 100%);border:1px solid var(--line2)}
+.stage .saucer{bottom:80px;width:250px;height:52px}
+.stage .cup3d{width:200px;height:184px;margin-left:-100px;bottom:112px}
+.stage .steam{bottom:300px}
+.stage-side .tag{font-size:10.5px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.stage-side h2{font-family:'Amiri',serif;font-size:clamp(24px,4vw,38px);color:var(--gold2);margin-bottom:10px}
+body[dir="ltr"] .stage-side h2{font-family:'Cormorant Garamond',Georgia,serif}
+.stage-hint{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.stage-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.stage-btns .btn{font-size:13px;padding:9px 16px}
+.stage .cup3d{width:238px;height:220px;margin-left:-119px;bottom:116px}
+.sim-msg:empty{display:none}
+#rdActions{display:none}
+#rdActions.on{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px}
+#rdActions .btn{font-size:13.5px;padding:11px 20px}
+.reading-body{display:none;margin-top:8px;scroll-margin-top:120px}
+.reading-body.on{display:block;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.readingpage{min-height:100vh;padding-bottom:44px}
+
 @media(max-width:820px){
  .up-grid,.qa-grid,.sim-wrap{grid-template-columns:1fr}
  .cupgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
@@ -271,6 +304,21 @@ footer .fback a{color:var(--gold2);border-bottom:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){
  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+@media(max-width:820px){
+ .rd-hero{grid-template-columns:1fr;gap:16px}
+ .stage{height:340px}
+ .stage .cup3d{width:160px;height:148px;margin-left:-80px;bottom:96px}
+ .stage .saucer{width:200px;height:44px;bottom:66px}
+ .stage .steam{bottom:250px}
+ .rd-nav{justify-content:center}
+}
+@media(max-width:480px){
+ .stage{height:300px}
+ .stage .cup3d{width:142px;height:132px;margin-left:-71px;bottom:84px}
+ .stage .saucer{width:180px;height:40px;bottom:56px}
+ .stage .steam{bottom:220px}
 }
 </style>
 </head>
@@ -292,11 +340,12 @@ footer .fback a{color:var(--gold2);border-bottom:1px solid var(--line)}
  </div>
 </div>
 
+<div id="homeView">
 <header class="hero wrap" id="start">
- <span class="kick" id="heroKick">Elias Spirit · Kaffeesatzlesen</span>
+ <span class="kick" id="heroKick">اقرأ فنجانك مع إلياس سبيريت</span>
  <h1 id="heroTitle">قراءة الفنجان</h1>
  <p class="sub" id="heroSub">فنجان قهوة، ورسالة من القلب، ونور على طريقك.</p>
- <p class="sub2" id="heroSub2">٢٥٠ فنجان، وكل فنجان إله قراءة كاملة ومفصّلة.</p>
+ <p class="sub2" id="heroSub2">كل فنجان إله قراءة كاملة ومفصّلة، على مهلك.</p>
  <div class="langnote">
   <p id="langNote">الصفحة بثلاث لغات: عربي، إنجليزي، ألماني — اختار لغتك من هون.</p>
   <div class="langbar" role="group" aria-label="Language / Sprache / اللغة">
@@ -325,40 +374,6 @@ footer .fback a{color:var(--gold2);border-bottom:1px solid var(--line)}
   </div>
   <div class="cupgrid" id="cupGrid"></div>
   <div class="gridfoot"><button class="btn btn-ghost" id="cupMore" type="button">عرض المزيد من الفناجين</button></div>
-  <div class="count" id="cupCount"></div>
- </section>
-
- <section class="panel reading" id="reading" aria-live="polite">
-  <div class="rd-load" id="rdLoad">
-   <div class="spin"></div>
-   <p id="rdLoadTxt">انتظر شوي… إلياس عم يقرا الفنجان</p>
-   <div class="dots"><i></i><i></i><i></i></div>
-  </div>
-  <div class="rd-top" id="rdTop">
-   <div class="rd-art" id="rdArt"></div>
-   <div class="rd-meta">
-    <div class="tag" id="rdTag">قراءتك الخاصة</div>
-    <h2 id="rdTitle"></h2>
-   </div>
-  </div>
-  <div class="rbody" id="rdBody">
-   <p class="rd-intro" id="readingIntro"></p>
-   <h3 class="topic-h" id="symTitle" style="color:var(--gold2);font-size:14px;margin:6px 0 10px"></h3>
-   <div class="symbols" id="symList"></div>
-   <div id="readingTopics"></div>
-   <div class="decision"><h3 id="decTitle"></h3><p id="decText"></p></div>
-   <div class="verse">
-    <div class="var" id="verseAr"></div>
-    <div class="vref" id="verseRef"></div>
-    <div class="vtr" id="verseTr"></div>
-    <div class="vmean" id="verseMean"></div>
-   </div>
-  </div>
-  <div class="rd-actions" id="rdActions">
-   <button class="btn btn-gold" id="nextButton" type="button">فنجان تاني</button>
-   <button class="btn btn-ghost" id="backButton" type="button">ارجع للفناجين</button>
-   <a class="btn btn-ghost" href="#photo" id="rdPhotoBtn">صوّر فنجانك الحقيقي</a>
-  </div>
  </section>
 
  <section class="panel" id="photo">
@@ -392,33 +407,6 @@ footer .fback a{color:var(--gold2);border-bottom:1px solid var(--line)}
   </div>
  </section>
 
- <section class="panel" id="sim">
-  <div class="sec-head">
-   <h2 id="simTitle">ما عندك فنجان؟ جرّب هون</h2>
-   <p id="simSub">اضغط على الفنجان ٣ مرات، وبيبرم وبيتقلّب على الصحنة متل الفنجان الحقيقي.</p>
-  </div>
-  <div class="sim-wrap">
-   <div class="sim-stage">
-    <div class="sim-msg" id="simMsg">اضغط ٣ مرات</div>
-    <div class="steam" id="steam"><span></span><span></span><span></span></div>
-    <div class="sim-table"></div>
-    <div class="cup3d" id="cup3d" role="button" tabindex="0" aria-label="Press the cup three times"></div>
-    <div class="saucer"></div>
-   </div>
-   <div class="sim-info">
-    <h3 id="simH3">كيف بتصير القراءة؟</h3>
-    <p id="simP">كل ضغطة بتنقّص القهوة، وبعد التالتة الفنجان بيبرم وبيتقلّب، وبتطلعلك قراءة كاملة.</p>
-    <div class="sim-dots" id="simDots"><i></i><i></i><i></i></div>
-    <button class="btn btn-ghost" id="simReset" type="button">ابدأ من جديد</button>
-    <div class="sim-result" id="simResult">
-     <b id="simResT">فنجانك جاهز</b>
-     <p id="simResP"></p>
-     <button class="btn btn-gold" id="simOpen" type="button">افتح القراءة</button>
-    </div>
-   </div>
-  </div>
- </section>
-
  <section class="panel" id="ask">
   <div class="sec-head">
    <h2 id="askTitle">اسأل Elias Spirit</h2>
@@ -443,6 +431,61 @@ footer .fback a{color:var(--gold2);border-bottom:1px solid var(--line)}
 
  <p class="disc" id="disclaimer"></p>
 </main>
+</div>
+
+<section class="readingpage" id="readingView">
+ <div class="wrap">
+  <div class="rd-nav">
+   <button class="btn btn-ghost" id="backToCups2" type="button">ارجع لصفحة قراءة الفنجان</button>
+   <a class="btn btn-ghost" href="https://www.eliasspirit.online" id="homeLink">الصفحة الرئيسية</a>
+  </div>
+  <div class="rd-hero">
+   <div class="stage" id="stage">
+    <div class="sim-msg" id="tapMsg">اضغط على الفنجان ٣ مرات</div>
+    <div class="sim-table"></div>
+    <div class="steam" id="steam"><span></span><span></span><span></span></div>
+    <div class="cup3d" id="cup3d" role="button" tabindex="0" aria-label="Cup"></div>
+    <div class="saucer"></div>
+   </div>
+   <div class="stage-side">
+    <div class="tag" id="rdTag">قراءتك الخاصة</div>
+    <h2 id="rdTitle"></h2>
+    <p class="stage-hint" id="stageHint">اضغط على الفنجان ٣ مرات، وشوف القهوة كيف بتفضى، وبعدها الفنجان بيتقلّب وبتطلع قراءتك.</p>
+    <div class="sim-dots" id="simDots"><i></i><i></i><i></i></div>
+    <div class="stage-btns">
+     <button class="btn btn-ghost" id="skipBtn" type="button">تخطّى وشوف القراءة</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="rd-load" id="rdLoad">
+   <div class="spin"></div>
+   <p id="rdLoadTxt">انتظر شوي… إلياس عم يقرا الفنجان</p>
+   <div class="dots"><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="reading-body" id="rbody">
+   <p class="rd-intro" id="readingIntro"></p>
+   <h3 class="topic-h" id="symTitle" style="color:var(--gold2);font-size:14px;margin:6px 0 10px"></h3>
+   <div class="symbols" id="symList"></div>
+   <div id="readingTopics"></div>
+   <div class="decision"><h3 id="decTitle"></h3><p id="decText"></p></div>
+   <div class="verse">
+    <div class="var" id="verseAr"></div>
+    <div class="vref" id="verseRef"></div>
+    <div class="vtr" id="verseTr"></div>
+    <div class="vmean" id="verseMean"></div>
+   </div>
+  </div>
+
+  <div class="rd-actions" id="rdActions">
+   <button class="btn btn-gold" id="nextButton" type="button">فنجان تاني</button>
+   <button class="btn btn-ghost" id="backButton" type="button">ارجع لصفحة قراءة الفنجان</button>
+   <a class="btn btn-ghost" href="#photo" id="rdPhotoBtn">صوّر فنجانك الحقيقي</a>
+   <a class="btn btn-ghost" href="https://www.eliasspirit.online" id="rdHome">الصفحة الرئيسية</a>
+  </div>
+ </div>
+</section>
 
 <footer>
  <div class="wrap">
@@ -461,13 +504,18 @@ window.COF=window.COF||{};
 window.COF.ar={
  code:'ar',
  ui:{
+  backPage:'ارجع لصفحة قراءة الفنجان',
+  home:'الصفحة الرئيسية',
+  tapHint:'اضغط على الفنجان ٣ مرات',
+  skip:'تخطّى وشوف القراءة',
+  decPrefix:'بهدوء وباحترام: ',
   brandSub:'قراءة الفنجان',
   langLbl:'اللغة',
   heroKick:'اقرأ فنجانك مع إلياس سبيريت',
   loading:'انتظر شوي… إلياس عم يقرا الفنجان',
   heroTitle:'قراءة الفنجان',
   heroSub:'فنجان قهوة، ورسالة من القلب، ونور على طريقك.',
-  heroSub2:'٢٥٠ فنجان، وكل فنجان إله قراءة كاملة ومفصّلة.',
+  heroSub2:'كل فنجان إله قراءة كاملة ومفصّلة، على مهلك.',
   langNote:'الصفحة بثلاث لغات: عربي، إنجليزي، ألماني — اختار لغتك من هون.',
   langHint:'التبديل فوري، وما بتخسر مكانك بالصفحة.',
   nameLabel:'اسمك أو اسم مستعار',
@@ -480,7 +528,7 @@ window.COF.ar={
   cupsSub:'كل فنجان قصة، وكل قراءة مفصّلة على مهلك.',
   more:'عرض المزيد من الفناجين',
   countTpl:'عم تشوف {a} من {b} فنجان',
-  readingTag:'قراءتك الخاصة · الفنجان {n}',
+  readingTag:'قراءتك الخاصة',
   cupWord:'الفنجان',
   symTitle:'شو بيبيّن الفنجان',
   decTitle:'قرار الفنجان',
@@ -736,13 +784,18 @@ window.COF=window.COF||{};
 window.COF.en={
  code:'en',
  ui:{
+  backPage:'Back to the cup reading page',
+  home:'Main page',
+  tapHint:'Press the cup three times',
+  skip:'Skip to the reading',
+  decPrefix:'Calmly and respectfully: ',
   brandSub:'Coffee Cup Reading',
   langLbl:'Language',
   heroKick:'Read your cup with Elias Spirit',
   loading:'One moment… Elias is reading your cup',
   heroTitle:'Coffee Cup Reading',
   heroSub:'One cup of coffee, a message from the heart, and light on your path.',
-  heroSub2:'250 cups, and every cup carries a complete, detailed reading.',
+  heroSub2:'Every cup carries a complete, detailed reading. Take your time.',
   langNote:'This page is available in three languages: Arabic, English and German. Choose yours here.',
   langHint:'Switching is instant and you keep your place on the page.',
   nameLabel:'Your name or a nickname',
@@ -755,7 +808,7 @@ window.COF.en={
   cupsSub:'Every cup holds a story, and every reading is detailed. Take your time.',
   more:'Show more cups',
   countTpl:'Showing {a} of {b} cups',
-  readingTag:'Your personal reading · Cup {n}',
+  readingTag:'Your personal reading',
   cupWord:'Cup',
   symTitle:'What the cup shows',
   decTitle:'The cup’s decision',
@@ -1011,13 +1064,18 @@ window.COF=window.COF||{};
 window.COF.de={
  code:'de',
  ui:{
+  backPage:'Zurück zur Tassenseite',
+  home:'Hauptseite',
+  tapHint:'Drücke dreimal auf die Tasse',
+  skip:'Direkt zur Lesung',
+  decPrefix:'Ruhig und respektvoll: ',
   brandSub:'Kaffeesatzlesen',
   langLbl:'Sprache',
   heroKick:'Lies deine Tasse mit Elias Spirit',
   loading:'Einen Moment… Elias liest deine Tasse',
   heroTitle:'Kaffeesatzlesen',
   heroSub:'Eine Tasse Kaffee, eine Botschaft aus dem Herzen und Licht auf deinem Weg.',
-  heroSub2:'250 Tassen, und jede Tasse trägt eine vollständige, ausführliche Lesung.',
+  heroSub2:'Jede Tasse trägt eine vollständige, ausführliche Lesung. Nimm dir Zeit.',
   langNote:'Diese Seite gibt es in drei Sprachen: Arabisch, Englisch und Deutsch. Wähle deine hier.',
   langHint:'Der Wechsel ist sofort und du bleibst an derselben Stelle.',
   nameLabel:'Dein Name oder ein Spitzname',
@@ -1030,7 +1088,7 @@ window.COF.de={
   cupsSub:'Jede Tasse trägt eine Geschichte, und jede Lesung ist ausführlich. Nimm dir Zeit.',
   more:'Mehr Tassen anzeigen',
   countTpl:'{a} von {b} Tassen werden angezeigt',
-  readingTag:'Deine persönliche Lesung · Tasse {n}',
+  readingTag:'Deine persönliche Lesung',
   cupWord:'Tasse',
   symTitle:'Was die Tasse zeigt',
   decTitle:'Die Entscheidung der Tasse',
@@ -1407,7 +1465,7 @@ var LANGS=['ar','en','de'];
 var DOMS=['love','work','family','health'];
 var $=function(id){return document.getElementById(id)};
 
-var L='ar', curCup=0, curIdx=0, shown=PAGE, visitor='', taps=0, flipped=false, simPick=0, photoURL=null, loadTimer=null, loadToken=0;
+var L='ar', curIdx=0, shown=PAGE, visitor='', taps=0, flipped=false, readingReady=false, loadTimer=null, loadToken=0, flipTimer=null, readyTimer=null, photoURL=null;
 
 try{var sv=localStorage.getItem('cof_lang'); if(sv&&LANGS.indexOf(sv)>=0)L=sv;}catch(e){}
 try{var sn=localStorage.getItem('cof_name'); if(sn)visitor=sn;}catch(e){}
@@ -1422,7 +1480,6 @@ function h(a,b,c){
 }
 function pickIdx(arr,seed,salt){return Math.floor(h(seed,salt,arr.length)*arr.length)%arr.length}
 function pick(arr,seed,salt){return arr[pickIdx(arr,seed,salt)]}
-
 function uniqFrom(arr,count,seed){
  var out=[],used={},guard=0;
  while(out.length<count&&guard<count*12){
@@ -1441,59 +1498,103 @@ function readingFor(i){
  var blocks=DOMS.map(function(k,j){
   var dom=d.dom[k];
   var title=U()['sec'+k.charAt(0).toUpperCase()+k.slice(1)];
-  var text=pick(dom.o,seed*13+j*3,2)+' '+pick(dom.m,seed*29+j*5,3)+' '+pick(dom.a,seed*41+j*9,4);
-  return {title:title,text:text};
+  var t1=pick(dom.o,seed*13+j*3,2)+' '+pick(dom.m,seed*29+j*5,3)+' '+pick(dom.a,seed*41+j*9,4);
+  var t2=pick(dom.o,seed*57+j*7,9)+' '+pick(dom.m,seed*67+j*11,10)+' '+pick(dom.a,seed*79+j*13,11);
+  return {title:title,paras:[t1,t2]};
  });
- var dec=pick(d.decision,seed,6)+' '+pick(d.close,seed,8);
+ var dec=U().decPrefix+pick(d.decision,seed,6)+' '+pick(d.close,seed,8);
  var v=window.VERSE[pickIdx(window.VERSE,seed,10)];
  var open=pick(d.cupOpen,seed,21);
  return {theme:theme,open:open,syms:syms,blocks:blocks,decision:dec,verse:v};
 }
 
-/* ---------- art ---------- */
-function art(i,pad){
- var s=(i*2654435761+12345)>>>0;
+/* ---------- realistic cup art (top view) ---------- */
+function art(i){
+ var s=(i*2654435761+8821)>>>0;
  function r(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;}
- var blobs='';
- for(var k=0;k<16;k++){
-  var ang=r()*Math.PI*2, dist=r()*27, cx=50+Math.cos(ang)*dist, cy=50+Math.sin(ang)*dist;
-  var rx=2.5+r()*6, ry=1.6+r()*4.4, rot=r()*180, op=(0.10+r()*0.30).toFixed(2);
-  blobs+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" transform="rotate('+rot.toFixed(0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')" fill="#ecdcc0" opacity="'+op+'"/>';
+ var grounds='';
+ for(var k=0;k<13;k++){
+  var ang=r()*Math.PI*2, dist=Math.pow(r(),0.7)*20, cx=50+Math.cos(ang)*dist, cy=50+Math.sin(ang)*dist;
+  var rx=2.2+r()*5.4, ry=1.4+r()*3.6, rot=r()*180, op=(0.30+r()*0.52).toFixed(2);
+  grounds+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" transform="rotate('+rot.toFixed(0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')" fill="#e9d8b6" opacity="'+op+'"/>';
  }
- for(var j=0;j<3;j++){
-  var a2=r()*Math.PI*2, d2=8+r()*20, x1=50+Math.cos(a2)*d2, y1=50+Math.sin(a2)*d2;
-  blobs+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' q'+(4+r()*8).toFixed(1)+' '+(-4-r()*6).toFixed(1)+' '+(8+r()*10).toFixed(1)+' '+(2+r()*5).toFixed(1)+'" stroke="#f3e7cc" stroke-width="'+(0.8+r()*1.1).toFixed(1)+'" fill="none" opacity="'+(0.18+r()*0.22).toFixed(2)+'" stroke-linecap="round"/>';
+ for(var j=0;j<4;j++){
+  var a2=r()*Math.PI*2, d2=5+r()*17, x1=50+Math.cos(a2)*d2, y1=50+Math.sin(a2)*d2;
+  grounds+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' q'+(3+r()*7).toFixed(1)+' '+(-3-r()*6).toFixed(1)+' '+(7+r()*9).toFixed(1)+' '+(1+r()*4).toFixed(1)+'" stroke="#f0e2c4" stroke-width="'+(0.7+r()*1.0).toFixed(1)+'" fill="none" opacity="'+(0.35+r()*0.35).toFixed(2)+'" stroke-linecap="round"/>';
  }
- return '<svg viewBox="0 0 100 100" role="img" aria-hidden="true">'+
-  '<defs><radialGradient id="cg'+i+'" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="#43301a"/><stop offset="1" stop-color="#150e07"/></radialGradient>'+
-  '<clipPath id="cp'+i+'"><circle cx="50" cy="50" r="38"/></clipPath></defs>'+
-  '<circle cx="50" cy="50" r="46" fill="none" stroke="#5b4420" stroke-width="1.6" opacity=".85"/>'+
-  '<circle cx="50" cy="50" r="'+'38'+'" fill="url(#cg'+i+')"/>'+
-  '<g clip-path="url(#cp'+i+')">'+blobs+'</g>'+
-  '<circle cx="50" cy="50" r="38" fill="none" stroke="#8d6c34" stroke-width="1.3" opacity=".75"/>'+
+ return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+  '<defs>'+
+  '<radialGradient id="sa'+i+'" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f4ecdb"/><stop offset=".68" stop-color="#d3c6ac"/><stop offset="1" stop-color="#9c8d74"/></radialGradient>'+
+  '<radialGradient id="cu'+i+'" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f1e8d7"/><stop offset="1" stop-color="#b7a98f"/></radialGradient>'+
+  '<radialGradient id="co'+i+'" cx="44%" cy="38%" r="66%"><stop offset="0" stop-color="#553420"/><stop offset=".7" stop-color="#2a1809"/><stop offset="1" stop-color="#150c04"/></radialGradient>'+
+  '<linearGradient id="hd'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#efe5d2"/><stop offset="1" stop-color="#c0b198"/></linearGradient>'+
+  '<clipPath id="cc'+i+'"><circle cx="50" cy="50" r="26"/></clipPath>'+
+  '</defs>'+
+  '<ellipse cx="53" cy="56" rx="45" ry="42" fill="#000" opacity=".38"/>'+
+  '<ellipse cx="50" cy="50" rx="45" ry="43.5" fill="url(#sa'+i+')"/>'+
+  '<ellipse cx="50" cy="50" rx="38" ry="36.5" fill="none" stroke="#b2a58c" stroke-width="1" opacity=".8"/>'+
+  '<path d="M78 43 C97 41 97 59 78 57" fill="none" stroke="url(#hd'+i+')" stroke-width="7.4" stroke-linecap="round"/>'+
+  '<path d="M78 43 C97 41 97 59 78 57" fill="none" stroke="#8f7f66" stroke-width=".9" stroke-linecap="round" opacity=".5"/>'+
+  '<circle cx="50" cy="50" r="31" fill="url(#cu'+i+')"/>'+
+  '<circle cx="50" cy="50" r="31" fill="none" stroke="#a8977c" stroke-width=".7" opacity=".5"/>'+
+  '<circle cx="50" cy="50" r="26" fill="url(#co'+i+')"/>'+
+  '<g clip-path="url(#cc'+i+')">'+grounds+'</g>'+
+  '<circle cx="50" cy="50" r="26" fill="none" stroke="#0f0a05" stroke-width="1.2" opacity=".55"/>'+
+  '<path d="M30 34 Q33 26 41 23" stroke="#fff" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>'+
   '</svg>';
 }
 
+/* ---------- interactive cup (3/4 view) ---------- */
 function cupSvg(){
- return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+ var res='';
+ var s=97531;
+ function r(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;}
+ for(var k=0;k<9;k++){
+  var cx=40+r()*40, cy=86+r()*14, rx=1.6+r()*4.2, ry=1+r()*2.4;
+  res+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="#e6d3ae" opacity="'+(0.35+r()*0.4).toFixed(2)+'"/>';
+ }
+ return '<svg viewBox="0 0 120 116" aria-hidden="true">'+
   '<defs>'+
-  '<linearGradient id="cupg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf8ef"/><stop offset=".55" stop-color="#e6dbc6"/><stop offset="1" stop-color="#b9ac93"/></linearGradient>'+
-  '<linearGradient id="cof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3a1c"/><stop offset="1" stop-color="#241407"/></linearGradient>'+
-  '<clipPath id="cupin"><path d="M24 33 L31 84 Q33 89 39 89 L61 89 Q67 89 69 84 L76 33 Z"/></clipPath>'+
+  '<linearGradient id="cupw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f3ebda"/><stop offset="1" stop-color="#bfb198"/></linearGradient>'+
+  '<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfca"/><stop offset="1" stop-color="#c4b599"/></linearGradient>'+
+  '<linearGradient id="cofg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63401f"/><stop offset="1" stop-color="#2a1708"/></linearGradient>'+
+  '<clipPath id="cin"><path d="M20 16 A40 9 0 0 0 100 16 L92 96 Q90 103 82 103 L38 103 Q30 103 28 96 Z"/></clipPath>'+
   '</defs>'+
-  '<path d="M80 44 C92 43 94 64 80 67" fill="none" stroke="#d9ceb8" stroke-width="5.5" stroke-linecap="round"/>'+
-  '<path d="M20 30 L28 85 Q30 92 38 92 L62 92 Q70 92 72 85 L80 30 Z" fill="url(#cupg)"/>'+
-  '<g clip-path="url(#cupin)"><rect id="coffeeLvl" x="20" y="38" width="60" height="52" fill="url(#cof)"/></g>'+
-  '<ellipse cx="50" cy="30" rx="30" ry="6.4" fill="#f7f1e5"/>'+
-  '<ellipse cx="50" cy="30" rx="26" ry="4.8" fill="#2a1809"/>'+
-  '<ellipse cx="50" cy="30" rx="26" ry="4.8" fill="none" stroke="#8b6a3a" stroke-width=".8" opacity=".7"/>'+
+  '<path d="M101 38 C118 36 120 70 102 72" fill="none" stroke="#eee4d0" stroke-width="10" stroke-linecap="round"/>'+
+  '<path d="M101 38 C118 36 120 70 102 72" fill="none" stroke="#b3a58c" stroke-width="1" stroke-linecap="round" opacity=".4"/>'+
+  '<path d="M18 16 L26 95 Q28 105 38 105 L82 105 Q92 105 94 95 L102 16 Z" fill="url(#cupw)"/>'+
+  '<path d="M20 16 A40 9 0 0 0 100 16 L92 96 Q90 103 82 103 L38 103 Q30 103 28 96 Z" fill="url(#wall)"/>'+
+  '<g clip-path="url(#cin)">'+
+  '<ellipse id="cofLvl" cx="60" cy="31" rx="35" ry="8.4" fill="url(#cofg)"/>'+
+  '<ellipse id="cofShine" cx="52" cy="28" rx="12" ry="2.6" fill="#a06a38" opacity=".35"/>'+
+  '<g id="groundsG" opacity="0">'+res+'</g>'+
+  '</g>'+
+  '<ellipse cx="60" cy="16" rx="42" ry="10" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".65"/>'+
+  '<ellipse cx="60" cy="16" rx="42" ry="10" fill="none" stroke="#a8977c" stroke-width=".8" opacity=".55"/>'+
+  '<path d="M23 26 Q25 60 31 92" stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".28" stroke-linecap="round"/>'+
   '</svg>';
+}
+
+function setCoffee(t){
+ var c=$('cofLvl'), sh=$('cofShine'), g=$('groundsG');
+ if(!c)return;
+ var lv=[{cy:31,rx:35,ry:8.4},{cy:50,rx:27,ry:6.4},{cy:70,rx:17,ry:4.6}];
+ if(t>=3){
+  c.setAttribute('opacity','0'); if(sh)sh.setAttribute('opacity','0');
+  if(g)g.setAttribute('opacity','1');
+ }else{
+  var p=lv[Math.min(t,2)];
+  c.setAttribute('opacity','1'); c.setAttribute('cy',p.cy); c.setAttribute('rx',p.rx); c.setAttribute('ry',p.ry);
+  if(sh){sh.setAttribute('opacity','.35'); sh.setAttribute('cy',p.cy-3);}
+  if(g)g.setAttribute('opacity','0');
+ }
+ var st=$('steam'); if(st)st.style.opacity=(t>=2?'0.08':'0.5');
 }
 
 /* ---------- render ---------- */
 function applyStatic(){
  var u=U(), d=D();
- document.documentElement.lang=(L==='ar'?'ar':L);
+ document.documentElement.lang=L;
  document.documentElement.dir=(L==='ar'?'rtl':'ltr');
  document.body.dir=(L==='ar'?'rtl':'ltr');
  var map={
@@ -1501,25 +1602,25 @@ function applyStatic(){
   langNote:'langNote',langHint:'langHint',ctaCups:'ctaCups',ctaPhoto:'ctaPhoto',cupsTitle:'cupsTitle',cupsSub:'cupsSub',
   cupMore:'more',phTitle:'phTitle',phSub:'phSub',dropText:'dropText',dropHint:'dropHint',previewNote:'previewNote',
   sendPhoto:'sendWa',clearPhoto:'clearPhoto',st1:'st1',st2:'st2',st3:'st3',photoWaNote:'photoWaNote',
-  simTitle:'simTitle',simSub:'simSub',simH3:'simH3',simP:'simP',simReset:'simReset',simResT:'simResT',simResP:'simResP',simOpen:'simOpen',
-  askTitle:'askTitle',askSub:'askSub',askBtn:'askBtn',askHint:'askHint',nextButton:'next',backButton:'back',rdPhotoBtn:'rdPhoto',
+  askTitle:'askTitle',askSub:'askSub',sendButton:'askBtn',askHint:'askHint',nextButton:'next',
   hopeTr:'hopeTr',hopeText:'hopeText',disclaimer:'disclaimer',footerNote:'footerNote',footBack:'footBack',
-  nameLabel:'nameLabel',nameHint:'nameHint',rdLoadTxt:'loading'
+  nameLabel:'nameLabel',nameHint:'nameHint',rdLoadTxt:'loading',backToCups2:'backPage',backButton:'backPage',
+  homeLink:'home',rdHome:'home',stageHint:'tapHint',skipBtn:'skip',rdPhotoBtn:'rdPhoto'
  };
  for(var id in map){var el=$(id); if(el)el.textContent=u[map[id]];}
- var q=$('question'); if(q)q.placeholder=u.askPh;
- var vn=$('visitorName'); if(vn)vn.placeholder=u.namePh;
+ if(!$('rdHome').getAttribute('data-set')){$('rdHome').textContent=u.home;$('rdHome').setAttribute('data-set','1');}
+ $('question').placeholder=u.askPh;
+ $('visitorName').placeholder=u.namePh;
  $('chatAnswer').textContent=u.chatEmpty;
- $('hopeAr').textContent=d.ui.hopeAr||'';
- if(!flipped){$('simMsg').textContent=u.simMsg;}
- // language buttons
+ $('hopeAr').textContent=u.hopeAr;
+ if(!flipped){$('tapMsg').textContent=u.tapHint;}
+ if(!readingReady){$('rdTag').textContent=u.readingTag;}
  var btns=document.querySelectorAll('.langbtn');
  for(var i=0;i<btns.length;i++){
   var b=btns[i], on=b.getAttribute('data-lang')===L;
   b.classList.toggle('on',on);
   b.setAttribute('aria-pressed',on?'true':'false');
  }
- // pills
  var pv=$('qpills'); pv.replaceChildren();
  u.qpills.forEach(function(qt){
   var b2=document.createElement('button'); b2.type='button'; b2.className='qpill'; b2.textContent=qt;
@@ -1528,26 +1629,24 @@ function applyStatic(){
  });
  renderCups();
  renderReading();
- updateCount();
 }
 
-function cupTitle(i){return D().themes[i%D().themes.length]}
+function cupTheme(i){return D().themes[i%D().themes.length]}
 
 function renderCups(){
- var grid=$('cupGrid'), d=D();
+ var grid=$('cupGrid');
  grid.replaceChildren();
  var frag=document.createDocumentFragment();
  for(var i=0;i<shown&&i<TOTAL;i++){
   (function(i){
-   var th=cupTitle(i);
+   var th=cupTheme(i);
    var card=document.createElement('article');
    card.className='cup-card'; card.tabIndex=0; card.setAttribute('role','button');
-   card.setAttribute('aria-label',th.n+' — '+d.ui.cupWord+' '+(i+1));
+   card.setAttribute('aria-label',th.n);
    var a=document.createElement('div'); a.className='art'; a.innerHTML=art(i);
-   var num=document.createElement('div'); num.className='num'; num.textContent=d.ui.cupWord+' '+(i+1);
    var ttl=document.createElement('h3'); ttl.textContent=th.n;
    var ds=document.createElement('p'); ds.textContent=th.s;
-   card.append(a,num,ttl,ds);
+   card.append(a,ttl,ds);
    card.onclick=function(){openCup(i)};
    card.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCup(i)}};
    frag.appendChild(card);
@@ -1556,16 +1655,11 @@ function renderCups(){
  grid.appendChild(frag);
  $('cupMore').style.display=(shown<TOTAL)?'':'none';
 }
-function updateCount(){
- $('cupCount').textContent=U().countTpl.replace('{a}',Math.min(shown,TOTAL)).replace('{b}',TOTAL);
-}
 
 function renderReading(){
- if(!curIdx&&curIdx!==0)return;
- var d=D(), u=U(), rd=readingFor(curIdx), i=curIdx;
- $('rdTag').textContent=u.readingTag.replace('{n}',i+1);
+ var u=U(), rd=readingFor(curIdx), i=curIdx;
+ $('rdTag').textContent=u.readingTag;
  $('rdTitle').textContent=rd.theme.n;
- $('rdArt').innerHTML=art(i);
  var greet=(visitor?u.greet.replace('{n}',visitor):'');
  $('readingIntro').textContent=greet+rd.open+' '+rd.theme.i;
  $('symTitle').textContent=u.symTitle;
@@ -1580,8 +1674,9 @@ function renderReading(){
  rd.blocks.forEach(function(bl){
   var sec=document.createElement('section'); sec.className='topic';
   var hh=document.createElement('h3'); hh.textContent=bl.title;
-  var pp=document.createElement('p'); pp.textContent=bl.text;
-  sec.append(hh,pp); tp.appendChild(sec);
+  sec.appendChild(hh);
+  bl.paras.forEach(function(tx){var pp=document.createElement('p'); pp.textContent=tx; sec.appendChild(pp)});
+  tp.appendChild(sec);
  });
  $('decTitle').textContent=u.decTitle;
  $('decText').textContent=rd.decision;
@@ -1593,30 +1688,105 @@ function renderReading(){
  $('verseTr').style.display=(L==='ar')?'none':'block';
 }
 
-function showLoading(){
- $('rdLoad').classList.add('on');
- $('rdTop').style.display='none';
- $('rdBody').style.display='none';
- $('rdActions').style.display='none';
-}
-function hideLoading(){
+/* ---------- stage ---------- */
+function resetStage(){
+ taps=0; flipped=false; readingReady=false;
+ clearTimeout(flipTimer); clearTimeout(readyTimer); clearTimeout(loadTimer);
+ var cup=$('cup3d'); cup.classList.remove('flip','settled','tapped');
+ setCoffee(0);
+ var dots=$('simDots').children;
+ for(var i=0;i<dots.length;i++)dots[i].classList.remove('on');
  $('rdLoad').classList.remove('on');
- $('rdTop').style.display='';
- $('rdBody').style.display='';
- $('rdActions').style.display='';
+ $('rbody').classList.remove('on');
+ $('rdActions').classList.remove('on');
+ $('tapMsg').textContent=U().tapHint;
+ $('tapMsg').style.opacity='1';
+ var st=$('steam'); if(st)st.style.opacity='0.5';
+ $('skipBtn').style.display='';
 }
-function openCup(i){
- curIdx=i; curCup=i;
- var tk=++loadToken;
- var r=$('reading'); r.classList.add('on');
- r.scrollIntoView({behavior:'smooth',block:'start'});
- showLoading();
- if(loadTimer)clearTimeout(loadTimer);
+function tapsDone(){
+ var cup=$('cup3d');
+ if(!cup.classList.contains('flip')){
+  cup.classList.add('flip'); cup.classList.remove('tapped');
+ }
+ clearTimeout(readyTimer);
+ readyTimer=setTimeout(function(){
+  cup.classList.add('settled');
+  var st=$('steam'); if(st)st.style.opacity='0';
+  $('tapMsg').textContent='';
+  $('skipBtn').style.display='none';
+  $('rdLoad').classList.add('on');
+  clearTimeout(loadTimer);
+  loadTimer=setTimeout(function(){
+   $('rdLoad').classList.remove('on');
+   $('rbody').classList.add('on');
+   $('rdActions').classList.add('on');
+   readingReady=true;
+   setTimeout(function(){$('rbody').scrollIntoView({behavior:'smooth',block:'start'})},160);
+  },1500);
+ },1650);
+}
+function tapCup(){
+ if(flipped)return;
+ taps++;
+ setCoffee(taps);
+ var dots=$('simDots').children;
+ for(var i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<taps);
+ var cup=$('cup3d');
+ cup.classList.remove('tapped'); void cup.offsetWidth; cup.classList.add('tapped');
+ if(taps>=3){
+  flipped=true;
+  $('tapMsg').textContent='';
+  clearTimeout(flipTimer);
+  flipTimer=setTimeout(tapsDone,140);
+ } else {
+  $('tapMsg').textContent=String(3-taps);
+ }
+}
+function skipReading(){
+ if(readingReady)return;
+ flipped=true;
+ var cup=$('cup3d'); cup.classList.add('flip','settled');
+ setCoffee(3);
+ var st=$('steam'); if(st)st.style.opacity='0';
+ $('tapMsg').textContent='';
+ $('skipBtn').style.display='none';
+ $('rdLoad').classList.add('on');
+ clearTimeout(loadTimer);
  loadTimer=setTimeout(function(){
-  if(tk!==loadToken)return;
-  renderReading();
-  hideLoading();
- },1600);
+  $('rdLoad').classList.remove('on');
+  $('rbody').classList.add('on');
+  $('rdActions').classList.add('on');
+  readingReady=true;
+  setTimeout(function(){$('rbody').scrollIntoView({behavior:'smooth',block:'start'})},160);
+ },700);
+}
+
+/* ---------- navigation ---------- */
+function openCup(i,push){
+ curIdx=i;
+ document.body.classList.add('reading-mode');
+ resetStage();
+ renderReading();
+ window.scrollTo(0,0);
+ if(push!==false){
+  try{history.pushState({cup:i},'','#/cup/'+(i+1))}catch(e){}
+ }
+}
+function goCups(push){
+ document.body.classList.remove('reading-mode');
+ readingReady=false;
+ clearTimeout(loadTimer); clearTimeout(readyTimer); clearTimeout(flipTimer);
+ window.scrollTo(0,0);
+ if(push!==false){try{history.pushState({},'','#/cups')}catch(e){}}
+}
+function routeFromHash(){
+ var m=location.hash.match(/#\/cup\/(\d+)/);
+ if(m){
+  var n=parseInt(m[1],10)-1;
+  if(n>=0&&n<TOTAL){openCup(n,false);return;}
+ }
+ goCups(false);
 }
 
 /* ---------- photo ---------- */
@@ -1636,10 +1806,8 @@ function initPhoto(){
  };
  $('sendPhoto').onclick=function(){
   var msg=U().photoMsg+(visitor?visitor:'—');
-  var url='https://wa.me/4924141212179?text='+encodeURIComponent(msg);
-  window.open(url,'_blank','noopener');
+  window.open('https://wa.me/4924141212179?text='+encodeURIComponent(msg),'_blank','noopener');
  };
- // drag & drop
  ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('over')})});
  ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('over')})});
  dz.addEventListener('drop',function(e){
@@ -1649,60 +1817,6 @@ function initPhoto(){
   photoURL=URL.createObjectURL(f); img.src=photoURL; img.alt=f.name;
   prev.classList.add('on'); dz.style.display='none';
  });
-}
-
-/* ---------- simulation ---------- */
-function setCoffee(t){
- var el=$('coffeeLvl'); if(!el)return;
- var full=52, y=38;
- var hgt=[full,full*0.62,full*0.28,0][Math.min(t,3)];
- el.setAttribute('height',hgt.toFixed(1));
- el.setAttribute('y',(y+full-hgt).toFixed(1));
- var st=$('steam'); if(st)st.style.opacity=(t>=2?'0.12':'0.5');
-}
-function tapCup(){
- if(flipped||taps>=3)return;
- taps++;
- setCoffee(taps);
- var dots=$('simDots').children;
- for(var i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<taps);
- var cup=$('cup3d');
- cup.classList.remove('tapped'); void cup.offsetWidth; cup.classList.add('tapped');
- if(taps>=3){
-  flipped=true;
-  $('simMsg').textContent='';
-  setTimeout(function(){cup.classList.add('flip'); cup.classList.remove('tapped');},120);
-  setTimeout(function(){
-   cup.classList.add('settled');
-   var st=$('steam'); if(st)st.style.opacity='0';
-   simPick=Math.floor(Math.random()*TOTAL);
-   $('simResP').textContent=U().simResP;
-   $('simResT').textContent=U().simResT;
-   $('simOpen').textContent=U().simOpen;
-   $('simResult').classList.add('on');
-   $('simMsg').textContent=U().simResT;
-  },1750);
- } else {
-  $('simMsg').textContent=String(3-taps);
- }
-}
-function resetSim(){
- taps=0; flipped=false; simPick=0; setCoffee(0);
- var cup=$('cup3d'); cup.classList.remove('flip','settled','tapped');
- var dots=$('simDots').children;
- for(var i=0;i<dots.length;i++)dots[i].classList.remove('on');
- $('simResult').classList.remove('on');
- $('simMsg').textContent=U().simMsg;
- var st=$('steam'); if(st)st.style.opacity='0.5';
-}
-function initSim(){
- var cup=$('cup3d');
- cup.innerHTML=cupSvg();
- cup.addEventListener('click',tapCup);
- cup.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tapCup()}});
- $('simReset').onclick=resetSim;
- $('simOpen').onclick=function(){ if(simPick||simPick===0){ openCup(simPick); } };
- setCoffee(0);
 }
 
 /* ---------- ask ---------- */
@@ -1719,13 +1833,13 @@ function answer(){
  out.textContent=found?found.a:d.qaDef;
 }
 
-/* ---------- init ---------- */
 function setLang(l){
  if(LANGS.indexOf(l)<0)return;
  L=l; try{localStorage.setItem('cof_lang',l)}catch(e){}
  applyStatic();
- renderReading();
- if(flipped){$('simMsg').textContent=U().simResT;}
+ if(document.body.classList.contains('reading-mode')){
+  if(!readingReady)$('rdTag').textContent=U().readingTag;
+ }
 }
 
 function bind(){
@@ -1733,36 +1847,43 @@ function bind(){
  for(var i=0;i<btns.length;i++){
   btns[i].addEventListener('click',function(){setLang(this.getAttribute('data-lang'))});
  }
- $('cupMore').onclick=function(){ shown=Math.min(shown+PAGE,TOTAL); renderCups(); updateCount(); };
+ $('cupMore').onclick=function(){ shown=Math.min(shown+PAGE,TOTAL); renderCups(); };
  $('nextButton').onclick=function(){
   var n=Math.floor(Math.random()*TOTAL);
   if(n===curIdx)n=(n+1)%TOTAL;
   openCup(n);
  };
- $('backButton').onclick=function(){
-  $('reading').classList.remove('on');
-  $('cups').scrollIntoView({behavior:'smooth',block:'start'});
- };
+ $('backButton').onclick=function(){goCups();};
+ $('backToCups2').onclick=function(){goCups();};
  $('sendButton').onclick=answer;
  $('question').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))answer()});
+ $('skipBtn').onclick=skipReading;
+ var cup=$('cup3d');
+ cup.innerHTML=cupSvg();
+ cup.addEventListener('click',tapCup);
+ cup.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tapCup()}});
  var vn=$('visitorName');
  if(visitor)vn.value=visitor;
  vn.addEventListener('input',function(){
   visitor=vn.value.trim();
   try{localStorage.setItem('cof_name',visitor)}catch(e){}
-  if($('reading').classList.contains('on'))renderReading();
+  if(document.body.classList.contains('reading-mode'))renderReading();
  });
+ $('rdPhotoBtn').addEventListener('click',function(e){
+  e.preventDefault();
+  goCups();
+  setTimeout(function(){$('photo').scrollIntoView({behavior:'smooth',block:'start'})},80);
+ });
+ window.addEventListener('popstate',routeFromHash);
 }
 
 function start(){
- var d=window.COF&&window.COF[L];
- if(!d)return;
+ if(!window.COF||!window.COF[L])return;
  document.body.dir=(L==='ar'?'rtl':'ltr');
  bind();
  applyStatic();
- renderReading();
- initPhoto();
- initSim();
+ setCoffee(0);
+ routeFromHash();
 }
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
