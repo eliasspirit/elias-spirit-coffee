@@ -185,8 +185,8 @@ body[dir="ltr"] .rd-meta h2{font-family:'Cormorant Garamond',Georgia,serif}
  transition:transform 1.5s cubic-bezier(.2,.8,.2,1);will-change:transform
 }
 .cup3d svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
-.cup3d img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;box-shadow:0 18px 34px rgba(0,0,0,.6),0 0 0 1px rgba(216,173,97,.35),0 0 0 9px rgba(216,173,97,.07)}
-.cup3d:before{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(216,173,97,.22);pointer-events:none}
+.cup3d .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:14px;opacity:0;transition:opacity .4s ease;border:1px solid rgba(216,173,97,.3);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.cup3d .cimg.on{opacity:1}
 .cup3d.tapped{animation:shake .28s ease}
 .cup3d.flip{transform:rotate(360deg) scale(.95)}
 .cup3d.settled{cursor:default}
@@ -292,10 +292,14 @@ body[dir="ltr"] .stage-side h2{font-family:'Cormorant Garamond',Georgia,serif}
 /* chat reading */
 .chat{max-width:760px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));border:1px solid rgba(216,173,97,.22);border-radius:20px;overflow:hidden}
 .chat-top{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid rgba(216,173,97,.16);background:rgba(0,0,0,.28)}
-.chat-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:.5px;color:#20180a;background:linear-gradient(140deg,#f4d99e,#d8ad61);font-weight:700}
+.chat-av{width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:12px;letter-spacing:.5px;color:#20180a;background:linear-gradient(140deg,#f4d99e,#d8ad61);font-weight:700;box-shadow:0 0 0 1px rgba(216,173,97,.55),0 0 0 4px rgba(216,173,97,.08)}
+.chat-av img{width:100%;height:100%;object-fit:cover;display:block}
 .chat-id b{display:block;font-size:14px;color:var(--gold2)}
 .chat-id span{display:block;font-size:11.5px;color:var(--muted)}
 .chat-log{padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px;min-height:220px}
+.msg .mtext{white-space:pre-wrap}
+.msg.typing .mtext:after{content:'▍';color:var(--gold);animation:caret 1s steps(1) infinite}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 .msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.85;color:#ece0cb;background:rgba(255,255,255,.05);border:1px solid rgba(216,173,97,.14);animation:msgin .32s ease}
 .msg h4{font-family:'Amiri',serif;font-size:14.5px;color:var(--gold2);margin-bottom:5px;font-weight:400}
 body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:15.5px}
@@ -497,7 +501,6 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
     <p class="stage-hint" id="stageHint">اضغط ٣ مرات، وبيبرم الفنجان وبيتقلّب على الصحنة، وبعدها بتطلع قراءتك كاملة.</p>
     <div class="sim-dots" id="simDots"><i></i><i></i><i></i></div>
     <div class="stage-btns">
-     <button class="btn btn-ghost" id="skipBtn" type="button">تخطّى وشوف القراءة</button>
     </div>
    </div>
   </div>
@@ -1392,69 +1395,819 @@ window.COF.de={
  qaDef:'Danke für deine Frage. Nimm dir Zeit, prüfe deine Möglichkeiten und triff keine wichtigen Entscheidungen aus Angst oder Eile. Bitte Gott um Führung, frag Menschen, denen du vertraust, und ein kleiner Schritt heute ist besser als ein großer Plan, der nie beginnt.'
 };
 window.EXTRA={
-ar:{
- lead:'طلعلك بالفنجان:',
- cui:{status:'متصل هلق',askNote:'عندك ٥ أسئلة تسأل فيها إلياس عن فنجانك',left:'بقيالك {n} أسئلة',ph:'اكتب سؤالك…',send:'ابعث',done:'خلصت الخمس أسئلة، وإن شاء الله كل شي بيجي على خيرك. إذا بدك تكمل، افتح فنجان تاني وخلّينا نقرا من جديد.'},
- qOpen:['بشوف بالفنجان إنّو','الرسمة بتقول','بصراحة وبهدوء','خلّيني قلك شو بيبيّن','بالفنجان واضح إنّو'],
- qs:[{p:'love',q:'شو وضع قلبي وحبي؟'},{p:'work',q:'شو أخبار شغلي ورزقي؟'},{p:'family',q:'كيف العيلة والأصحاب معي؟'},{p:'health',q:'كيف صحتي وشو لازم دير بالي؟'},{p:'money',q:'شو وضع المصاري معي؟'},{p:'rights',q:'حقّي بيرجع لي؟'},{p:'daily',q:'كيف رح تكون نهاراتي؟'},{p:'future',q:'شو ناطرني بالمستقبل؟'},{p:'luck',q:'شو أخبار الحظ والأرقام؟'},{p:'warn',q:'في تحذير لازم انتبه له؟'},{p:'good',q:'في خبر حلو جاي؟'},{p:'people',q:'في حدا بيفكر فيي؟'},{p:'plan',q:'كيف لازم خطّط وأتصرّف؟'},{p:'part',q:'في فراق جاي بحياتي؟'},{p:'love',q:'شو لازم أعمل بعلاقتي؟'},{p:'future',q:'في فرصة جاية قريبة؟'}],
-
- wait:['إلياس عم يقرا فنجانك…','عم يدقّق بالرسمة والخطوط…','عم يشوف الأشكال والأحرف…','عم يرتّب القراءة سطر سطر…','قراءتك عم تتوضّح، بعد شوي بتطلع كاملة…'],
- titles:{money:'المصاري والمدخول',rights:'الحق والعدل',daily:'الحياة اليومية',future:'المستقبل وشو ناطرك',luck:'الحظ والأرقام',warn:'تحذيرات وتحفّظات',good:'أخبار حلوة وتفاؤل',people:'ناس وأحرف بالفنجان',plan:'خطتك وكيف تتعامل',part:'الفراق والوداع'},
- pools:{
-  money:['المصاري عندك بتحرّك، بس بدها ترتيب مش أكتر.','في مبلغ صغير ناسيته، بيرجعلك أو بتلاقيه بوقت ما بتتوقّع.','مصروف مفاجئ بيجي، بس بيطلع أرخص من خوفك منّو.','مدخول جديد بيفتح من باب كنت متأكد إنّو مسكّر.','دير بالك من وعد مالي حلو كتير بلا ورق.','قرض قديم أو حساب قديم بدّو تسوية، وبالتسوية راحة.','حطّ جزء من كل مبلغ عالجنب، وبتشوف البركة بتكبر.','حدا بيحمل إلك مصاري بالنيّة، بس بدها متابعة لطيفة.'],
-  rights:['حقّك عند حدا واضح، بس بدّو طلب هادي مش معركة.','ورق قديم بيرجّعلك حق انسيت إنّك بتقدر تطالب فيه.','العدل بيجي متأخّر شوي، بس بيوصل، وبيوصل معه راحة.','شخص كان بيقلّل من حقّك، رح يعتذر بطريقته.','اتّفاق شفوي بدّو يتكتب، تا ما يضيع الحق.','بتقدر توقف بوجه ظلم صغير بجملة واحدة محترمة.','حدا بينصفك من دون ما تعرف، وبينتبه إنّك تستاهل.','ما تتنازل عن حقّك بكلام حلو، نازل باحترام وبحدود.'],
-  daily:['نهارك بيتظبّط من أول ساعة إذا بلّشت بهدوء.','مشوار صغير بيغيّر ترتيب يومك للأحسن.','مكالمة كانت مؤجّلة بدها تصير هلق، وبترتّح بالك.','بيت بدّو ترتيب صغير، وبيرجّعلك إحساس السكون.','روتين بسيط بتضيفو على نهارك بيعطيك طاقة أكتر.','تأخير بالنهار مش نهاية، بس بدّو تعويض بذكاء.','لقاء عابر بيحمل خبر بيعدّل مزاجك.','خلّي عندك وقت فاضي، فيه بتوصل أفضل الأفكار.'],
-  future:['بالمستقبل القريب في خطوة انت متردّد فيها، وهي الصح.','بعد شهور قليلة بتشوف نتيجة تعب اليوم، وبتحسّها تستاهل.','باب بيفتح بهدوء، وبيحتاج منّك جرأة صغيرة لتفتحو.','خطة قديمة رح ترجع عالطاولة، بس بشكل أوضح وأسهل.','شخص من ماضيك بيرجع بحكاية جديدة، وانت بتقرّر الحدود.','السنة الجايي فيها انتقال، وانت جاهز أكتر من اللي بتتوقّع.','شي كنت خايف منّو بيصير عادي، وبتحكي عنّو بعدين وتضحك.','فرصة سفر أو تغيير مكان بتقرّب أكتر مما بتتصوّر.'],
-  luck:['أرقامك الحلوة هالأيام: ٣، ٧، ١٢، و٢١.','نهارك الأفضل بيجي بأول الأسبوع، واستغلو بهدوء.','لون فاتح بيجيب معك حظ حلو باللقاءات.','وقت العصر عندك أقوى من الصبح، جرّب قراراتك وقتها.','رقم بيت أو رقم تلفون فيه ٥ بيجيب معك بركة.','حظّك بيقوى وقت بتكون مرتاح، مش وقت بتكون مستعجل.','٣ أيام جايين فيهم فرص صغيرة، ما تفوّتها.','أرقام ٨ و١٤ بيفتحوا إلك باب رزق صغير.'],
-  warn:['دير بالك من وعد كتير حلو بلا تفاصيل.','كلمة بتقولها بحماس ممكن تنفهم غلط، خفّف نبرتك.','ما توقّع عالورق قبل ما تقرا الشروط الصغيرة.','تعبك الجسدي إشارة، ارتاح قبل ما الجسد يفرض الراحة.','شخص بيقرّب منّك بسرعة، خد وقتك قبل الثقة.','قرار مالي بدّو تأخير ٢٤ ساعة، فيها بتشوف أوضح.','خلاف صغير بيصير كبير إذا حكيت وقت الغضب.','ما تحمل مسؤولية حدا بكاملها، ساعد بحدود.'],
-  good:['خبر حلو جاي من بعيد، وبيفرّح قلبك.','حدا بيرجّعلك اعتبار كنت خايف تخسرو.','ضحكة كبيرة بتوصلك من شخص عزيز قريب.','شي انت مستنّيه من زمان بيكتمل بهالأيام.','تهنئة أو مفاجأة صغيرة بتفرّحك أكتر من المتوقّع.','فرصة بتوصل من دون ما تسعى كتير، بس بدها جواب سريع.','صلح بعد خلاف بيفتح صفحة أحلى.','راحة بال بتوصلك وقت بتقرّر تسامح بحدود.'],
-  people:['بالفنجان حرف الميم، شخص بيحبّك وبيفكر فيك.','حرف النون بيقول إنّو في حدا بيراقب نجاحك بإعجاب.','حرف الألف بشير لشخص قريب منّك بدّو مصالحة.','حرف السين بيحمي اسم مين بيدعمك من دون مقابل.','حرف الحاء بيرمز لشخص بعيد بالجسد وقريب بالقلب.','حرف اللام بيقول في حدا بيحبّك بس خايف يحكي.','حرف الراء بشير لشخص بيفتخر فيك وبيحكي عنك.','حرف الباء بيرمز لشخص بدّو منّك خطوة أولى.'],
-  plan:['اكتب هدفك بسطر واحد، وخلّي كل نهار فيه خطوة صغيرة.','قسّم شغلك تلات أقسام، وبلّش بالأصعب قبل الضهر.','حكي مع الشخص المعني مباشرة، بيوفّر عليك أسبوع تفكير.','حطّ وقت للراحة متل ما بتحطّ وقت للشغل.','اسأل سؤال واحد صريح، وبتحصل جواب بيوفّر عليك كتير.','اتعلّم مهارة صغيرة بتزيد قيمتك بشغلك.','رتّب مصاريفك بجدول بسيط، وبتحسّ بالفرق بسرعة.','خلّي قراراتك الكبيرة بالنهار، والصغيرة بالليل.'],
-  part:['فراق صغير بهالأيام بيفتح مكان لشي أحلى.','شخص بيروح من حياتك، وما بياخد معه سلامك.','وداع هادي بيعطيك راحة أكتر من اللي بتتوقّع.','علاقة قديمة عم تتغيّر شكل، مش بالضرورة تنتهي.','رسالة ما بدك تبعتها هلق، بعد شوي بتلاقي كلمات أحلى.','بعده بتشتاق، بس الشوق بيعرف يهدى.','مسافة صغيرة بينك وبين حدا بترجّع احترام.','كل فراق بيفتح باب لشخص بيشبهك أكتر.']
+ "ar": {
+  "lead": "طلعلك بالفنجان:",
+  "cui": {
+   "status": "متصل هلق",
+   "askNote": "عندك ٥ أسئلة تسأل فيها إلياس عن فنجانك",
+   "left": "بقيالك {n} أسئلة",
+   "ph": "اكتب سؤالك…",
+   "send": "ابعث",
+   "done": "خلصت الخمس أسئلة، وإن شاء الله كل شي بيجي على خيرك. إذا بدك تكمل، افتح فنجان تاني وخلّينا نقرا من جديد."
+  },
+  "qOpen": [
+   "بشوف بالفنجان إنّو",
+   "الرسمة بتقول",
+   "بصراحة وبهدوء",
+   "خلّيني قلك شو بيبيّن",
+   "بالفنجان واضح إنّو"
+  ],
+  "qs": [
+   {
+    "p": "love",
+    "q": "شو وضع قلبي وحبي؟"
+   },
+   {
+    "p": "work",
+    "q": "شو أخبار شغلي ورزقي؟"
+   },
+   {
+    "p": "family",
+    "q": "كيف العيلة والأصحاب معي؟"
+   },
+   {
+    "p": "health",
+    "q": "كيف صحتي وشو لازم دير بالي؟"
+   },
+   {
+    "p": "money",
+    "q": "شو وضع المصاري معي؟"
+   },
+   {
+    "p": "rights",
+    "q": "حقّي بيرجع لي؟"
+   },
+   {
+    "p": "daily",
+    "q": "كيف رح تكون نهاراتي؟"
+   },
+   {
+    "p": "future",
+    "q": "شو ناطرني بالمستقبل؟"
+   },
+   {
+    "p": "luck",
+    "q": "شو أخبار الحظ والأرقام؟"
+   },
+   {
+    "p": "warn",
+    "q": "في تحذير لازم انتبه له؟"
+   },
+   {
+    "p": "good",
+    "q": "في خبر حلو جاي؟"
+   },
+   {
+    "p": "people",
+    "q": "في حدا بيفكر فيي؟"
+   },
+   {
+    "p": "plan",
+    "q": "كيف لازم خطّط وأتصرّف؟"
+   },
+   {
+    "p": "part",
+    "q": "في فراق جاي بحياتي؟"
+   },
+   {
+    "p": "love",
+    "q": "شو لازم أعمل بعلاقتي؟"
+   },
+   {
+    "p": "future",
+    "q": "في فرصة جاية قريبة؟"
+   }
+  ],
+  "wait": [
+   "إلياس عم يقرا فنجانك…",
+   "عم يدقّق بالرسمة والخطوط…",
+   "عم يشوف الأشكال والأحرف…",
+   "عم يرتّب القراءة سطر سطر…",
+   "قراءتك عم تتوضّح، بعد شوي بتطلع كاملة…"
+  ],
+  "titles": {
+   "money": "المصاري والمدخول",
+   "rights": "الحق والعدل",
+   "daily": "الحياة اليومية",
+   "future": "المستقبل وشو ناطرك",
+   "luck": "الحظ والأرقام",
+   "warn": "تحذيرات وتحفّظات",
+   "good": "أخبار حلوة وتفاؤل",
+   "people": "ناس وأحرف بالفنجان",
+   "plan": "خطتك وكيف تتعامل",
+   "part": "الفراق والوداع",
+   "past": "الماضي وشو خلّى",
+   "now": "الحاضر ووين انت اليوم",
+   "days": "الأيام الجايي وشو فيها",
+   "travel": "السفر والغربة",
+   "study": "الدراسة والتعلم",
+   "home": "البيت والسكن"
+  },
+  "pools": {
+   "money": [
+    "المصاري عندك بتحرّك، بس بدها ترتيب مش أكتر.",
+    "في مبلغ صغير ناسيته، بيرجعلك أو بتلاقيه بوقت ما بتتوقّع.",
+    "مصروف مفاجئ بيجي، بس بيطلع أرخص من خوفك منّو.",
+    "مدخول جديد بيفتح من باب كنت متأكد إنّو مسكّر.",
+    "دير بالك من وعد مالي حلو كتير بلا ورق.",
+    "قرض قديم أو حساب قديم بدّو تسوية، وبالتسوية راحة.",
+    "حطّ جزء من كل مبلغ عالجنب، وبتشوف البركة بتكبر.",
+    "حدا بيحمل إلك مصاري بالنيّة، بس بدها متابعة لطيفة."
+   ],
+   "rights": [
+    "حقّك عند حدا واضح، بس بدّو طلب هادي مش معركة.",
+    "ورق قديم بيرجّعلك حق انسيت إنّك بتقدر تطالب فيه.",
+    "العدل بيجي متأخّر شوي، بس بيوصل، وبيوصل معه راحة.",
+    "شخص كان بيقلّل من حقّك، رح يعتذر بطريقته.",
+    "اتّفاق شفوي بدّو يتكتب، تا ما يضيع الحق.",
+    "بتقدر توقف بوجه ظلم صغير بجملة واحدة محترمة.",
+    "حدا بينصفك من دون ما تعرف، وبينتبه إنّك تستاهل.",
+    "ما تتنازل عن حقّك بكلام حلو، نازل باحترام وبحدود."
+   ],
+   "daily": [
+    "نهارك بيتظبّط من أول ساعة إذا بلّشت بهدوء.",
+    "مشوار صغير بيغيّر ترتيب يومك للأحسن.",
+    "مكالمة كانت مؤجّلة بدها تصير هلق، وبترتّح بالك.",
+    "بيت بدّو ترتيب صغير، وبيرجّعلك إحساس السكون.",
+    "روتين بسيط بتضيفو على نهارك بيعطيك طاقة أكتر.",
+    "تأخير بالنهار مش نهاية، بس بدّو تعويض بذكاء.",
+    "لقاء عابر بيحمل خبر بيعدّل مزاجك.",
+    "خلّي عندك وقت فاضي، فيه بتوصل أفضل الأفكار."
+   ],
+   "future": [
+    "بالمستقبل القريب في خطوة انت متردّد فيها، وهي الصح.",
+    "بعد شهور قليلة بتشوف نتيجة تعب اليوم، وبتحسّها تستاهل.",
+    "باب بيفتح بهدوء، وبيحتاج منّك جرأة صغيرة لتفتحو.",
+    "خطة قديمة رح ترجع عالطاولة، بس بشكل أوضح وأسهل.",
+    "شخص من ماضيك بيرجع بحكاية جديدة، وانت بتقرّر الحدود.",
+    "السنة الجايي فيها انتقال، وانت جاهز أكتر من اللي بتتوقّع.",
+    "شي كنت خايف منّو بيصير عادي، وبتحكي عنّو بعدين وتضحك.",
+    "فرصة سفر أو تغيير مكان بتقرّب أكتر مما بتتصوّر."
+   ],
+   "luck": [
+    "أرقامك الحلوة هالأيام: ٣، ٧، ١٢، و٢١.",
+    "نهارك الأفضل بيجي بأول الأسبوع، واستغلو بهدوء.",
+    "لون فاتح بيجيب معك حظ حلو باللقاءات.",
+    "وقت العصر عندك أقوى من الصبح، جرّب قراراتك وقتها.",
+    "رقم بيت أو رقم تلفون فيه ٥ بيجيب معك بركة.",
+    "حظّك بيقوى وقت بتكون مرتاح، مش وقت بتكون مستعجل.",
+    "٣ أيام جايين فيهم فرص صغيرة، ما تفوّتها.",
+    "أرقام ٨ و١٤ بيفتحوا إلك باب رزق صغير."
+   ],
+   "warn": [
+    "دير بالك من وعد كتير حلو بلا تفاصيل.",
+    "كلمة بتقولها بحماس ممكن تنفهم غلط، خفّف نبرتك.",
+    "ما توقّع عالورق قبل ما تقرا الشروط الصغيرة.",
+    "تعبك الجسدي إشارة، ارتاح قبل ما الجسد يفرض الراحة.",
+    "شخص بيقرّب منّك بسرعة، خد وقتك قبل الثقة.",
+    "قرار مالي بدّو تأخير ٢٤ ساعة، فيها بتشوف أوضح.",
+    "خلاف صغير بيصير كبير إذا حكيت وقت الغضب.",
+    "ما تحمل مسؤولية حدا بكاملها، ساعد بحدود."
+   ],
+   "good": [
+    "خبر حلو جاي من بعيد، وبيفرّح قلبك.",
+    "حدا بيرجّعلك اعتبار كنت خايف تخسرو.",
+    "ضحكة كبيرة بتوصلك من شخص عزيز قريب.",
+    "شي انت مستنّيه من زمان بيكتمل بهالأيام.",
+    "تهنئة أو مفاجأة صغيرة بتفرّحك أكتر من المتوقّع.",
+    "فرصة بتوصل من دون ما تسعى كتير، بس بدها جواب سريع.",
+    "صلح بعد خلاف بيفتح صفحة أحلى.",
+    "راحة بال بتوصلك وقت بتقرّر تسامح بحدود."
+   ],
+   "people": [
+    "بالفنجان حرف الميم، شخص بيحبّك وبيفكر فيك.",
+    "حرف النون بيقول إنّو في حدا بيراقب نجاحك بإعجاب.",
+    "حرف الألف بشير لشخص قريب منّك بدّو مصالحة.",
+    "حرف السين بيحمي اسم مين بيدعمك من دون مقابل.",
+    "حرف الحاء بيرمز لشخص بعيد بالجسد وقريب بالقلب.",
+    "حرف اللام بيقول في حدا بيحبّك بس خايف يحكي.",
+    "حرف الراء بشير لشخص بيفتخر فيك وبيحكي عنك.",
+    "حرف الباء بيرمز لشخص بدّو منّك خطوة أولى."
+   ],
+   "plan": [
+    "اكتب هدفك بسطر واحد، وخلّي كل نهار فيه خطوة صغيرة.",
+    "قسّم شغلك تلات أقسام، وبلّش بالأصعب قبل الضهر.",
+    "حكي مع الشخص المعني مباشرة، بيوفّر عليك أسبوع تفكير.",
+    "حطّ وقت للراحة متل ما بتحطّ وقت للشغل.",
+    "اسأل سؤال واحد صريح، وبتحصل جواب بيوفّر عليك كتير.",
+    "اتعلّم مهارة صغيرة بتزيد قيمتك بشغلك.",
+    "رتّب مصاريفك بجدول بسيط، وبتحسّ بالفرق بسرعة.",
+    "خلّي قراراتك الكبيرة بالنهار، والصغيرة بالليل."
+   ],
+   "part": [
+    "فراق صغير بهالأيام بيفتح مكان لشي أحلى.",
+    "شخص بيروح من حياتك، وما بياخد معه سلامك.",
+    "وداع هادي بيعطيك راحة أكتر من اللي بتتوقّع.",
+    "علاقة قديمة عم تتغيّر شكل، مش بالضرورة تنتهي.",
+    "رسالة ما بدك تبعتها هلق، بعد شوي بتلاقي كلمات أحلى.",
+    "بعده بتشتاق، بس الشوق بيعرف يهدى.",
+    "مسافة صغيرة بينك وبين حدا بترجّع احترام.",
+    "كل فراق بيفتح باب لشخص بيشبهك أكتر."
+   ],
+   "past": [
+    "الماضي ما راح عبث، كل شي صار علّمك شي ما بتنساه.",
+    "في شخص من ماضيك لسا بيفكر فيك، بس ما بيعرف كيف يرجع يحكي.",
+    "قرار قديم كان صعب، وهو اللي فتحلك الباب اللي انت فيه اليوم.",
+    "جرح قديم صار خفيف، بس لسا بيوجع وقت بتتذكرو بالليل.",
+    "سنة كنت مفكرها خسارة، طلعت هي اللي علّمتك تعرف الناس.",
+    "شي كنت خايف تواجهو زمان، هلق بتشوفو صغير كتير.",
+    "كلمة قالوها عنك من زمان لسا عم تأثر عليك، وقت تتركها بترتاح.",
+    "مكان من طفولتك بيرجعلك بالحلم، وفيه رسالة إلك."
+   ],
+   "now": [
+    "هلق انت بأحسن مكان من زمان، حتى لو ما حاسس فيه.",
+    "شي عم تعملو هالأيام بصمت، حدن لسا ما شافو، وقريب بيبين.",
+    "يومك فيه ضغط أكتر من طاقتك، خفّف شوي وما بتخسر شي.",
+    "في حد قريب منك عم يحتاجك، وما عم يطلب منك شي.",
+    "حياتك اليوم أهدى من اللي بتخيلو، الخوف بس واخد مكان أكبر من حقو.",
+    "قرار لازم تاخدو هالأسبوع، والتأخير عم يكلفك أكتر من القرار.",
+    "انت عم تتغيّر بهدوء، والناس حواليك لسا عم ياخدو وقت ليشوفو.",
+    "شي بتحبو من زمان لسا عايش بقلبك، ما مات، بس مستني دورو."
+   ],
+   "days": [
+    "الأيام الجايي فيها نَفَس جديد، من أول يوم بتحس فرق.",
+    "يوم قريب رح يجيب خبر بيعدّل مزاجك كامل.",
+    "بالأيام الجايي في لقاء ما متوقع، بيفتح كلام قديم.",
+    "في يوم رح تكون تعبان، ما تاخد قراراتك ساعتها.",
+    "أول الأسبوع أهدى من آخرها، رتّب شغلك على هالأساس.",
+    "عشر أيام جايي في فرصة صغيرة، إذا ما لحقتها بترجع بعد شهر.",
+    "في يوم رح تنزل عليك راحة من غير سبب، استغلها وما تحس بالذنب.",
+    "أيامك الجايي أحلى من اللي مضى، بس بدها منك صبر أسبوعين."
+   ],
+   "travel": [
+    "السفر قريب منك أكتر من ما بتتوقع، ولو كان مشوار صغير.",
+    "في مكان بعيد عم يفكر فيك، وبيجيك منّو خبر.",
+    "إذا طلعت فرصة سفر خدها، هالسفرة بتغيّر نظرتك لحالك.",
+    "الغربة بتعلّم كتير، بس بتتعب، وإذا رحت بدك حد يحكي معك كل يوم.",
+    "أوراق أو موعد بيتعلّق بالسفر، رتّبهم قبل وقت.",
+    "حد من بلد تاني بيفتحلك باب شغل أو معرفة.",
+    "سفرة كنت عم تأجلها من زمان، صار وقتها هالفترة.",
+    "غيابك عن بيتك فترة بيعمل فرق بالعلاقات، انتبه."
+   ],
+   "study": [
+    "التعلم عندك لسا مفتوح، شي جديد رح تدخل فيه وبتنجح فيه.",
+    "امتحان أو تقييم قريب، ثقتك بحالك أهم من الحفظ.",
+    "حد بياخد منك معلومة وانت بتاخد منّو خبرة، وهيك بتنمو.",
+    "كتاب أو كورس صغير بيفتحلك شغل ما كنت متوقعو.",
+    "بتتعلم من الغلط أكتر من الصح، وهيدا طبيعي وما فيه عيب.",
+    "حد بيعرض عليك يساعدك تتعلم شي، ما ترفض.",
+    "شهادة أو ورقة قديمة بيرجع إلها قيمة هالفترة.",
+    "وقتك للتعلم الصبح أنجح من الليل، جرّب أسبوع وشوف."
+   ],
+   "home": [
+    "البيت عندك بحاجة ترتيب صغير، وبيرتاح بالك.",
+    "شي بالبيت عم يزعجك بصمت، تصليحو بيريّح ناس كتير.",
+    "سكن جديد أو تغيير مكان قريب، بس بدو ترتيب مصاري.",
+    "حد من العيلة رح يزورك، وجودو بيجيب خير.",
+    "مكان قعدتك المفضّل بالبيت بيغيّر مزاجك، خليه مرتّب.",
+    "جيران أو محيط البيت في خبر بيمسّك، اسأل قبل ما تتحرك.",
+    "بيتك هالفترة ملجأك، خليه أهدى مكان فيك.",
+    "فكرة تغيير غرفة أو ديكور صغير بتفتحلك نفسية جديدة."
+   ]
+  }
+ },
+ "en": {
+  "lead": "What came up in your cup:",
+  "cui": {
+   "status": "Online now",
+   "askNote": "You have 5 questions to ask Elias about your cup",
+   "left": "{n} questions left",
+   "ph": "Type your question…",
+   "send": "Send",
+   "done": "Your five questions are done, and I wish you every good thing. If you want more, open another cup and we read again."
+  },
+  "qOpen": [
+   "I see in the cup that",
+   "The drawing says",
+   "Honestly and calmly",
+   "Let me tell you what shows",
+   "It is clear in the cup that"
+  ],
+  "qs": [
+   {
+    "p": "love",
+    "q": "How is my heart and my love life?"
+   },
+   {
+    "p": "work",
+    "q": "What about my work and income?"
+   },
+   {
+    "p": "family",
+    "q": "How are family and friends with me?"
+   },
+   {
+    "p": "health",
+    "q": "How is my health and what should I watch?"
+   },
+   {
+    "p": "money",
+    "q": "What is my money situation?"
+   },
+   {
+    "p": "rights",
+    "q": "Will I get my right back?"
+   },
+   {
+    "p": "daily",
+    "q": "How will my days be?"
+   },
+   {
+    "p": "future",
+    "q": "What is waiting for me ahead?"
+   },
+   {
+    "p": "luck",
+    "q": "What about luck and numbers?"
+   },
+   {
+    "p": "warn",
+    "q": "Is there a warning I should heed?"
+   },
+   {
+    "p": "good",
+    "q": "Is good news coming?"
+   },
+   {
+    "p": "people",
+    "q": "Is someone thinking of me?"
+   },
+   {
+    "p": "plan",
+    "q": "How should I plan and act?"
+   },
+   {
+    "p": "part",
+    "q": "Is a parting coming in my life?"
+   },
+   {
+    "p": "love",
+    "q": "What should I do in my relationship?"
+   },
+   {
+    "p": "future",
+    "q": "Is a chance coming soon?"
+   }
+  ],
+  "wait": [
+   "Elias is reading your cup…",
+   "He is studying the drawing and the lines…",
+   "He is looking at the shapes and letters…",
+   "He is putting your reading together line by line…",
+   "Your reading is taking shape, it will be ready shortly…"
+  ],
+  "titles": {
+   "money": "Money and material luck",
+   "rights": "Rights and justice",
+   "daily": "Daily life",
+   "future": "The future ahead",
+   "luck": "Luck and numbers",
+   "warn": "Warnings and care",
+   "good": "Good news and hope",
+   "people": "People and initials",
+   "plan": "Your plan and how to deal",
+   "part": "Parting and farewells",
+   "past": "The past and what it left",
+   "now": "The present and where you are today",
+   "days": "The coming days and what they hold",
+   "travel": "Travel and being far",
+   "study": "Study and learning",
+   "home": "Home and living"
+  },
+  "pools": {
+   "money": [
+    "Money is moving around you, it only needs order, not worry.",
+    "A small amount you forgot about comes back to you.",
+    "An unexpected expense arrives, yet it turns out lighter than your fear of it.",
+    "New income opens from a door you were sure was closed.",
+    "Be careful with a very sweet financial promise that has no paperwork.",
+    "An old loan or an old account needs settling, and settling brings relief.",
+    "Set a small part of every amount aside, and you will see the blessing grow.",
+    "Someone is holding money for you with good intentions, but it needs a gentle follow-up."
+   ],
+   "rights": [
+    "Your right with someone is clear, but it needs a calm request, not a battle.",
+    "Old papers can restore a right you forgot you could claim.",
+    "Justice comes a little late, but it arrives, and it brings peace with it.",
+    "A person who once belittled your right will apologise in their own way.",
+    "A spoken agreement should be written down before the right is lost.",
+    "You can stand up to a small injustice with one respectful sentence.",
+    "Someone is quietly fair to you and notices that you deserve it.",
+    "Do not trade your right for sweet words; claim it with respect and limits."
+   ],
+   "daily": [
+    "Your day settles from the first hour if you begin calmly.",
+    "A short trip rearranges your day for the better.",
+    "A call you kept postponing should happen now, and it clears your mind.",
+    "A small change at home brings back a feeling of quiet.",
+    "One simple habit added to your day gives you more energy.",
+    "A delay in the day is not the end, it just needs a smart recovery.",
+    "A passing encounter carries news that lifts your mood.",
+    "Keep some empty time in your day; the best ideas arrive there."
+   ],
+   "future": [
+    "Soon there is a step you hesitate about, and it is the right one.",
+    "In a few months you will see the result of today effort, and it will feel worth it.",
+    "A door opens quietly and needs a little courage from you to open fully.",
+    "An old plan returns to the table, clearer and easier than before.",
+    "Someone from your past comes back with a new story, and you set the limits.",
+    "The coming year holds a shift, and you are readier than you think.",
+    "Something you feared becomes ordinary, and later you laugh about it.",
+    "A chance to travel or change place is closer than you imagine."
+   ],
+   "luck": [
+    "Your kind numbers these days are 3, 7, 12 and 21.",
+    "Your best day comes early in the week, use it calmly.",
+    "A light colour brings you good luck in meetings.",
+    "Late afternoon is stronger than morning for your decisions.",
+    "A house number or phone number with 5 carries blessing for you.",
+    "Your luck grows when you are at ease, not when you rush.",
+    "The next three days hold small chances, do not miss them.",
+    "The numbers 8 and 14 open a small door of income."
+   ],
+   "warn": [
+    "Be careful with a promise that sounds perfect and has no details.",
+    "A word said with too much enthusiasm can be misunderstood, soften your tone.",
+    "Do not sign before reading the small conditions.",
+    "Physical tiredness is a message; rest before your body demands it.",
+    "Someone is approaching you quickly, take your time before trusting.",
+    "A money decision needs 24 hours of delay, you will see clearer.",
+    "A small disagreement grows large if you speak in anger.",
+    "Do not carry the full responsibility of another person, help within limits."
+   ],
+   "good": [
+    "Good news arrives from far away and gladdens your heart.",
+    "Someone gives you back the respect you were afraid to lose.",
+    "A big laugh reaches you from someone dear and close.",
+    "Something you waited for a long time completes in these days.",
+    "A congratulation or a small surprise pleases you more than expected.",
+    "A chance arrives without much effort, but it needs a quick answer.",
+    "A reconciliation after a dispute opens a kinder page.",
+    "Peace of mind reaches you when you forgive within limits."
+   ],
+   "people": [
+    "The letter M appears in the cup: someone loves you and thinks of you.",
+    "The letter N says someone watches your success with admiration.",
+    "The letter A points to someone close to you who needs reconciliation.",
+    "The letter S guards the name of someone who supports you without asking.",
+    "The letter H marks a person far in body and close in heart.",
+    "The letter L says someone loves you but is afraid to speak.",
+    "The letter R points to someone proud of you who speaks about you.",
+    "The letter B marks a person waiting for your first step."
+   ],
+   "plan": [
+    "Write your goal in one line, and give every day one small step.",
+    "Split your work into three parts and start with the hardest before noon.",
+    "Speak to the person involved directly, it saves you a week of thinking.",
+    "Schedule rest the way you schedule work.",
+    "Ask one honest question and you will get an answer that saves you a lot.",
+    "Learn one small skill that raises your value at work.",
+    "Arrange your spending in a simple table and you will feel the difference fast.",
+    "Keep big decisions for daytime and small ones for the evening."
+   ],
+   "part": [
+    "A small parting these days makes room for something kinder.",
+    "Someone leaves your life and does not take your peace with them.",
+    "A quiet goodbye gives you more relief than you expect.",
+    "An old relationship is changing shape, not necessarily ending.",
+    "A message you do not want to send now will sound better later.",
+    "You will miss them, but longing knows how to settle.",
+    "A little distance restores respect between you and someone.",
+    "Every parting opens a door to someone who fits you better."
+   ],
+   "past": [
+    "The past did not pass for nothing, everything that happened taught you something you will not forget.",
+    "Someone from your past still thinks of you, but does not know how to come back and talk.",
+    "A hard decision from years ago is the one that opened the door you stand in today.",
+    "An old wound has become light, but it still aches when you remember it at night.",
+    "A year you counted as a loss turned out to be the one that taught you to read people.",
+    "Something you were afraid to face back then looks very small to you now.",
+    "A word said about you long ago still weighs on you, and it lifts when you let it go.",
+    "A place from your childhood comes back in a dream, and it carries a message for you."
+   ],
+   "now": [
+    "Right now you are in a better place than you have been in a long time, even if you do not feel it.",
+    "Something you are doing these days in silence has not been seen yet, and it will show soon.",
+    "Your day carries more pressure than your energy, so lighten it and you lose nothing.",
+    "Someone close to you needs you and is not asking for anything.",
+    "Your life today is calmer than you imagine, fear is only taking more room than it deserves.",
+    "A decision has to be made this week, and delay is costing you more than the decision.",
+    "You are changing quietly, and the people around you still need time to see it.",
+    "Something you have loved for years is still alive in your heart, it did not die, it is waiting its turn."
+   ],
+   "days": [
+    "The coming days carry fresh breath, you feel the difference from the first day.",
+    "A near day brings news that shifts your mood completely.",
+    "In the coming days there is an unexpected meeting that reopens an old conversation.",
+    "There is a day when you will be tired, do not make your decisions on that day.",
+    "The start of the week is calmer than its end, arrange your work on that basis.",
+    "Within ten days a small chance appears, if you miss it, it returns after a month.",
+    "There is a day when rest comes over you for no reason, take it without guilt.",
+    "Your coming days are sweeter than what passed, but they ask for two weeks of patience."
+   ],
+   "travel": [
+    "Travel is closer to you than you expect, even if it is a short trip.",
+    "A distant place is thinking of you, and news will come from there.",
+    "If a chance to travel appears, take it, this trip changes how you see yourself.",
+    "Being far from home teaches a lot, but it tires you, and there you need someone to talk to every day.",
+    "Papers or an appointment connected to travel, arrange them ahead of time.",
+    "Someone in another country opens a door to work or to a new contact.",
+    "A trip you kept postponing for a long time has reached its time now.",
+    "Your absence from home for a while makes a difference in your relationships, pay attention."
+   ],
+   "study": [
+    "Learning is still open for you, something new is coming and you will do well in it.",
+    "An exam or an evaluation is near, your confidence matters more than memorising.",
+    "Someone takes knowledge from you and you take experience from them, that is how you grow.",
+    "A small book or course opens work you did not expect.",
+    "You learn more from mistakes than from being right, and that is normal and no shame.",
+    "Someone offers to help you learn something, do not refuse.",
+    "An old certificate or paper gains value again in this period.",
+    "Your learning goes better in the morning than at night, try it for a week."
+   ],
+   "home": [
+    "Your home needs a small order, and your mind will rest with it.",
+    "Something in the house bothers you in silence, fixing it gives relief to many.",
+    "A new home or a change of place is near, but it needs money arranged first.",
+    "Someone from the family will visit you, and their presence brings good.",
+    "Your favourite corner at home changes your mood, keep it tidy.",
+    "Neighbours or the area around your home carry news that touches you, ask before you act.",
+    "Your home is your shelter in this period, keep it the calmest place you have.",
+    "An idea to change a room or a small detail opens a new mood for you."
+   ]
+  }
+ },
+ "de": {
+  "lead": "Das ist in deiner Tasse erschienen:",
+  "cui": {
+   "status": "Jetzt online",
+   "askNote": "Du hast 5 Fragen an Elias zu deiner Tasse",
+   "left": "Noch {n} Fragen",
+   "ph": "Schreibe deine Frage…",
+   "send": "Senden",
+   "done": "Deine fünf Fragen sind beantwortet, und ich wünsche dir alles Gute. Wenn du mehr willst, öffne eine andere Tasse und wir lesen neu."
+  },
+  "qOpen": [
+   "Ich sehe in der Tasse, dass",
+   "Die Zeichnung sagt",
+   "Ehrlich und ruhig",
+   "Lass mich dir sagen, was sich zeigt",
+   "In der Tasse ist klar, dass"
+  ],
+  "qs": [
+   {
+    "p": "love",
+    "q": "Wie steht es um mein Herz und meine Liebe?"
+   },
+   {
+    "p": "work",
+    "q": "Was ist mit meiner Arbeit und meinem Einkommen?"
+   },
+   {
+    "p": "family",
+    "q": "Wie stehen Familie und Freunde zu mir?"
+   },
+   {
+    "p": "health",
+    "q": "Wie ist meine Gesundheit und worauf soll ich achten?"
+   },
+   {
+    "p": "money",
+    "q": "Wie ist meine finanzielle Lage?"
+   },
+   {
+    "p": "rights",
+    "q": "Bekomme ich mein Recht zurück?"
+   },
+   {
+    "p": "daily",
+    "q": "Wie werden meine Tage sein?"
+   },
+   {
+    "p": "future",
+    "q": "Was erwartet mich in der Zukunft?"
+   },
+   {
+    "p": "luck",
+    "q": "Was ist mit Glück und Zahlen?"
+   },
+   {
+    "p": "warn",
+    "q": "Gibt es eine Warnung, die ich beachten soll?"
+   },
+   {
+    "p": "good",
+    "q": "Kommen gute Nachrichten?"
+   },
+   {
+    "p": "people",
+    "q": "Denkt jemand an mich?"
+   },
+   {
+    "p": "plan",
+    "q": "Wie soll ich planen und handeln?"
+   },
+   {
+    "p": "part",
+    "q": "Kommt eine Trennung in mein Leben?"
+   },
+   {
+    "p": "love",
+    "q": "Was soll ich in meiner Beziehung tun?"
+   },
+   {
+    "p": "future",
+    "q": "Kommt bald eine Chance?"
+   }
+  ],
+  "wait": [
+   "Elias liest deine Tasse…",
+   "Er prüft die Zeichnung und die Linien…",
+   "Er schaut auf die Formen und Buchstaben…",
+   "Er setzt deine Lesung Zeile für Zeile zusammen…",
+   "Deine Lesung wird klar, gleich ist sie fertig…"
+  ],
+  "titles": {
+   "money": "Geld und materielles Glück",
+   "rights": "Recht und Gerechtigkeit",
+   "daily": "Der Alltag",
+   "future": "Die Zukunft",
+   "luck": "Glück und Zahlen",
+   "warn": "Warnungen und Vorsicht",
+   "good": "Gute Nachrichten und Hoffnung",
+   "people": "Menschen und Initialen",
+   "plan": "Dein Plan und der Umgang",
+   "part": "Abschied und Trennung",
+   "past": "Die Vergangenheit und was blieb",
+   "now": "Die Gegenwart und wo du heute stehst",
+   "days": "Die kommenden Tage und was sie bringen",
+   "travel": "Reisen und die Fremde",
+   "study": "Lernen und Studium",
+   "home": "Zuhause und Wohnen"
+  },
+  "pools": {
+   "money": [
+    "Geld ist um dich in Bewegung, es braucht Ordnung, keine Sorgen.",
+    "Ein kleiner Betrag, den du vergessen hast, kommt zu dir zurück.",
+    "Eine unerwartete Ausgabe kommt, doch sie ist leichter als deine Angst davor.",
+    "Neues Einkommen öffnet sich aus einer Tür, die du für geschlossen hieltest.",
+    "Sei vorsichtig bei einem sehr süßen Geldversprechen ohne Papiere.",
+    "Ein alter Kredit oder ein altes Konto braucht eine Regelung, und die bringt Erleichterung.",
+    "Lege einen kleinen Teil jedes Betrags zur Seite, und du siehst den Segen wachsen.",
+    "Jemand verwahrt Geld für dich mit guten Absichten, es braucht aber eine freundliche Nachfrage."
+   ],
+   "rights": [
+    "Dein Recht bei jemandem ist klar, es braucht eine ruhige Bitte, keinen Kampf.",
+    "Alte Papiere geben dir ein Recht zurück, von dem du dachtest, du könntest es nicht fordern.",
+    "Gerechtigkeit kommt etwas spät, aber sie kommt, und sie bringt Ruhe mit.",
+    "Ein Mensch, der dein Recht klein gemacht hat, entschuldigt sich auf seine Weise.",
+    "Eine mündliche Absprache sollte schriftlich werden, bevor das Recht verloren geht.",
+    "Du kannst einem kleinen Unrecht mit einem respektvollen Satz entgegentreten.",
+    "Jemand ist still gerecht zu dir und merkt, dass du es verdienst.",
+    "Tausche dein Recht nicht gegen schöne Worte, fordere es mit Respekt und Grenzen."
+   ],
+   "daily": [
+    "Dein Tag ordnet sich ab der ersten Stunde, wenn du ruhig beginnst.",
+    "Ein kurzer Weg ordnet deinen Tag zum Besseren.",
+    "Ein aufgeschobener Anruf sollte jetzt passieren, er befreit deinen Kopf.",
+    "Eine kleine Veränderung zu Hause bringt das Gefühl von Stille zurück.",
+    "Eine einfache Gewohnheit gibt dir mehr Energie.",
+    "Eine Verzögerung am Tag ist kein Ende, sie braucht nur einen klugen Ausgleich.",
+    "Eine flüchtige Begegnung bringt eine Nachricht, die deine Stimmung hebt.",
+    "Lass freie Zeit in deinem Tag, dort kommen die besten Ideen."
+   ],
+   "future": [
+    "Bald kommt ein Schritt, bei dem du zögerst, und er ist der richtige.",
+    "In einigen Monaten siehst du das Ergebnis der heutigen Mühe, und es lohnt sich.",
+    "Eine Tür öffnet sich leise und braucht etwas Mut von dir.",
+    "Ein alter Plan kommt zurück, klarer und einfacher als früher.",
+    "Jemand aus deiner Vergangenheit kommt mit einer neuen Geschichte, du setzt die Grenzen.",
+    "Das kommende Jahr bringt einen Wandel, und du bist bereiter als du denkst.",
+    "Etwas, wovor du Angst hattest, wird normal, und später lachst du darüber.",
+    "Eine Chance zu reisen oder den Ort zu wechseln ist näher als gedacht."
+   ],
+   "luck": [
+    "Deine guten Zahlen dieser Tage sind 3, 7, 12 und 21.",
+    "Dein bester Tag kommt früh in der Woche, nutze ihn ruhig.",
+    "Eine helle Farbe bringt dir Glück bei Begegnungen.",
+    "Der späte Nachmittag ist stärker als der Morgen für deine Entscheidungen.",
+    "Eine Hausnummer oder Telefonnummer mit 5 bringt dir Segen.",
+    "Dein Glück wächst, wenn du entspannt bist, nicht wenn du eilst.",
+    "Die nächsten drei Tage bringen kleine Chancen, verpasse sie nicht.",
+    "Die Zahlen 8 und 14 öffnen eine kleine Tür zum Einkommen."
+   ],
+   "warn": [
+    "Sei vorsichtig bei einem Versprechen, das perfekt klingt und keine Details hat.",
+    "Ein zu begeistertes Wort kann falsch verstanden werden, dämpfe deinen Ton.",
+    "Unterschreibe nicht, bevor du die kleinen Bedingungen gelesen hast.",
+    "Körperliche Müdigkeit ist ein Zeichen, ruhe dich aus, bevor der Körper es fordert.",
+    "Jemand nähert sich dir schnell, nimm dir Zeit vor dem Vertrauen.",
+    "Eine Geldentscheidung braucht 24 Stunden Aufschub, dann siehst du klarer.",
+    "Ein kleiner Streit wird groß, wenn du im Zorn sprichst.",
+    "Trage nicht die ganze Verantwortung eines anderen, hilf in Grenzen."
+   ],
+   "good": [
+    "Gute Nachrichten kommen von weit her und erfreuen dein Herz.",
+    "Jemand gibt dir den Respekt zurück, den du zu verlieren fürchtetest.",
+    "Ein großes Lachen erreicht dich von einem lieben Menschen.",
+    "Etwas, worauf du lange gewartet hast, vollendet sich in diesen Tagen.",
+    "Ein Glückwunsch oder eine kleine Überraschung freut dich mehr als erwartet.",
+    "Eine Chance kommt ohne viel Mühe, braucht aber eine schnelle Antwort.",
+    "Eine Versöhnung nach einem Streit öffnet eine schönere Seite.",
+    "Ruhe im Herz kommt, wenn du in Grenzen verzeihst."
+   ],
+   "people": [
+    "Der Buchstabe M erscheint in der Tasse: jemand liebt dich und denkt an dich.",
+    "Der Buchstabe N sagt, jemand beobachtet deinen Erfolg mit Bewunderung.",
+    "Der Buchstabe A zeigt auf einen nahen Menschen, der Versöhnung braucht.",
+    "Der Buchstabe S steht für jemanden, der dich ohne Gegenleistung stützt.",
+    "Der Buchstabe H markiert einen Menschen, fern im Körper und nah im Herzen.",
+    "Der Buchstabe L sagt, jemand liebt dich, traut sich aber nicht zu sprechen.",
+    "Der Buchstabe R zeigt jemanden, der stolz auf dich ist und von dir erzählt.",
+    "Der Buchstabe B markiert einen Menschen, der deinen ersten Schritt erwartet."
+   ],
+   "plan": [
+    "Schreibe dein Ziel in eine Zeile und gib jedem Tag einen kleinen Schritt.",
+    "Teile deine Arbeit in drei Teile und beginne mit dem Schwersten vor Mittag.",
+    "Sprich direkt mit der betroffenen Person, das spart dir eine Woche Denken.",
+    "Plane Ruhe so wie du Arbeit planst.",
+    "Stelle eine ehrliche Frage und du bekommst eine Antwort, die viel spart.",
+    "Lerne eine kleine Fähigkeit, die deinen Wert im Beruf erhöht.",
+    "Ordne deine Ausgaben in einer einfachen Tabelle und du spürst den Unterschied schnell.",
+    "Halte große Entscheidungen für den Tag und kleine für den Abend."
+   ],
+   "part": [
+    "Ein kleiner Abschied dieser Tage macht Platz für etwas Schöneres.",
+    "Jemand verlässt dein Leben und nimmt deinen Frieden nicht mit.",
+    "Ein ruhiger Abschied schenkt dir mehr Erleichterung als erwartet.",
+    "Eine alte Beziehung verändert ihre Form, endet aber nicht unbedingt.",
+    "Eine Nachricht, die du jetzt nicht senden willst, klingt später besser.",
+    "Du wirst sie vermissen, doch Sehnsucht kann zur Ruhe kommen.",
+    "Ein wenig Abstand bringt Respekt zwischen dir und jemandem zurück.",
+    "Jeder Abschied öffnet eine Tür zu einem Menschen, der besser zu dir passt."
+   ],
+   "past": [
+    "Die Vergangenheit ist nicht umsonst vergangen, alles Geschehene hat dir etwas beigebracht, das du nicht vergisst.",
+    "Ein Mensch aus deiner Vergangenheit denkt noch an dich, weiß aber nicht, wie er zurück ins Gespräch kommt.",
+    "Eine schwere Entscheidung von früher hat dir die Tür geöffnet, in der du heute stehst.",
+    "Eine alte Wunde ist leichter geworden, doch sie schmerzt noch, wenn du nachts daran denkst.",
+    "Ein Jahr, das du als Verlust gezählt hast, hat dir beigebracht, Menschen zu lesen.",
+    "Was du damals nicht anschauen wolltest, wirkt heute sehr klein.",
+    "Ein Wort, das vor langer Zeit über dich gesagt wurde, wiegt noch, und es fällt von dir ab, wenn du es loslässt.",
+    "Ein Ort aus deiner Kindheit kommt im Traum zurück, und er trägt eine Botschaft für dich."
+   ],
+   "now": [
+    "Gerade jetzt stehst du besser da als seit langem, auch wenn du es nicht spürst.",
+    "Was du dieser Tage im Stillen tust, hat noch niemand gesehen, und es zeigt sich bald.",
+    "Dein Tag trägt mehr Druck als Energie, nimm etwas davon weg und du verlierst nichts.",
+    "Ein naher Mensch braucht dich und bittet um nichts.",
+    "Dein Leben ist heute ruhiger, als du denkst, die Angst nimmt nur mehr Platz als ihr zusteht.",
+    "Eine Entscheidung muss diese Woche fallen, und das Zögern kostet dich mehr als die Entscheidung.",
+    "Du veränderst dich leise, und die Menschen um dich brauchen noch Zeit, es zu sehen.",
+    "Etwas, das du seit Jahren liebst, lebt noch in deinem Herzen, es ist nicht gestorben, es wartet auf seine Zeit."
+   ],
+   "days": [
+    "Die kommenden Tage tragen frischen Atem, du spürst den Unterschied vom ersten Tag an.",
+    "Ein naher Tag bringt eine Nachricht, die deine Stimmung ganz dreht.",
+    "In den kommenden Tagen gibt es eine unerwartete Begegnung, die ein altes Gespräch öffnet.",
+    "Es gibt einen Tag, an dem du müde bist, triff an diesem Tag keine Entscheidungen.",
+    "Der Wochenanfang ist ruhiger als ihr Ende, richte deine Arbeit danach.",
+    "Binnen zehn Tagen zeigt sich eine kleine Chance, verpasst du sie, kommt sie nach einem Monat zurück.",
+    "Es gibt einen Tag, an dem Ruhe ohne Grund über dich kommt, nimm sie ohne Schuldgefühl.",
+    "Deine kommenden Tage sind süßer als die vergangenen, sie brauchen aber zwei Wochen Geduld."
+   ],
+   "travel": [
+    "Reisen ist dir näher, als du denkst, auch wenn es nur eine kurze Strecke ist.",
+    "Ein ferner Ort denkt an dich, und von dort kommt eine Nachricht.",
+    "Wenn sich eine Reise ergibt, nimm sie, diese Reise verändert, wie du dich siehst.",
+    "Die Fremde lehrt viel, aber sie ermüdet, und dort brauchst du jemanden, mit dem du täglich sprichst.",
+    "Papiere oder ein Termin rund ums Reisen, ordne sie rechtzeitig.",
+    "Jemand in einem anderen Land öffnet dir eine Tür zu Arbeit oder zu einem Kontakt.",
+    "Eine Reise, die du lange aufgeschoben hast, hat jetzt ihre Zeit.",
+    "Deine Abwesenheit von zu Hause verändert Beziehungen, achte darauf."
+   ],
+   "study": [
+    "Lernen ist für dich noch offen, etwas Neues kommt und du wirst darin gut sein.",
+    "Eine Prüfung oder Bewertung steht nah, dein Selbstvertrauen zählt mehr als Auswendiglernen.",
+    "Jemand nimmt Wissen von dir und du nimmst Erfahrung von ihm, so wächst du.",
+    "Ein kleines Buch oder ein Kurs öffnet dir Arbeit, die du nicht erwartet hast.",
+    "Du lernst mehr aus Fehlern als aus dem Rechthaben, das ist normal und keine Schande.",
+    "Jemand bietet dir Hilfe beim Lernen an, lehne nicht ab.",
+    "Ein altes Zeugnis oder Papier gewinnt in dieser Zeit wieder Wert.",
+    "Lernen gelingt dir morgens besser als nachts, probiere es eine Woche."
+   ],
+   "home": [
+    "Dein Zuhause braucht eine kleine Ordnung, und dein Kopf wird dabei ruhig.",
+    "Etwas im Haus stört dich im Stillen, es zu reparieren entlastet viele.",
+    "Eine neue Wohnung oder ein Ortswechsel steht nah, braucht aber zuerst geordnetes Geld.",
+    "Jemand aus der Familie besucht dich, und seine Anwesenheit bringt Gutes.",
+    "Dein Lieblingsplatz zu Hause verändert deine Stimmung, halte ihn ordentlich.",
+    "Nachbarn oder die Gegend um dein Haus tragen eine Nachricht, die dich betrifft, frage nach, bevor du handelst.",
+    "Dein Zuhause ist in dieser Zeit dein Schutz, halte es zum ruhigsten Ort.",
+    "Die Idee, ein Zimmer oder ein kleines Detail zu ändern, öffnet dir eine neue Stimmung."
+   ]
+  }
  }
-},
-en:{
- lead:'What came up in your cup:',
- cui:{status:'Online now',askNote:'You have 5 questions to ask Elias about your cup',left:'{n} questions left',ph:'Type your question…',send:'Send',done:'Your five questions are done, and I wish you every good thing. If you want more, open another cup and we read again.'},
- qOpen:['I see in the cup that','The drawing says','Honestly and calmly','Let me tell you what shows','It is clear in the cup that'],
- qs:[{p:'love',q:'How is my heart and my love life?'},{p:'work',q:'What about my work and income?'},{p:'family',q:'How are family and friends with me?'},{p:'health',q:'How is my health and what should I watch?'},{p:'money',q:'What is my money situation?'},{p:'rights',q:'Will I get my right back?'},{p:'daily',q:'How will my days be?'},{p:'future',q:'What is waiting for me ahead?'},{p:'luck',q:'What about luck and numbers?'},{p:'warn',q:'Is there a warning I should heed?'},{p:'good',q:'Is good news coming?'},{p:'people',q:'Is someone thinking of me?'},{p:'plan',q:'How should I plan and act?'},{p:'part',q:'Is a parting coming in my life?'},{p:'love',q:'What should I do in my relationship?'},{p:'future',q:'Is a chance coming soon?'}],
-
- wait:['Elias is reading your cup…','He is studying the drawing and the lines…','He is looking at the shapes and letters…','He is putting your reading together line by line…','Your reading is taking shape, it will be ready shortly…'],
- titles:{money:'Money and material luck',rights:'Rights and justice',daily:'Daily life',future:'The future ahead',luck:'Luck and numbers',warn:'Warnings and care',good:'Good news and hope',people:'People and initials',plan:'Your plan and how to deal',part:'Parting and farewells'},
- pools:{
-  money:['Money is moving around you, it only needs order, not worry.','A small amount you forgot about comes back to you.','An unexpected expense arrives, yet it turns out lighter than your fear of it.','New income opens from a door you were sure was closed.','Be careful with a very sweet financial promise that has no paperwork.','An old loan or an old account needs settling, and settling brings relief.','Set a small part of every amount aside, and you will see the blessing grow.','Someone is holding money for you with good intentions, but it needs a gentle follow-up.'],
-  rights:['Your right with someone is clear, but it needs a calm request, not a battle.','Old papers can restore a right you forgot you could claim.','Justice comes a little late, but it arrives, and it brings peace with it.','A person who once belittled your right will apologise in their own way.','A spoken agreement should be written down before the right is lost.','You can stand up to a small injustice with one respectful sentence.','Someone is quietly fair to you and notices that you deserve it.','Do not trade your right for sweet words; claim it with respect and limits.'],
-  daily:['Your day settles from the first hour if you begin calmly.','A short trip rearranges your day for the better.','A call you kept postponing should happen now, and it clears your mind.','A small change at home brings back a feeling of quiet.','One simple habit added to your day gives you more energy.','A delay in the day is not the end, it just needs a smart recovery.','A passing encounter carries news that lifts your mood.','Keep some empty time in your day; the best ideas arrive there.'],
-  future:['Soon there is a step you hesitate about, and it is the right one.','In a few months you will see the result of today effort, and it will feel worth it.','A door opens quietly and needs a little courage from you to open fully.','An old plan returns to the table, clearer and easier than before.','Someone from your past comes back with a new story, and you set the limits.','The coming year holds a shift, and you are readier than you think.','Something you feared becomes ordinary, and later you laugh about it.','A chance to travel or change place is closer than you imagine.'],
-  luck:['Your kind numbers these days are 3, 7, 12 and 21.','Your best day comes early in the week, use it calmly.','A light colour brings you good luck in meetings.','Late afternoon is stronger than morning for your decisions.','A house number or phone number with 5 carries blessing for you.','Your luck grows when you are at ease, not when you rush.','The next three days hold small chances, do not miss them.','The numbers 8 and 14 open a small door of income.'],
-  warn:['Be careful with a promise that sounds perfect and has no details.','A word said with too much enthusiasm can be misunderstood, soften your tone.','Do not sign before reading the small conditions.','Physical tiredness is a message; rest before your body demands it.','Someone is approaching you quickly, take your time before trusting.','A money decision needs 24 hours of delay, you will see clearer.','A small disagreement grows large if you speak in anger.','Do not carry the full responsibility of another person, help within limits.'],
-  good:['Good news arrives from far away and gladdens your heart.','Someone gives you back the respect you were afraid to lose.','A big laugh reaches you from someone dear and close.','Something you waited for a long time completes in these days.','A congratulation or a small surprise pleases you more than expected.','A chance arrives without much effort, but it needs a quick answer.','A reconciliation after a dispute opens a kinder page.','Peace of mind reaches you when you forgive within limits.'],
-  people:['The letter M appears in the cup: someone loves you and thinks of you.','The letter N says someone watches your success with admiration.','The letter A points to someone close to you who needs reconciliation.','The letter S guards the name of someone who supports you without asking.','The letter H marks a person far in body and close in heart.','The letter L says someone loves you but is afraid to speak.','The letter R points to someone proud of you who speaks about you.','The letter B marks a person waiting for your first step.'],
-  plan:['Write your goal in one line, and give every day one small step.','Split your work into three parts and start with the hardest before noon.','Speak to the person involved directly, it saves you a week of thinking.','Schedule rest the way you schedule work.','Ask one honest question and you will get an answer that saves you a lot.','Learn one small skill that raises your value at work.','Arrange your spending in a simple table and you will feel the difference fast.','Keep big decisions for daytime and small ones for the evening.'],
-  part:['A small parting these days makes room for something kinder.','Someone leaves your life and does not take your peace with them.','A quiet goodbye gives you more relief than you expect.','An old relationship is changing shape, not necessarily ending.','A message you do not want to send now will sound better later.','You will miss them, but longing knows how to settle.','A little distance restores respect between you and someone.','Every parting opens a door to someone who fits you better.']
- }
-},
-de:{
- lead:'Das ist in deiner Tasse erschienen:',
- cui:{status:'Jetzt online',askNote:'Du hast 5 Fragen an Elias zu deiner Tasse',left:'Noch {n} Fragen',ph:'Schreibe deine Frage…',send:'Senden',done:'Deine fünf Fragen sind beantwortet, und ich wünsche dir alles Gute. Wenn du mehr willst, öffne eine andere Tasse und wir lesen neu.'},
- qOpen:['Ich sehe in der Tasse, dass','Die Zeichnung sagt','Ehrlich und ruhig','Lass mich dir sagen, was sich zeigt','In der Tasse ist klar, dass'],
- qs:[{p:'love',q:'Wie steht es um mein Herz und meine Liebe?'},{p:'work',q:'Was ist mit meiner Arbeit und meinem Einkommen?'},{p:'family',q:'Wie stehen Familie und Freunde zu mir?'},{p:'health',q:'Wie ist meine Gesundheit und worauf soll ich achten?'},{p:'money',q:'Wie ist meine finanzielle Lage?'},{p:'rights',q:'Bekomme ich mein Recht zurück?'},{p:'daily',q:'Wie werden meine Tage sein?'},{p:'future',q:'Was erwartet mich in der Zukunft?'},{p:'luck',q:'Was ist mit Glück und Zahlen?'},{p:'warn',q:'Gibt es eine Warnung, die ich beachten soll?'},{p:'good',q:'Kommen gute Nachrichten?'},{p:'people',q:'Denkt jemand an mich?'},{p:'plan',q:'Wie soll ich planen und handeln?'},{p:'part',q:'Kommt eine Trennung in mein Leben?'},{p:'love',q:'Was soll ich in meiner Beziehung tun?'},{p:'future',q:'Kommt bald eine Chance?'}],
-
- wait:['Elias liest deine Tasse…','Er prüft die Zeichnung und die Linien…','Er schaut auf die Formen und Buchstaben…','Er setzt deine Lesung Zeile für Zeile zusammen…','Deine Lesung wird klar, gleich ist sie fertig…'],
- titles:{money:'Geld und materielles Glück',rights:'Recht und Gerechtigkeit',daily:'Der Alltag',future:'Die Zukunft',luck:'Glück und Zahlen',warn:'Warnungen und Vorsicht',good:'Gute Nachrichten und Hoffnung',people:'Menschen und Initialen',plan:'Dein Plan und der Umgang',part:'Abschied und Trennung'},
- pools:{
-  money:['Geld ist um dich in Bewegung, es braucht Ordnung, keine Sorgen.','Ein kleiner Betrag, den du vergessen hast, kommt zu dir zurück.','Eine unerwartete Ausgabe kommt, doch sie ist leichter als deine Angst davor.','Neues Einkommen öffnet sich aus einer Tür, die du für geschlossen hieltest.','Sei vorsichtig bei einem sehr süßen Geldversprechen ohne Papiere.','Ein alter Kredit oder ein altes Konto braucht eine Regelung, und die bringt Erleichterung.','Lege einen kleinen Teil jedes Betrags zur Seite, und du siehst den Segen wachsen.','Jemand verwahrt Geld für dich mit guten Absichten, es braucht aber eine freundliche Nachfrage.'],
-  rights:['Dein Recht bei jemandem ist klar, es braucht eine ruhige Bitte, keinen Kampf.','Alte Papiere geben dir ein Recht zurück, von dem du dachtest, du könntest es nicht fordern.','Gerechtigkeit kommt etwas spät, aber sie kommt, und sie bringt Ruhe mit.','Ein Mensch, der dein Recht klein gemacht hat, entschuldigt sich auf seine Weise.','Eine mündliche Absprache sollte schriftlich werden, bevor das Recht verloren geht.','Du kannst einem kleinen Unrecht mit einem respektvollen Satz entgegentreten.','Jemand ist still gerecht zu dir und merkt, dass du es verdienst.','Tausche dein Recht nicht gegen schöne Worte, fordere es mit Respekt und Grenzen.'],
-  daily:['Dein Tag ordnet sich ab der ersten Stunde, wenn du ruhig beginnst.','Ein kurzer Weg ordnet deinen Tag zum Besseren.','Ein aufgeschobener Anruf sollte jetzt passieren, er befreit deinen Kopf.','Eine kleine Veränderung zu Hause bringt das Gefühl von Stille zurück.','Eine einfache Gewohnheit gibt dir mehr Energie.','Eine Verzögerung am Tag ist kein Ende, sie braucht nur einen klugen Ausgleich.','Eine flüchtige Begegnung bringt eine Nachricht, die deine Stimmung hebt.','Lass freie Zeit in deinem Tag, dort kommen die besten Ideen.'],
-  future:['Bald kommt ein Schritt, bei dem du zögerst, und er ist der richtige.','In einigen Monaten siehst du das Ergebnis der heutigen Mühe, und es lohnt sich.','Eine Tür öffnet sich leise und braucht etwas Mut von dir.','Ein alter Plan kommt zurück, klarer und einfacher als früher.','Jemand aus deiner Vergangenheit kommt mit einer neuen Geschichte, du setzt die Grenzen.','Das kommende Jahr bringt einen Wandel, und du bist bereiter als du denkst.','Etwas, wovor du Angst hattest, wird normal, und später lachst du darüber.','Eine Chance zu reisen oder den Ort zu wechseln ist näher als gedacht.'],
-  luck:['Deine guten Zahlen dieser Tage sind 3, 7, 12 und 21.','Dein bester Tag kommt früh in der Woche, nutze ihn ruhig.','Eine helle Farbe bringt dir Glück bei Begegnungen.','Der späte Nachmittag ist stärker als der Morgen für deine Entscheidungen.','Eine Hausnummer oder Telefonnummer mit 5 bringt dir Segen.','Dein Glück wächst, wenn du entspannt bist, nicht wenn du eilst.','Die nächsten drei Tage bringen kleine Chancen, verpasse sie nicht.','Die Zahlen 8 und 14 öffnen eine kleine Tür zum Einkommen.'],
-  warn:['Sei vorsichtig bei einem Versprechen, das perfekt klingt und keine Details hat.','Ein zu begeistertes Wort kann falsch verstanden werden, dämpfe deinen Ton.','Unterschreibe nicht, bevor du die kleinen Bedingungen gelesen hast.','Körperliche Müdigkeit ist ein Zeichen, ruhe dich aus, bevor der Körper es fordert.','Jemand nähert sich dir schnell, nimm dir Zeit vor dem Vertrauen.','Eine Geldentscheidung braucht 24 Stunden Aufschub, dann siehst du klarer.','Ein kleiner Streit wird groß, wenn du im Zorn sprichst.','Trage nicht die ganze Verantwortung eines anderen, hilf in Grenzen.'],
-  good:['Gute Nachrichten kommen von weit her und erfreuen dein Herz.','Jemand gibt dir den Respekt zurück, den du zu verlieren fürchtetest.','Ein großes Lachen erreicht dich von einem lieben Menschen.','Etwas, worauf du lange gewartet hast, vollendet sich in diesen Tagen.','Ein Glückwunsch oder eine kleine Überraschung freut dich mehr als erwartet.','Eine Chance kommt ohne viel Mühe, braucht aber eine schnelle Antwort.','Eine Versöhnung nach einem Streit öffnet eine schönere Seite.','Ruhe im Herz kommt, wenn du in Grenzen verzeihst.'],
-  people:['Der Buchstabe M erscheint in der Tasse: jemand liebt dich und denkt an dich.','Der Buchstabe N sagt, jemand beobachtet deinen Erfolg mit Bewunderung.','Der Buchstabe A zeigt auf einen nahen Menschen, der Versöhnung braucht.','Der Buchstabe S steht für jemanden, der dich ohne Gegenleistung stützt.','Der Buchstabe H markiert einen Menschen, fern im Körper und nah im Herzen.','Der Buchstabe L sagt, jemand liebt dich, traut sich aber nicht zu sprechen.','Der Buchstabe R zeigt jemanden, der stolz auf dich ist und von dir erzählt.','Der Buchstabe B markiert einen Menschen, der deinen ersten Schritt erwartet.'],
-  plan:['Schreibe dein Ziel in eine Zeile und gib jedem Tag einen kleinen Schritt.','Teile deine Arbeit in drei Teile und beginne mit dem Schwersten vor Mittag.','Sprich direkt mit der betroffenen Person, das spart dir eine Woche Denken.','Plane Ruhe so wie du Arbeit planst.','Stelle eine ehrliche Frage und du bekommst eine Antwort, die viel spart.','Lerne eine kleine Fähigkeit, die deinen Wert im Beruf erhöht.','Ordne deine Ausgaben in einer einfachen Tabelle und du spürst den Unterschied schnell.','Halte große Entscheidungen für den Tag und kleine für den Abend.'],
-  part:['Ein kleiner Abschied dieser Tage macht Platz für etwas Schöneres.','Jemand verlässt dein Leben und nimmt deinen Frieden nicht mit.','Ein ruhiger Abschied schenkt dir mehr Erleichterung als erwartet.','Eine alte Beziehung verändert ihre Form, endet aber nicht unbedingt.','Eine Nachricht, die du jetzt nicht senden willst, klingt später besser.','Du wirst sie vermissen, doch Sehnsucht kann zur Ruhe kommen.','Ein wenig Abstand bringt Respekt zwischen dir und jemandem zurück.','Jeder Abschied öffnet eine Tür zu einem Menschen, der besser zu dir passt.']
- }
-}
 };
 window.VERSE=[
  {ar:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٦﴾',ref:{ar:'سورة الشرح، الآية ٥–٦',lat:'Ash-Sharh 94:5–6'},
@@ -1614,17 +2367,18 @@ function readingFor(i){
  var blocks=DOMS.map(function(k,j){
   var dom=d.dom[k];
   var title=U()['sec'+k.charAt(0).toUpperCase()+k.slice(1)];
-  var oo=uniqFrom(dom.o,2,seed*13+j*3), mm=uniqFrom(dom.m,2,seed*29+j*5), aa=uniqFrom(dom.a,2,seed*41+j*9);
+  var oo=uniqFrom(dom.o,3,seed*13+j*3), mm=uniqFrom(dom.m,3,seed*29+j*5), aa=uniqFrom(dom.a,3,seed*41+j*9);
   var t1=oo[0]+' '+mm[0]+' '+aa[0];
   var t2=oo[1]+' '+mm[1]+' '+aa[1];
-  return {title:title,paras:[t1,t2]};
+  var t3=oo[2]+' '+mm[2]+' '+aa[2];
+  return {key:k,title:title,paras:[t1,t2,t3]};
  });
  var dec=U().decPrefix+pick(d.decision,seed,6)+' '+pick(d.close,seed,8);
  var ex=window.EXTRA[L];
- var order=['money','rights','daily','future','luck','warn','good','people','plan','part'];
+ var order=['past','now','days','travel','study','home','money','rights','daily','future','luck','warn','good','people','plan','part'];
  order.forEach(function(k,j){
-  var three=uniqFrom(ex.pools[k],3,seed*7+j*17);
-  blocks.push({title:ex.titles[k],paras:[three.join(' ')]});
+  var three=uniqFrom(ex.pools[k],5,seed*7+j*17);
+  blocks.push({key:k,title:ex.titles[k],paras:[three.join(' ')]});
  });
  var v=window.VERSE[pickIdx(window.VERSE,seed,10)];
  var open=pick(d.cupOpen,seed,21);
@@ -1632,31 +2386,34 @@ function readingFor(i){
 }
 
 /* ---------- real photographic cups ---------- */
-var PH=['img/cup01.jpg','img/cup02.jpg','img/cup03.jpg','img/cup04.jpg','img/cup05.jpg','img/cup06.jpg','img/cup07.jpg','img/cup08.jpg','img/cup09.jpg','img/cup10.jpg','img/cup11.jpg','img/cup12.jpg','img/cup13.jpg','img/cup14.jpg','img/cup15.jpg','img/cup16.jpg','img/cup17.jpg','img/cup18.jpg','img/cup19.jpg','img/cup20.jpg','img/cup21.jpg','img/cup22.jpg','img/cup23.jpg','img/cup24.jpg'];
+var PHN=180;
+function pad3(n){n=String(n);while(n.length<3)n='0'+n;return n}
 function cupPic(i){
- var src=PH[Math.floor(h(i,3,1)*PH.length)%PH.length];
- var rot=Math.floor(h(i,5,2)*4)*90+Math.round((h(i,23,9)-0.5)*8);
- var fl=h(i,11,4)>0.5?-1:1;
- var sc=1+Math.floor(h(i,13,5)*4)*0.055;
- var br=0.93+h(i,17,6)*0.18;
- return {src:src,tf:'rotate('+rot+'deg) scaleX('+fl+') scale('+sc.toFixed(3)+')',flt:'brightness('+br.toFixed(2)+') contrast(1.04) saturate(1.03)'};
+ return {src:'img/cups180/cup'+pad3((i%PHN)+1)+'.jpg',tf:'none',flt:'none'};
 }
 function art(i){
  var p=cupPic(i);
- return '<img src="'+p.src+'" alt="" aria-hidden="true" loading="lazy" decoding="async" style="transform:'+p.tf+';filter:'+p.flt+'">';
+ return '<img src="'+p.src+'" alt="" aria-hidden="true" loading="lazy" decoding="async">';
 }
 
-/* ---------- interactive photo cup ---------- */
-function cupPhoto(i){
- var p=cupPic(i);
- return '<img id="cupPhoto" src="'+p.src+'" alt="" aria-hidden="true" style="transform:'+p.tf+'">';
+/* ---------- interactive photo cup (real coffee sequence) ---------- */
+var SEQP=['img/seq/seq1.jpg','img/seq/seq2.jpg','img/seq/seq3.jpg','img/seq/seq4.jpg'];
+var cupLayer=0;
+function cupPhoto(){
+ cupLayer=0;
+ return '<img class="cimg on" src="'+SEQP[0]+'" alt="" aria-hidden="true"><img class="cimg" src="'+SEQP[1]+'" alt="" aria-hidden="true">';
 }
-
-function setCoffee(t){
- var c=$('cupPhoto');
- if(!c)return;
- c.style.filter=t>=3?'brightness(.96) contrast(1.06)':'brightness('+(0.97+t*0.02).toFixed(2)+') contrast(1.04)';
+function showCupStage(step){
+ var cup=$('cup3d'); if(!cup)return;
+ var imgs=cup.querySelectorAll('img.cimg'); if(imgs.length<2)return;
+ var src=SEQP[Math.min(step,3)];
+ var cur=imgs[cupLayer], nxt=imgs[1-cupLayer];
+ if(cur.getAttribute('src')===src)return;
+ nxt.setAttribute('src',src);
+ nxt.classList.add('on'); cur.classList.remove('on');
+ cupLayer=1-cupLayer;
 }
+function setCoffee(t){ showCupStage(t); }
 
 /* ---------- render ---------- */
 function applyStatic(){
@@ -1672,7 +2429,7 @@ function applyStatic(){
   askTitle:'askTitle',askSub:'askSub',sendButton:'askBtn',askHint:'askHint',nextButton:'next',
   hopeTr:'hopeTr',hopeText:'hopeText',disclaimer:'disclaimer',footerNote:'footerNote',footBack:'footBack',
   nameLabel:'nameLabel',nameHint:'nameHint',rdLoadTxt:'loading',backToCups2:'backPage',backButton:'backPage',
-  homeLink:'home',rdHome:'home',stageHint:'tapHint2',skipBtn:'skip',rdPhotoBtn:'rdPhoto'
+  homeLink:'home',rdHome:'home',stageHint:'tapHint2',rdPhotoBtn:'rdPhoto'
  };
  for(var id in map){var el=$(id); if(el)el.textContent=u[map[id]];}
  if(!$('rdHome').getAttribute('data-set')){$('rdHome').textContent=u.home;$('rdHome').setAttribute('data-set','1');}
@@ -1723,17 +2480,21 @@ function renderCups(){
  $('cupMore').style.display=(shown<TOTAL)?'':'none';
 }
 
-var curRd=null, chatTimers=[], askedCount=0, qset=[], chatBusy=false;
+var curRd=null, chatTimers=[], askedCount=0, qset=[], chatBusy=false, typeTimer=null;
 
-function buildMessages(rd){
- var u=U(), msgs=[];
- msgs.push({text:(visitor?u.greet.replace('{n}',visitor)+' ':'')+rd.lead+' '+rd.open+' '+rd.theme.i});
- var sym=rd.syms.map(function(x){return x.n+' — '+x.m}).join('\n');
- msgs.push({title:u.symTitle,text:sym});
- rd.blocks.forEach(function(b){msgs.push({title:b.title,text:b.paras.join(' ')})});
- msgs.push({title:u.decTitle,text:rd.decision});
- msgs.push({verse:rd.verse});
- return msgs;
+var QTPL={
+ ar:['شو ناطرك ب{t}؟','كيف بتشوف الفنجان ب{t}؟','في شي لازم انتبه له ب{t}؟','شو الحظ معي ب{t}؟','كيف أتعامل مع {t}؟','بمَ بتنصحني بخصوص {t}؟','شو أحسن خطوة ب{t}؟'],
+ en:['{t}: what is waiting for me?','{t}: how does the cup see it?','{t}: anything I should watch out for?','{t}: how is my luck?','{t}: how should I handle it?','{t}: what do you advise me?','{t}: what is the best step?'],
+ de:['{t}: was erwartet mich?','{t}: wie sieht das die Tasse?','{t}: worauf soll ich achten?','{t}: wie steht mein Glück?','{t}: wie soll ich mich verhalten?','{t}: was rätst du mir?','{t}: was ist der beste Schritt?']
+};
+
+function readingText(rd){
+ var u=U(), parts=[];
+ parts.push((visitor?u.greet.replace('{n}',visitor)+' ':'')+rd.lead+' '+rd.open+' '+rd.theme.i);
+ parts.push(u.symTitle+': '+rd.syms.map(function(x){return x.n+' — '+x.m}).join(' '));
+ rd.blocks.forEach(function(b){parts.push(b.paras.join(' '))});
+ parts.push(rd.decision);
+ return parts.join('\n\n');
 }
 function verseNode(v){
  var d=document.createElement('div'); d.className='msg bot verse';
@@ -1749,12 +2510,10 @@ function verseNode(v){
  }
  return d;
 }
-function botNode(m){
- if(m.verse)return verseNode(m.verse);
+function textNode(txt){
  var d=document.createElement('div'); d.className='msg bot';
- if(m.title){var h=document.createElement('h4'); h.textContent=m.title; d.appendChild(h);}
- var t=document.createElement('div'); t.textContent=m.text; d.appendChild(t);
- return d;
+ var t=document.createElement('div'); t.className='mtext'; t.textContent=txt;
+ d.appendChild(t); return d;
 }
 function userNode(txt){
  var d=document.createElement('div'); d.className='msg user'; d.textContent=txt; return d;
@@ -1767,19 +2526,43 @@ function scrollChat(el){
  if(!el)return;
  try{el.scrollIntoView({behavior:'smooth',block:'end'})}catch(e){}
 }
-function clearChatTimers(){chatTimers.forEach(function(t){clearTimeout(t)});chatTimers=[];}
+function clearChatTimers(){chatTimers.forEach(function(t){clearTimeout(t)});chatTimers=[];clearInterval(typeTimer);typeTimer=null;}
 
+function typeInto(el,text,onDone){
+ clearInterval(typeTimer);
+ var holder=el.parentNode, n=text.length, start=Date.now();
+ var dur=Math.max(13000,Math.min(46000,n*6.5));
+ holder.classList.add('typing');
+ typeTimer=setInterval(function(){
+  var k=Math.min(n,Math.floor(n*(Date.now()-start)/dur));
+  el.textContent=text.slice(0,k);
+  if(k>=n){
+   clearInterval(typeTimer); typeTimer=null;
+   holder.classList.remove('typing');
+   if(onDone)onDone();
+   return;
+  }
+  var near=window.innerHeight+window.scrollY>=document.body.scrollHeight-320;
+  if(near){window.scrollTo(0,document.body.scrollHeight);}
+ },34);
+}
+function setChatCup(){
+ var av=document.querySelector('.chat-av');
+ if(av)av.innerHTML='<img src="'+cupPic(curIdx).src+'" alt="" aria-hidden="true">';
+}
 function renderReading(){
  curRd=readingFor(curIdx);
  $('rdTag').textContent=U().readingTag;
  $('rdTitle').textContent=curRd.theme.n;
+ setChatCup();
  if(readingReady)renderChatInstant();
 }
 function renderChatInstant(){
  var log=$('chatLog'); log.replaceChildren();
  clearChatTimers();
- buildMessages(curRd).forEach(function(m){log.appendChild(botNode(m))});
- askedCount=0;
+ log.appendChild(textNode(readingText(curRd)));
+ log.appendChild(verseNode(curRd.verse));
+ askedCount=0; chatBusy=false;
  setupAsk();
 }
 function runChat(){
@@ -1787,20 +2570,13 @@ function runChat(){
  clearChatTimers();
  askedCount=0; chatBusy=true;
  $('chatAsk').style.display='none';
- var msgs=buildMessages(curRd), i=0;
- function step(){
-  if(i>=msgs.length){chatBusy=false; setupAsk(); return;}
-  var ty=typingNode(); log.appendChild(ty); scrollChat(ty);
-  var my=i;
-  chatTimers.push(setTimeout(function(){
-   ty.remove();
-   var n=botNode(msgs[my]); log.appendChild(n); scrollChat(n);
-   i++;
-   if(i>=msgs.length){chatBusy=false; setupAsk();}
-   else chatTimers.push(setTimeout(step,130));
-  },240));
- }
- step();
+ var node=textNode(''); log.appendChild(node);
+ var body=node.firstChild;
+ typeInto(body,readingText(curRd),function(){
+  var v=verseNode(curRd.verse); log.appendChild(v); scrollChat(v);
+  chatBusy=false;
+  setupAsk();
+ });
 }
 function setupAsk(){
  var ex=window.EXTRA[L], u=ex.cui;
@@ -1810,13 +2586,17 @@ function setupAsk(){
  $('chatSend').textContent=u.send;
  $('chatAsk').style.display='';
  $('chatNote').textContent=u.askNote;
- var seed=curIdx+1;
- var picks=uniqFrom(ex.qs,5,seed*13+7);
- qset=picks.slice();
+ var seed=curIdx+1, blocks=curRd?curRd.blocks:[];
+ var picks=uniqFrom(blocks,Math.min(5,blocks.length),seed*13+7);
+ qset=picks.map(function(b,ix){
+  var tt=b.title;
+  var q=QTPL[L][Math.floor(h(seed,ix*7+3,11)*QTPL[L].length)%QTPL[L].length].replace('{t}',tt);
+  return {key:b.key,q:q};
+ });
  var box=$('chatPills'); box.replaceChildren();
- picks.forEach(function(item,ix){
+ qset.forEach(function(item){
   var b=document.createElement('button'); b.type='button'; b.className='chat-pill'; b.textContent=item.q;
-  b.onclick=function(){b.remove();askQuestion(item.q,item.p)};
+  b.onclick=function(){b.remove();askQuestion(item.q,item.key)};
   box.appendChild(b);
  });
  $('chatQ').disabled=false; $('chatSend').disabled=false;
@@ -1833,14 +2613,18 @@ function updateNote(){
  if(left<=0){$('chatNote').textContent='';return;}
  $('chatNote').textContent=u.left.replace('{n}',numLoc(left));
 }
-function answerFor(poolKey,idx){
+function answerFor(key,idx){
  var ex=window.EXTRA[L], pool;
- if(DOMS.indexOf(poolKey)>=0){var dd=D().dom[poolKey]; pool=dd.a.concat(dd.m);}
- else pool=ex.pools[poolKey];
- var two=uniqFrom(pool,2,(curIdx+1)*97+idx*17);
- return pick(ex.qOpen,curIdx+1,idx*5+2)+' '+two[0]+' '+two[1];
+ if(DOMS.indexOf(key)>=0){
+  var dd=D().dom[key]; pool=dd.a.concat(dd.m).concat(dd.o);
+ }else pool=ex.pools[key];
+ if(!pool)pool=ex.pools.future;
+ var three=uniqFrom(pool,3,(curIdx+1)*97+idx*29);
+ var op=pick(ex.qOpen,curIdx+1,idx*5+2);
+ if(!/[.:!?،:]$/.test(op))op+=L==='ar'?' —':':';
+ return op+' '+three[0]+' '+three[1]+' '+three[2];
 }
-function askQuestion(text,poolKey){
+function askQuestion(text,key){
  if(askedCount>=5||chatBusy)return;
  chatBusy=true;
  var log=$('chatLog');
@@ -1849,13 +2633,13 @@ function askQuestion(text,poolKey){
  updateNote();
  var u=window.EXTRA[L].cui;
  if(askedCount>=5){$('chatQ').disabled=true;$('chatSend').disabled=true;}
- var ans=answerFor(poolKey,askedCount);
+ var ans=answerFor(key,askedCount);
  var ty=typingNode(); log.appendChild(ty); scrollChat(ty);
  chatTimers.push(setTimeout(function(){
   ty.remove();
-  var n=botNode({text:ans}); log.appendChild(n); scrollChat(n);
+  var n=textNode(ans); log.appendChild(n); scrollChat(n);
   if(askedCount>=5){
-   var last=botNode({text:u.done}); log.appendChild(last); scrollChat(last);
+   var last=textNode(u.done); log.appendChild(last); scrollChat(last);
   }
   chatBusy=false;
  },900));
@@ -1863,15 +2647,15 @@ function askQuestion(text,poolKey){
 function askTyped(){
  var val=($('chatQ').value||'').trim();
  if(!val||askedCount>=5||chatBusy)return;
- var ex=window.EXTRA[L], best=null, bestScore=0;
  var words=val.toLowerCase().split(/\s+/).filter(function(w){return w.length>2});
- ex.qs.forEach(function(item){
-  var qw=item.q.toLowerCase(), sc=0;
-  words.forEach(function(w){if(qw.indexOf(w)>=0)sc++});
-  if(sc>bestScore){bestScore=sc;best=item;}
+ var best=null,bestScore=0;
+ (curRd?curRd.blocks:[]).forEach(function(b){
+  var tt=b.title.toLowerCase(),sc=0;
+  words.forEach(function(w){if(tt.indexOf(w)>=0)sc+=2});
+  if(sc>bestScore){bestScore=sc;best=b;}
  });
- var pool=best?best.p:pick(['future','daily','good','money','future'],curIdx+1,askedCount+9);
- askQuestion(val,pool);
+ var key=best?best.key:pick(curRd.blocks,curIdx+1,askedCount*13+5).key;
+ askQuestion(val,key);
  $('chatQ').value='';
 }
 
@@ -1891,12 +2675,10 @@ function resetStage(){
  $('tapMsg').textContent=U().tapHint;
  $('tapMsg').style.opacity='1';
  var st=$('steam'); if(st)st.style.opacity='0.5';
- $('skipBtn').style.display='';
 }
 var loadInt=null;
 function revealReading(){
  clearInterval(loadInt);
- $('skipBtn').style.display='none';
  $('rdLoad').classList.remove('on');
  $('rbody').classList.add('on');
  $('rdActions').classList.add('on');
@@ -1919,6 +2701,7 @@ function startLoading(msgs,total){
 }
 function tapsDone(){
  var cup=$('cup3d');
+ showCupStage(3);
  if(!cup.classList.contains('flip')){
   cup.classList.add('flip'); cup.classList.remove('tapped');
  }
@@ -1942,21 +2725,12 @@ function tapCup(){
  if(taps>=3){
   flipped=true;
   $('tapMsg').textContent='';
+  setCoffee(2);
   clearTimeout(flipTimer);
   flipTimer=setTimeout(tapsDone,820);
  } else {
   $('tapMsg').textContent=String(3-taps);
  }
-}
-function skipReading(){
- if(readingReady)return;
- flipped=true;
- var cup=$('cup3d'); cup.classList.add('flip','settled');
- setCoffee(3);
- var st=$('steam'); if(st)st.style.opacity='0';
- $('tapMsg').textContent='';
- $('skipBtn').style.display='none';
- startLoading([],700);
 }
 
 /* ---------- navigation ---------- */
@@ -2057,7 +2831,6 @@ function bind(){
  $('chatSend').onclick=askTyped;
  $('chatQ').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();askTyped()}});
  $('question').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))answer()});
- $('skipBtn').onclick=skipReading;
  var cup=$('cup3d');
  cup.innerHTML=cupPhoto(0);
  cup.addEventListener('click',tapCup);
@@ -2079,6 +2852,7 @@ function bind(){
 
 function start(){
  if(!window.COF||!window.COF[L])return;
+ SEQP.forEach(function(u){var im=new Image();im.src=u;});
  document.body.dir=(L==='ar'?'rtl':'ltr');
  bind();
  applyStatic();
