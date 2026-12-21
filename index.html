@@ -379,6 +379,14 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
 .pickerow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .pickerow .btn{justify-content:center}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.symmarks{position:absolute;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity .6s ease}
+.symmarks.on{opacity:1}
+.sym{position:absolute;display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:opacity .5s ease,transform .5s ease;white-space:nowrap}
+.sym.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.sym i{width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(216,173,97,.18),0 0 12px rgba(244,217,158,.8);flex:none;animation:sympulse 2.4s ease-in-out infinite}
+.sym b{font-size:12px;font-weight:600;color:var(--gold2);background:rgba(9,8,5,.74);border:1px solid rgba(216,173,97,.45);border-radius:999px;padding:2px 9px}
+@keyframes sympulse{0%,100%{box-shadow:0 0 0 4px rgba(216,173,97,.16),0 0 10px rgba(244,217,158,.55)}50%{box-shadow:0 0 0 8px rgba(216,173,97,.05),0 0 18px rgba(244,217,158,.9)}}
+@media (max-width:560px){.sym b{font-size:10.5px;padding:2px 7px}.sym{gap:4px}}
 </style>
 </head>
 <body>
@@ -509,6 +517,7 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
     <div class="sim-table"></div>
     <div class="scan"></div>
     <div class="cup3d" id="cup3d" role="button" tabindex="0" aria-label="Cup"></div>
+    <div class="symmarks" id="symMarks" aria-hidden="true"></div>
    </div>
    <div class="stage-side">
     <div class="tag" id="rdTag">قراءتك الخاصة</div>
@@ -2696,11 +2705,14 @@ function resetStage(){
  clearChatTimers(); chatBusy=false; askedCount=0;
  $('tapMsg').textContent=U().tapHint;
  $('tapMsg').style.opacity='1';
+ hideSymbols();
+ $('stageHint').textContent=U().tapHint2;
  var st=$('steam'); if(st)st.style.opacity='0.5';
 }
 var loadInt=null;
 function revealReading(){
  clearInterval(loadInt);
+ hideSymbols();
  $('rdLoad').classList.remove('on');
  $('rbody').classList.add('on');
  $('rdActions').classList.add('on');
@@ -2721,6 +2733,33 @@ function startLoading(msgs,total){
  clearTimeout(loadTimer);
  loadTimer=setTimeout(revealReading,total);
 }
+var symTimers=[];
+function hideSymbols(){
+ symTimers.forEach(function(x){clearTimeout(x)}); symTimers=[];
+ var w=$('symMarks'); if(w){w.classList.remove('on'); w.replaceChildren();}
+}
+function showSymbols(){
+ var w=$('symMarks'); if(!w) return;
+ hideSymbols();
+ var d=D();
+ var list=uniqFrom(d.symbols,6,(curIdx+1)*31+5);
+ var sr=$('stage').getBoundingClientRect(), cr=$('cup3d').getBoundingClientRect();
+ if(!sr.width||!cr.width) return;
+ var narrow=sr.width<560;
+ var spots=narrow?[[0.28,0.27],[0.66,0.4],[0.3,0.68],[0.66,0.8]]:[[0.3,0.33],[0.7,0.44],[0.46,0.6],[0.28,0.8],[0.72,0.76],[0.5,0.92]];
+ var mx=sr.width*0.09, my=sr.height*0.06;
+ list.slice(0,spots.length).forEach(function(s,i){
+  var el=document.createElement('span'); el.className='sym';
+  var x=cr.left-sr.left+cr.width*spots[i][0], y=cr.top-sr.top+cr.height*spots[i][1];
+  x=Math.min(Math.max(x,mx),sr.width-mx); y=Math.min(Math.max(y,my),sr.height-my);
+  el.style.left=(x/sr.width*100)+'%'; el.style.top=(y/sr.height*100)+'%';
+  var dot=document.createElement('i'); var lb=document.createElement('b'); lb.textContent=s.n;
+  el.append(dot,lb); w.appendChild(el);
+  symTimers.push(setTimeout(function(){el.classList.add('on')},900+i*2600));
+ });
+ w.classList.add('on');
+}
+
 function tapsDone(){
  var cup=$('cup3d');
  showCupStage(3);
@@ -2733,6 +2772,9 @@ function tapsDone(){
   var st=$('steam'); if(st)st.style.opacity='0';
   $('tapMsg').textContent='';
   $('stage').classList.add('reading');
+  var ew=(window.EXTRA&&window.EXTRA[L])?window.EXTRA[L].wait:[];
+  if(ew.length)$('stageHint').textContent=ew[0];
+  showSymbols();
   startLoading((window.EXTRA&&window.EXTRA[L])?window.EXTRA[L].wait:[],20000);
  },1650);
 }
