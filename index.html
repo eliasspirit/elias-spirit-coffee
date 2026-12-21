@@ -369,6 +369,10 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
  .stage .saucer{width:180px;height:40px;bottom:56px}
  .stage .steam{bottom:220px}
 }
+
+.pickone{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px;text-align:center}
+.pickone .btn{min-width:220px;justify-content:center}
+.picknote{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7;max-width:44ch}
 </style>
 </head>
 <body>
@@ -412,17 +416,15 @@ body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size
 
 <main class="wrap">
  <section class="panel" id="cups">
-  <div class="sec-head">
-   <h2 id="cupsTitle">الفناجين</h2>
-   <p id="cupsSub">كل فنجان قصة، وكل قراءة مفصّلة على مهلك.</p>
-  </div>
   <div class="nameform">
    <label for="visitorName" id="nameLabel">اسمك أو اسم مستعار</label>
    <input type="text" id="visitorName" maxlength="40" autocomplete="nickname" placeholder="اكتب اسمك هون...">
    <small id="nameHint">اكتب اسمك أو اسم مستعار، وبنناديك فيه بالقراءة. اختياري.</small>
   </div>
-  <div class="cupgrid" id="cupGrid"></div>
-  <div class="gridfoot"><button class="btn btn-ghost" id="cupMore" type="button">عرض المزيد من الفناجين</button></div>
+  <div class="pickone">
+   <button class="btn btn-gold" id="pickCup" type="button">افتح فنجان</button>
+   <p class="picknote" id="pickNote">اضغط وبيطلعلك فنجان، واقرا اللي فيه على مهلك.</p>
+  </div>
  </section>
 
  <section class="panel" id="photo">
@@ -575,6 +577,7 @@ window.COF.ar={
   nameHint:'اكتب اسمك أو اسم مستعار، وبنناديك فيه بالقراءة. اختياري.',
   greet:'اسمع يا {n}، ',
   ctaCups:'اختار فنجانك',
+  pickBtn:'افتح فنجان',pickNote:'اضغط وبيطلعلك فنجان، واقرا اللي فيه على مهلك.',
   ctaPhoto:'صوّر فنجانك وابعته',
   cupsTitle:'الفناجين',
   cupsSub:'كل فنجان قصة، وكل قراءة مفصّلة على مهلك.',
@@ -856,6 +859,7 @@ window.COF.en={
   nameHint:'Write your name or a nickname and the reading will address you by it. Optional.',
   greet:'Listen, {n}, ',
   ctaCups:'Choose your cup',
+  pickBtn:'Open a cup',pickNote:'Tap and a cup comes to you — read it slowly.',
   ctaPhoto:'Photograph your cup',
   cupsTitle:'The Cups',
   cupsSub:'Every cup holds a story, and every reading is detailed. Take your time.',
@@ -1137,6 +1141,7 @@ window.COF.de={
   nameHint:'Schreib deinen Namen oder einen Spitznamen, und die Lesung spricht dich damit an. Optional.',
   greet:'Hör zu, {n}, ',
   ctaCups:'Wähle deine Tasse',
+  pickBtn:'Tasse öffnen',pickNote:'Tippe und eine Tasse kommt zu dir — lies sie in Ruhe.',
   ctaPhoto:'Fotografiere deine Tasse',
   cupsTitle:'Die Tassen',
   cupsSub:'Jede Tasse trägt eine Geschichte, und jede Lesung ist ausführlich. Nimm dir Zeit.',
@@ -2424,7 +2429,7 @@ function applyStatic(){
  var map={
   brandSub:'brandSub',langLbl:'langLbl',heroKick:'heroKick',heroTitle:'heroTitle',heroSub:'heroSub',heroSub2:'heroSub2',
   langNote:'langNote',langHint:'langHint',ctaCups:'ctaCups',ctaPhoto:'ctaPhoto',cupsTitle:'cupsTitle',cupsSub:'cupsSub',
-  cupMore:'more',phTitle:'phTitle',phSub:'phSub',dropText:'dropText',dropHint:'dropHint',previewNote:'previewNote',
+  pickCup:'pickBtn',pickNote:'pickNote',phTitle:'phTitle',phSub:'phSub',dropText:'dropText',dropHint:'dropHint',previewNote:'previewNote',
   sendPhoto:'sendWa',clearPhoto:'clearPhoto',st1:'st1',st2:'st2',st3:'st3',photoWaNote:'photoWaNote',
   askTitle:'askTitle',askSub:'askSub',sendButton:'askBtn',askHint:'askHint',nextButton:'next',
   hopeTr:'hopeTr',hopeText:'hopeText',disclaimer:'disclaimer',footerNote:'footerNote',footBack:'footBack',
@@ -2459,6 +2464,7 @@ function cupTheme(i){return D().themes[i%D().themes.length]}
 
 function renderCups(){
  var grid=$('cupGrid');
+ if(!grid) return;
  grid.replaceChildren();
  var frag=document.createDocumentFragment();
  for(var i=0;i<shown&&i<TOTAL;i++){
@@ -2477,7 +2483,7 @@ function renderCups(){
   })(i);
  }
  grid.appendChild(frag);
- $('cupMore').style.display=(shown<TOTAL)?'':'none';
+ var cm=$('cupMore'); if(cm) cm.style.display=(shown<TOTAL)?'':'none';
 }
 
 var curRd=null, chatTimers=[], askedCount=0, qset=[], chatBusy=false, typeTimer=null;
@@ -2819,7 +2825,8 @@ function bind(){
  for(var i=0;i<btns.length;i++){
   btns[i].addEventListener('click',function(){setLang(this.getAttribute('data-lang'))});
  }
- $('cupMore').onclick=function(){ shown=Math.min(shown+PAGE,TOTAL); renderCups(); };
+ if($('cupMore')) $('cupMore').onclick=function(){ shown=Math.min(shown+PAGE,TOTAL); renderCups(); };
+ [ $('pickCup'), $('ctaCups') ].forEach(function(btn){ if(!btn) return; btn.onclick=function(e){ e.preventDefault(); openCup(Math.floor(Math.random()*PHN)); }; });
  $('nextButton').onclick=function(){
   var n=Math.floor(Math.random()*TOTAL);
   if(n===curIdx)n=(n+1)%TOTAL;
