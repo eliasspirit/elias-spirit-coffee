@@ -105,6 +105,7 @@ body[dir="ltr"] .sec-head h2{font-family:'Cormorant Garamond',Georgia,serif}
 .cup-card:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .cup-card .art{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2a2013,#151009)}
 .cup-card svg{width:100%;height:100%;display:block}
+.cup-card .art img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;transition:transform .5s ease}
 .cup-card .num{font-size:10.5px;letter-spacing:1.6px;color:#a9906a;text-transform:uppercase}
 .cup-card h3{font-size:13.5px;color:var(--gold2);line-height:1.45;font-weight:600}
 .cup-card p{font-size:11.5px;color:#a99b7e;line-height:1.6}
@@ -184,8 +185,10 @@ body[dir="ltr"] .rd-meta h2{font-family:'Cormorant Garamond',Georgia,serif}
  transition:transform 1.5s cubic-bezier(.2,.8,.2,1);will-change:transform
 }
 .cup3d svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
+.cup3d img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;box-shadow:0 18px 34px rgba(0,0,0,.6),0 0 0 1px rgba(216,173,97,.35),0 0 0 9px rgba(216,173,97,.07)}
+.cup3d:before{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(216,173,97,.22);pointer-events:none}
 .cup3d.tapped{animation:shake .28s ease}
-.cup3d.flip{transform:translateY(56px) rotate(360deg) rotateX(178deg) scale(.94)}
+.cup3d.flip{transform:rotate(360deg) scale(.95)}
 .cup3d.settled{cursor:default}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.5deg)}75%{transform:rotate(3.5deg)}}
 .steam{position:absolute;bottom:238px;left:50%;transform:translateX(-50%);width:70px;height:70px;opacity:.5;transition:opacity .5s}
@@ -197,7 +200,7 @@ body[dir="ltr"] .rd-meta h2{font-family:'Cormorant Garamond',Georgia,serif}
 .steam span:nth-child(2){left:30px;animation-delay:.9s;height:32px}
 .steam span:nth-child(3){left:52px;animation-delay:1.7s}
 @keyframes rise{0%{transform:translateY(0) scaleY(.6);opacity:0}30%{opacity:.75}100%{transform:translateY(-46px) scaleY(1.25);opacity:0}}
-.sim-msg{position:absolute;top:14px;left:50%;transform:translateX(-50%);text-align:center;font-size:12.5px;color:var(--gold2);letter-spacing:.6px;padding:5px 14px;border-radius:999px;background:rgba(9,8,5,.6);border:1px solid var(--line2);white-space:nowrap}
+.sim-msg{position:absolute;z-index:6;top:14px;left:50%;transform:translateX(-50%);text-align:center;font-size:12.5px;color:var(--gold2);letter-spacing:.6px;padding:5px 14px;border-radius:999px;background:rgba(9,8,5,.6);border:1px solid var(--line2);white-space:nowrap}
 .sim-info h3{font-size:15px;color:var(--gold2);margin-bottom:8px}
 .sim-info p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
 .sim-dots{display:flex;gap:8px;margin:12px 0}
@@ -267,16 +270,16 @@ body.reading-mode{background:radial-gradient(1000px 600px at 50% -10%,#2a1f0e 0%
 .rd-hero{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;align-items:center;margin:10px 0 18px}
 .stage{position:relative;height:430px;border-radius:22px;overflow:hidden;perspective:1000px;display:grid;place-items:center;
  background:radial-gradient(circle at 50% 76%,#2e2314 0%,#130e08 58%,#0a0705 100%);border:1px solid var(--line2)}
-.stage .saucer{bottom:80px;width:250px;height:52px}
-.stage .cup3d{width:200px;height:184px;margin-left:-100px;bottom:112px}
-.stage .steam{bottom:300px}
+.stage .saucer{display:none}
+.stage .cup3d{width:300px;height:300px;margin-left:-150px;bottom:52px}
+.stage .steam{display:none}
 .stage-side .tag{font-size:10.5px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
 .stage-side h2{font-family:'Amiri',serif;font-size:clamp(24px,4vw,38px);color:var(--gold2);margin-bottom:10px}
 body[dir="ltr"] .stage-side h2{font-family:'Cormorant Garamond',Georgia,serif}
 .stage-hint{font-size:13.5px;color:var(--muted);margin-bottom:6px}
 .stage-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .stage-btns .btn{font-size:13px;padding:9px 16px}
-.stage .cup3d{width:238px;height:220px;margin-left:-119px;bottom:116px}
+.stage .cup3d{width:330px;height:330px;margin-left:-165px;bottom:44px}
 .sim-msg:empty{display:none}
 #rdActions{display:none}
 #rdActions.on{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px}
@@ -285,6 +288,48 @@ body[dir="ltr"] .stage-side h2{font-family:'Cormorant Garamond',Georgia,serif}
 .reading-body.on{display:block;animation:fadein .5s ease}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .readingpage{min-height:100vh;padding-bottom:44px}
+
+/* chat reading */
+.chat{max-width:760px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));border:1px solid rgba(216,173,97,.22);border-radius:20px;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid rgba(216,173,97,.16);background:rgba(0,0,0,.28)}
+.chat-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:.5px;color:#20180a;background:linear-gradient(140deg,#f4d99e,#d8ad61);font-weight:700}
+.chat-id b{display:block;font-size:14px;color:var(--gold2)}
+.chat-id span{display:block;font-size:11.5px;color:var(--muted)}
+.chat-log{padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px;min-height:220px}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.85;color:#ece0cb;background:rgba(255,255,255,.05);border:1px solid rgba(216,173,97,.14);animation:msgin .32s ease}
+.msg h4{font-family:'Amiri',serif;font-size:14.5px;color:var(--gold2);margin-bottom:5px;font-weight:400}
+body[dir="ltr"] .msg h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:15.5px}
+.msg.bot{align-self:flex-start;border-start-start-radius:5px}
+.msg.user{align-self:flex-end;background:rgba(216,173,97,.16);border-color:rgba(216,173,97,.4);border-start-end-radius:5px;color:#f8eeda}
+.msg.verse{text-align:center;background:rgba(216,173,97,.09)}
+.msg.verse .var{font-family:'Amiri',serif;font-size:19px;color:var(--gold2);line-height:2}
+.msg.verse .vref{font-size:11.5px;color:var(--gold);margin-top:4px}
+.msg.verse .vtr,.msg.verse .vmean{font-size:12.5px;color:var(--muted);margin-top:6px}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:12px 15px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(216,173,97,.14)}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.45;animation:tb 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tb{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chat-ask{padding:10px 14px 16px;border-top:1px solid rgba(216,173,97,.14);background:rgba(0,0,0,.22)}
+.chat-note{font-size:12.5px;color:var(--gold);margin-bottom:9px}
+.chat-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chat-pill{font-family:inherit;font-size:12.5px;color:#e8dcc4;background:rgba(255,255,255,.05);border:1px solid rgba(216,173,97,.3);border-radius:999px;padding:7px 13px;cursor:pointer;transition:.18s}
+.chat-pill:hover{background:rgba(216,173,97,.18);color:var(--gold2)}
+.chat-input{display:flex;gap:8px}
+.chat-input input{flex:1;min-width:0;background:rgba(0,0,0,.4);border:1px solid rgba(216,173,97,.22);border-radius:12px;padding:10px 13px;color:var(--text);font-family:inherit;font-size:13.5px}
+.chat-input input::placeholder{color:#9c9078}
+.chat-input input:focus{outline:none;border-color:var(--gold)}
+.chat-input .btn{font-size:13px;padding:10px 18px;white-space:nowrap}
+.chat-input input:disabled{opacity:.45}
+/* cup reading motion */
+.scan{position:absolute;left:0;right:0;top:-30%;height:120px;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,rgba(244,217,158,.16),transparent)}
+.stage.reading .scan{opacity:1;animation:scanmove 3.4s linear infinite}
+@keyframes scanmove{0%{top:-25%}100%{top:105%}}
+.stage.reading::before{content:'';position:absolute;left:50%;top:50%;margin:-140px 0 0 -140px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(216,173,97,.22),transparent 68%);animation:glowpulse 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes glowpulse{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.9;transform:scale(1.08)}}
+.stage.reading .cup3d{animation:cupbreathe 3.4s ease-in-out infinite}
+@keyframes cupbreathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@media(max-width:600px){.msg{max-width:92%}.chat-input .btn{padding:10px 14px}}
 
 @media(max-width:820px){
  .up-grid,.qa-grid,.sim-wrap{grid-template-columns:1fr}
@@ -309,14 +354,14 @@ body[dir="ltr"] .stage-side h2{font-family:'Cormorant Garamond',Georgia,serif}
 @media(max-width:820px){
  .rd-hero{grid-template-columns:1fr;gap:16px}
  .stage{height:340px}
- .stage .cup3d{width:160px;height:148px;margin-left:-80px;bottom:96px}
- .stage .saucer{width:200px;height:44px;bottom:66px}
- .stage .steam{bottom:250px}
+ .stage .cup3d{width:210px;height:210px;margin-left:-105px;bottom:56px}
+ .stage .saucer{display:none}
+ .stage .steam{display:none}
  .rd-nav{justify-content:center}
 }
 @media(max-width:480px){
  .stage{height:300px}
- .stage .cup3d{width:142px;height:132px;margin-left:-71px;bottom:84px}
+ .stage .cup3d{width:190px;height:190px;margin-left:-95px;bottom:48px}
  .stage .saucer{width:180px;height:40px;bottom:56px}
  .stage .steam{bottom:220px}
 }
@@ -443,9 +488,8 @@ body[dir="ltr"] .stage-side h2{font-family:'Cormorant Garamond',Georgia,serif}
    <div class="stage" id="stage">
     <div class="sim-msg" id="tapMsg">اضغط على الفنجان ٣ مرات</div>
     <div class="sim-table"></div>
-    <div class="steam" id="steam"><span></span><span></span><span></span></div>
+    <div class="scan"></div>
     <div class="cup3d" id="cup3d" role="button" tabindex="0" aria-label="Cup"></div>
-    <div class="saucer"></div>
    </div>
    <div class="stage-side">
     <div class="tag" id="rdTag">قراءتك الخاصة</div>
@@ -465,16 +509,20 @@ body[dir="ltr"] .stage-side h2{font-family:'Cormorant Garamond',Georgia,serif}
   </div>
 
   <div class="reading-body" id="rbody">
-   <p class="rd-intro" id="readingIntro"></p>
-   <h3 class="topic-h" id="symTitle" style="color:var(--gold2);font-size:14px;margin:6px 0 10px"></h3>
-   <div class="symbols" id="symList"></div>
-   <div id="readingTopics"></div>
-   <div class="decision"><h3 id="decTitle"></h3><p id="decText"></p></div>
-   <div class="verse">
-    <div class="var" id="verseAr"></div>
-    <div class="vref" id="verseRef"></div>
-    <div class="vtr" id="verseTr"></div>
-    <div class="vmean" id="verseMean"></div>
+   <div class="chat">
+    <div class="chat-top">
+     <div class="chat-av">ES</div>
+     <div class="chat-id"><b id="chatName">Elias Spirit</b><span id="chatStatus"></span></div>
+    </div>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chat-ask" id="chatAsk">
+     <p class="chat-note" id="chatNote"></p>
+     <div class="chat-pills" id="chatPills"></div>
+     <div class="chat-input">
+      <input id="chatQ" type="text" autocomplete="off" aria-label="question">
+      <button class="btn btn-gold" id="chatSend" type="button"></button>
+     </div>
+    </div>
    </div>
   </div>
 
@@ -507,7 +555,7 @@ window.COF.ar={
   backPage:'ارجع لصفحة قراءة الفنجان',
   home:'الصفحة الرئيسية',
   tapHint:'اضغط على الفنجان ٣ مرات',
-  skip:'تخطّى وشوف القراءة',
+  skip:'افتح قراءتك',
   decPrefix:'بهدوء وباحترام: ',
   brandSub:'قراءة الفنجان',
   langLbl:'اللغة',
@@ -787,7 +835,7 @@ window.COF.en={
   backPage:'Back to the cup reading page',
   home:'Main page',
   tapHint:'Press the cup three times',
-  skip:'Skip to the reading',
+  skip:'Open your reading',
   decPrefix:'Calmly and respectfully: ',
   brandSub:'Coffee Cup Reading',
   langLbl:'Language',
@@ -1067,7 +1115,7 @@ window.COF.de={
   backPage:'Zurück zur Tassenseite',
   home:'Hauptseite',
   tapHint:'Drücke dreimal auf die Tasse',
-  skip:'Direkt zur Lesung',
+  skip:'Lesung öffnen',
   decPrefix:'Ruhig und respektvoll: ',
   brandSub:'Kaffeesatzlesen',
   langLbl:'Sprache',
@@ -1343,6 +1391,10 @@ window.COF.de={
 window.EXTRA={
 ar:{
  lead:'طلعلك بالفنجان:',
+ cui:{status:'متصل هلق',askNote:'عندك ٥ أسئلة تسأل فيها إلياس عن فنجانك',left:'بقيالك {n} أسئلة',ph:'اكتب سؤالك…',send:'ابعث',done:'خلصت الخمس أسئلة، وإن شاء الله كل شي بيجي على خيرك. إذا بدك تكمل، افتح فنجان تاني وخلّينا نقرا من جديد.'},
+ qOpen:['بشوف بالفنجان إنّو','الرسمة بتقول','بصراحة وبهدوء','خلّيني قلك شو بيبيّن','بالفنجان واضح إنّو'],
+ qs:[{p:'love',q:'شو وضع قلبي وحبي؟'},{p:'work',q:'شو أخبار شغلي ورزقي؟'},{p:'family',q:'كيف العيلة والأصحاب معي؟'},{p:'health',q:'كيف صحتي وشو لازم دير بالي؟'},{p:'money',q:'شو وضع المصاري معي؟'},{p:'rights',q:'حقّي بيرجع لي؟'},{p:'daily',q:'كيف رح تكون نهاراتي؟'},{p:'future',q:'شو ناطرني بالمستقبل؟'},{p:'luck',q:'شو أخبار الحظ والأرقام؟'},{p:'warn',q:'في تحذير لازم انتبه له؟'},{p:'good',q:'في خبر حلو جاي؟'},{p:'people',q:'في حدا بيفكر فيي؟'},{p:'plan',q:'كيف لازم خطّط وأتصرّف؟'},{p:'part',q:'في فراق جاي بحياتي؟'},{p:'love',q:'شو لازم أعمل بعلاقتي؟'},{p:'future',q:'في فرصة جاية قريبة؟'}],
+
  wait:['إلياس عم يقرا فنجانك…','عم يدقّق بالرسمة والخطوط…','عم يشوف الأشكال والأحرف…','عم يرتّب القراءة سطر سطر…','قراءتك عم تتوضّح، بعد شوي بتطلع كاملة…'],
  titles:{money:'المصاري والمدخول',rights:'الحق والعدل',daily:'الحياة اليومية',future:'المستقبل وشو ناطرك',luck:'الحظ والأرقام',warn:'تحذيرات وتحفّظات',good:'أخبار حلوة وتفاؤل',people:'ناس وأحرف بالفنجان',plan:'خطتك وكيف تتعامل',part:'الفراق والوداع'},
  pools:{
@@ -1360,6 +1412,10 @@ ar:{
 },
 en:{
  lead:'What came up in your cup:',
+ cui:{status:'Online now',askNote:'You have 5 questions to ask Elias about your cup',left:'{n} questions left',ph:'Type your question…',send:'Send',done:'Your five questions are done, and I wish you every good thing. If you want more, open another cup and we read again.'},
+ qOpen:['I see in the cup that','The drawing says','Honestly and calmly','Let me tell you what shows','It is clear in the cup that'],
+ qs:[{p:'love',q:'How is my heart and my love life?'},{p:'work',q:'What about my work and income?'},{p:'family',q:'How are family and friends with me?'},{p:'health',q:'How is my health and what should I watch?'},{p:'money',q:'What is my money situation?'},{p:'rights',q:'Will I get my right back?'},{p:'daily',q:'How will my days be?'},{p:'future',q:'What is waiting for me ahead?'},{p:'luck',q:'What about luck and numbers?'},{p:'warn',q:'Is there a warning I should heed?'},{p:'good',q:'Is good news coming?'},{p:'people',q:'Is someone thinking of me?'},{p:'plan',q:'How should I plan and act?'},{p:'part',q:'Is a parting coming in my life?'},{p:'love',q:'What should I do in my relationship?'},{p:'future',q:'Is a chance coming soon?'}],
+
  wait:['Elias is reading your cup…','He is studying the drawing and the lines…','He is looking at the shapes and letters…','He is putting your reading together line by line…','Your reading is taking shape, it will be ready shortly…'],
  titles:{money:'Money and material luck',rights:'Rights and justice',daily:'Daily life',future:'The future ahead',luck:'Luck and numbers',warn:'Warnings and care',good:'Good news and hope',people:'People and initials',plan:'Your plan and how to deal',part:'Parting and farewells'},
  pools:{
@@ -1377,6 +1433,10 @@ en:{
 },
 de:{
  lead:'Das ist in deiner Tasse erschienen:',
+ cui:{status:'Jetzt online',askNote:'Du hast 5 Fragen an Elias zu deiner Tasse',left:'Noch {n} Fragen',ph:'Schreibe deine Frage…',send:'Senden',done:'Deine fünf Fragen sind beantwortet, und ich wünsche dir alles Gute. Wenn du mehr willst, öffne eine andere Tasse und wir lesen neu.'},
+ qOpen:['Ich sehe in der Tasse, dass','Die Zeichnung sagt','Ehrlich und ruhig','Lass mich dir sagen, was sich zeigt','In der Tasse ist klar, dass'],
+ qs:[{p:'love',q:'Wie steht es um mein Herz und meine Liebe?'},{p:'work',q:'Was ist mit meiner Arbeit und meinem Einkommen?'},{p:'family',q:'Wie stehen Familie und Freunde zu mir?'},{p:'health',q:'Wie ist meine Gesundheit und worauf soll ich achten?'},{p:'money',q:'Wie ist meine finanzielle Lage?'},{p:'rights',q:'Bekomme ich mein Recht zurück?'},{p:'daily',q:'Wie werden meine Tage sein?'},{p:'future',q:'Was erwartet mich in der Zukunft?'},{p:'luck',q:'Was ist mit Glück und Zahlen?'},{p:'warn',q:'Gibt es eine Warnung, die ich beachten soll?'},{p:'good',q:'Kommen gute Nachrichten?'},{p:'people',q:'Denkt jemand an mich?'},{p:'plan',q:'Wie soll ich planen und handeln?'},{p:'part',q:'Kommt eine Trennung in mein Leben?'},{p:'love',q:'Was soll ich in meiner Beziehung tun?'},{p:'future',q:'Kommt bald eine Chance?'}],
+
  wait:['Elias liest deine Tasse…','Er prüft die Zeichnung und die Linien…','Er schaut auf die Formen und Buchstaben…','Er setzt deine Lesung Zeile für Zeile zusammen…','Deine Lesung wird klar, gleich ist sie fertig…'],
  titles:{money:'Geld und materielles Glück',rights:'Recht und Gerechtigkeit',daily:'Der Alltag',future:'Die Zukunft',luck:'Glück und Zahlen',warn:'Warnungen und Vorsicht',good:'Gute Nachrichten und Hoffnung',people:'Menschen und Initialen',plan:'Dein Plan und der Umgang',part:'Abschied und Trennung'},
  pools:{
@@ -1568,91 +1628,31 @@ function readingFor(i){
  return {theme:theme,open:open,syms:syms,blocks:blocks,decision:dec,verse:v,lead:ex.lead};
 }
 
-/* ---------- realistic cup art (top view) ---------- */
+/* ---------- real photographic cups ---------- */
+var PH=['img/cup01.jpg','img/cup02.jpg','img/cup03.jpg','img/cup04.jpg','img/cup05.jpg','img/cup06.jpg','img/cup07.jpg','img/cup08.jpg','img/cup09.jpg','img/cup10.jpg','img/cup11.jpg','img/cup12.jpg','img/cup13.jpg','img/cup14.jpg','img/cup15.jpg','img/cup16.jpg','img/cup17.jpg','img/cup18.jpg','img/cup19.jpg','img/cup20.jpg','img/cup21.jpg','img/cup22.jpg','img/cup23.jpg','img/cup24.jpg'];
+function cupPic(i){
+ var src=PH[Math.floor(h(i,3,1)*PH.length)%PH.length];
+ var rot=Math.floor(h(i,5,2)*4)*90+Math.round((h(i,23,9)-0.5)*8);
+ var fl=h(i,11,4)>0.5?-1:1;
+ var sc=1+Math.floor(h(i,13,5)*4)*0.055;
+ var br=0.93+h(i,17,6)*0.18;
+ return {src:src,tf:'rotate('+rot+'deg) scaleX('+fl+') scale('+sc.toFixed(3)+')',flt:'brightness('+br.toFixed(2)+') contrast(1.04) saturate(1.03)'};
+}
 function art(i){
- var s=(i*2654435761+8821)>>>0;
- function r(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;}
- var grounds='';
- for(var k=0;k<13;k++){
-  var ang=r()*Math.PI*2, dist=Math.pow(r(),0.7)*20, cx=50+Math.cos(ang)*dist, cy=50+Math.sin(ang)*dist;
-  var rx=2.2+r()*5.4, ry=1.4+r()*3.6, rot=r()*180, op=(0.30+r()*0.52).toFixed(2);
-  grounds+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" transform="rotate('+rot.toFixed(0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')" fill="#e9d8b6" opacity="'+op+'"/>';
- }
- for(var j=0;j<4;j++){
-  var a2=r()*Math.PI*2, d2=5+r()*17, x1=50+Math.cos(a2)*d2, y1=50+Math.sin(a2)*d2;
-  grounds+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' q'+(3+r()*7).toFixed(1)+' '+(-3-r()*6).toFixed(1)+' '+(7+r()*9).toFixed(1)+' '+(1+r()*4).toFixed(1)+'" stroke="#f0e2c4" stroke-width="'+(0.7+r()*1.0).toFixed(1)+'" fill="none" opacity="'+(0.35+r()*0.35).toFixed(2)+'" stroke-linecap="round"/>';
- }
- return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
-  '<defs>'+
-  '<radialGradient id="sa'+i+'" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f4ecdb"/><stop offset=".68" stop-color="#d3c6ac"/><stop offset="1" stop-color="#9c8d74"/></radialGradient>'+
-  '<radialGradient id="cu'+i+'" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f1e8d7"/><stop offset="1" stop-color="#b7a98f"/></radialGradient>'+
-  '<radialGradient id="co'+i+'" cx="44%" cy="38%" r="66%"><stop offset="0" stop-color="#553420"/><stop offset=".7" stop-color="#2a1809"/><stop offset="1" stop-color="#150c04"/></radialGradient>'+
-  '<linearGradient id="hd'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#efe5d2"/><stop offset="1" stop-color="#c0b198"/></linearGradient>'+
-  '<clipPath id="cc'+i+'"><circle cx="50" cy="50" r="26"/></clipPath>'+
-  '</defs>'+
-  '<ellipse cx="53" cy="56" rx="45" ry="42" fill="#000" opacity=".38"/>'+
-  '<ellipse cx="50" cy="50" rx="45" ry="43.5" fill="url(#sa'+i+')"/>'+
-  '<ellipse cx="50" cy="50" rx="38" ry="36.5" fill="none" stroke="#b2a58c" stroke-width="1" opacity=".8"/>'+
-  '<path d="M78 43 C97 41 97 59 78 57" fill="none" stroke="url(#hd'+i+')" stroke-width="7.4" stroke-linecap="round"/>'+
-  '<path d="M78 43 C97 41 97 59 78 57" fill="none" stroke="#8f7f66" stroke-width=".9" stroke-linecap="round" opacity=".5"/>'+
-  '<circle cx="50" cy="50" r="31" fill="url(#cu'+i+')"/>'+
-  '<circle cx="50" cy="50" r="31" fill="none" stroke="#a8977c" stroke-width=".7" opacity=".5"/>'+
-  '<circle cx="50" cy="50" r="26" fill="url(#co'+i+')"/>'+
-  '<g clip-path="url(#cc'+i+')">'+grounds+'</g>'+
-  '<circle cx="50" cy="50" r="26" fill="none" stroke="#0f0a05" stroke-width="1.2" opacity=".55"/>'+
-  '<path d="M30 34 Q33 26 41 23" stroke="#fff" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>'+
-  '</svg>';
+ var p=cupPic(i);
+ return '<img src="'+p.src+'" alt="" aria-hidden="true" loading="lazy" decoding="async" style="transform:'+p.tf+';filter:'+p.flt+'">';
 }
 
-/* ---------- interactive cup (3/4 view) ---------- */
-function cupSvg(){
- var res='';
- var s=97531;
- function r(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;}
- for(var k=0;k<12;k++){
-  var cx=38+r()*44, cy=70+r()*28, rx=1.8+r()*4.6, ry=1.1+r()*2.8;
-  res+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="#e6d3ae" opacity="'+(0.35+r()*0.4).toFixed(2)+'"/>';
- }
- return '<svg viewBox="0 0 120 116" aria-hidden="true">'+
-  '<defs>'+
-  '<linearGradient id="cupw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f3ebda"/><stop offset="1" stop-color="#bfb198"/></linearGradient>'+
-  '<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfca"/><stop offset="1" stop-color="#c4b599"/></linearGradient>'+
-  '<linearGradient id="cofg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63401f"/><stop offset="1" stop-color="#2a1708"/></linearGradient>'+
-  '<linearGradient id="wsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c18" stop-opacity=".65"/><stop offset=".55" stop-color="#3a2c18" stop-opacity="0"/></linearGradient>'+
-  '<clipPath id="cin"><path d="M20 16 A40 9 0 0 0 100 16 L92 96 Q90 103 82 103 L38 103 Q30 103 28 96 Z"/></clipPath>'+
-  '</defs>'+
-  '<path d="M101 38 C118 36 120 70 102 72" fill="none" stroke="#eee4d0" stroke-width="10" stroke-linecap="round"/>'+
-  '<path d="M101 38 C118 36 120 70 102 72" fill="none" stroke="#b3a58c" stroke-width="1" stroke-linecap="round" opacity=".4"/>'+
-  '<path d="M18 16 L26 95 Q28 105 38 105 L82 105 Q92 105 94 95 L102 16 Z" fill="url(#cupw)"/>'+
-  '<path d="M20 16 A40 9 0 0 0 100 16 L92 96 Q90 103 82 103 L38 103 Q30 103 28 96 Z" fill="url(#wall)"/>'+
-  '<g clip-path="url(#cin)">'+
-  '<rect id="wShade" x="14" y="6" width="92" height="104" fill="url(#wsh)" opacity="0"/>'+
-  '<ellipse id="cofLvl" cx="60" cy="31" rx="35" ry="8.4" fill="url(#cofg)"/>'+
-  '<ellipse id="cofShine" cx="52" cy="28" rx="12" ry="2.6" fill="#a06a38" opacity=".35"/>'+
-  '<g id="groundsG" opacity="0">'+res+'</g>'+
-  '</g>'+
-  '<ellipse cx="60" cy="16" rx="42" ry="10" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".65"/>'+
-  '<ellipse cx="60" cy="16" rx="42" ry="10" fill="none" stroke="#a8977c" stroke-width=".8" opacity=".55"/>'+
-  '<path d="M23 26 Q25 60 31 92" stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".28" stroke-linecap="round"/>'+
-  '</svg>';
+/* ---------- interactive photo cup ---------- */
+function cupPhoto(i){
+ var p=cupPic(i);
+ return '<img id="cupPhoto" src="'+p.src+'" alt="" aria-hidden="true" style="transform:'+p.tf+'">';
 }
 
 function setCoffee(t){
- var c=$('cofLvl'), sh=$('cofShine'), g=$('groundsG');
+ var c=$('cupPhoto');
  if(!c)return;
- var lv=[{cy:31,rx:35,ry:8.4},{cy:41,rx:34,ry:7.8},{cy:52,rx:33,ry:7.2}];
- var ws=$('wShade'); if(ws)ws.setAttribute('opacity',(Math.min(t,2)*0.22).toFixed(2));
- if(t>=3){
-  c.setAttribute('opacity','0'); if(sh)sh.setAttribute('opacity','0');
-  if(g)g.setAttribute('opacity','1');
-  if(ws)ws.setAttribute('opacity','0.5');
- }else{
-  var p=lv[Math.min(t,2)];
-  c.setAttribute('opacity','1'); c.setAttribute('cy',p.cy); c.setAttribute('rx',p.rx); c.setAttribute('ry',p.ry);
-  if(sh){sh.setAttribute('opacity','.35'); sh.setAttribute('cy',p.cy-3);}
-  if(g)g.setAttribute('opacity','0');
- }
- var st=$('steam'); if(st)st.style.opacity=(t>=2?'0.08':'0.5');
+ c.style.filter=t>=3?'brightness(.96) contrast(1.06)':'brightness('+(0.97+t*0.02).toFixed(2)+') contrast(1.04)';
 }
 
 /* ---------- render ---------- */
@@ -1720,42 +1720,163 @@ function renderCups(){
  $('cupMore').style.display=(shown<TOTAL)?'':'none';
 }
 
+var curRd=null, chatTimers=[], askedCount=0, qset=[], chatBusy=false;
+
+function buildMessages(rd){
+ var u=U(), msgs=[];
+ msgs.push({text:(visitor?u.greet.replace('{n}',visitor)+' ':'')+rd.lead+' '+rd.open+' '+rd.theme.i});
+ var sym=rd.syms.map(function(x){return x.n+' — '+x.m}).join('\n');
+ msgs.push({title:u.symTitle,text:sym});
+ rd.blocks.forEach(function(b){msgs.push({title:b.title,text:b.paras.join(' ')})});
+ msgs.push({title:u.decTitle,text:rd.decision});
+ msgs.push({verse:rd.verse});
+ return msgs;
+}
+function verseNode(v){
+ var d=document.createElement('div'); d.className='msg bot verse';
+ var a=document.createElement('div'); a.className='var'; a.textContent='﴿ '+v.ar+' ﴾';
+ var r=document.createElement('div'); r.className='vref'; r.textContent=(L==='ar'?v.ref.ar:v.ref.lat);
+ d.append(a,r);
+ if(L!=='ar'){
+  var tr=document.createElement('div'); tr.className='vtr'; tr.textContent=(L==='de'?v.de:v.en);
+  var mn=document.createElement('div'); mn.className='vmean'; mn.textContent=(L==='de'?v.mde:v.men);
+  d.append(tr,mn);
+ }else{
+  var m2=document.createElement('div'); m2.className='vmean'; m2.textContent=v.mar; d.appendChild(m2);
+ }
+ return d;
+}
+function botNode(m){
+ if(m.verse)return verseNode(m.verse);
+ var d=document.createElement('div'); d.className='msg bot';
+ if(m.title){var h=document.createElement('h4'); h.textContent=m.title; d.appendChild(h);}
+ var t=document.createElement('div'); t.textContent=m.text; d.appendChild(t);
+ return d;
+}
+function userNode(txt){
+ var d=document.createElement('div'); d.className='msg user'; d.textContent=txt; return d;
+}
+function typingNode(){
+ var d=document.createElement('div'); d.className='typing';
+ d.innerHTML='<i></i><i></i><i></i>'; return d;
+}
+function scrollChat(el){
+ if(!el)return;
+ try{el.scrollIntoView({behavior:'smooth',block:'end'})}catch(e){}
+}
+function clearChatTimers(){chatTimers.forEach(function(t){clearTimeout(t)});chatTimers=[];}
+
 function renderReading(){
- var u=U(), rd=readingFor(curIdx), i=curIdx;
- $('rdTag').textContent=u.readingTag;
- $('rdTitle').textContent=rd.theme.n;
- var greet=(visitor?u.greet.replace('{n}',visitor):'');
- $('readingIntro').textContent=greet+rd.lead+' '+rd.open+' '+rd.theme.i;
- $('symTitle').textContent=u.symTitle;
- var sl=$('symList'); sl.replaceChildren();
- rd.syms.forEach(function(s){
-  var div=document.createElement('div'); div.className='sym';
-  var b=document.createElement('b'); b.textContent=s.n;
-  var sp=document.createElement('span'); sp.textContent=s.m;
-  div.append(b,sp); sl.appendChild(div);
+ curRd=readingFor(curIdx);
+ $('rdTag').textContent=U().readingTag;
+ $('rdTitle').textContent=curRd.theme.n;
+ if(readingReady)renderChatInstant();
+}
+function renderChatInstant(){
+ var log=$('chatLog'); log.replaceChildren();
+ clearChatTimers();
+ buildMessages(curRd).forEach(function(m){log.appendChild(botNode(m))});
+ askedCount=0;
+ setupAsk();
+}
+function runChat(){
+ var log=$('chatLog'); log.replaceChildren();
+ clearChatTimers();
+ askedCount=0; chatBusy=true;
+ $('chatAsk').style.display='none';
+ var msgs=buildMessages(curRd), i=0;
+ function step(){
+  if(i>=msgs.length){chatBusy=false; setupAsk(); return;}
+  var ty=typingNode(); log.appendChild(ty); scrollChat(ty);
+  var my=i;
+  chatTimers.push(setTimeout(function(){
+   ty.remove();
+   var n=botNode(msgs[my]); log.appendChild(n); scrollChat(n);
+   i++;
+   if(i>=msgs.length){chatBusy=false; setupAsk();}
+   else chatTimers.push(setTimeout(step,130));
+  },240));
+ }
+ step();
+}
+function setupAsk(){
+ var ex=window.EXTRA[L], u=ex.cui;
+ $('chatName').textContent=U().brandSub||'Elias Spirit';
+ $('chatStatus').textContent=u.status;
+ $('chatQ').placeholder=u.ph;
+ $('chatSend').textContent=u.send;
+ $('chatAsk').style.display='';
+ $('chatNote').textContent=u.askNote;
+ var seed=curIdx+1;
+ var picks=uniqFrom(ex.qs,5,seed*13+7);
+ qset=picks.slice();
+ var box=$('chatPills'); box.replaceChildren();
+ picks.forEach(function(item,ix){
+  var b=document.createElement('button'); b.type='button'; b.className='chat-pill'; b.textContent=item.q;
+  b.onclick=function(){b.remove();askQuestion(item.q,item.p)};
+  box.appendChild(b);
  });
- var tp=$('readingTopics'); tp.replaceChildren();
- rd.blocks.forEach(function(bl){
-  var sec=document.createElement('section'); sec.className='topic';
-  var hh=document.createElement('h3'); hh.textContent=bl.title;
-  sec.appendChild(hh);
-  bl.paras.forEach(function(tx){var pp=document.createElement('p'); pp.textContent=tx; sec.appendChild(pp)});
-  tp.appendChild(sec);
+ $('chatQ').disabled=false; $('chatSend').disabled=false;
+ $('chatQ').value='';
+ updateNote();
+}
+function numLoc(n){
+ if(L!=='ar')return String(n);
+ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});
+}
+function updateNote(){
+ var u=window.EXTRA[L].cui;
+ var left=5-askedCount;
+ if(left<=0){$('chatNote').textContent='';return;}
+ $('chatNote').textContent=u.left.replace('{n}',numLoc(left));
+}
+function answerFor(poolKey,idx){
+ var ex=window.EXTRA[L], pool;
+ if(DOMS.indexOf(poolKey)>=0){var dd=D().dom[poolKey]; pool=dd.a.concat(dd.m);}
+ else pool=ex.pools[poolKey];
+ var two=uniqFrom(pool,2,(curIdx+1)*97+idx*17);
+ return pick(ex.qOpen,curIdx+1,idx*5+2)+' '+two[0]+' '+two[1];
+}
+function askQuestion(text,poolKey){
+ if(askedCount>=5||chatBusy)return;
+ chatBusy=true;
+ var log=$('chatLog');
+ log.appendChild(userNode(text)); scrollChat(log.lastElementChild);
+ askedCount++;
+ updateNote();
+ var u=window.EXTRA[L].cui;
+ if(askedCount>=5){$('chatQ').disabled=true;$('chatSend').disabled=true;}
+ var ans=answerFor(poolKey,askedCount);
+ var ty=typingNode(); log.appendChild(ty); scrollChat(ty);
+ chatTimers.push(setTimeout(function(){
+  ty.remove();
+  var n=botNode({text:ans}); log.appendChild(n); scrollChat(n);
+  if(askedCount>=5){
+   var last=botNode({text:u.done}); log.appendChild(last); scrollChat(last);
+  }
+  chatBusy=false;
+ },900));
+}
+function askTyped(){
+ var val=($('chatQ').value||'').trim();
+ if(!val||askedCount>=5||chatBusy)return;
+ var ex=window.EXTRA[L], best=null, bestScore=0;
+ var words=val.toLowerCase().split(/\s+/).filter(function(w){return w.length>2});
+ ex.qs.forEach(function(item){
+  var qw=item.q.toLowerCase(), sc=0;
+  words.forEach(function(w){if(qw.indexOf(w)>=0)sc++});
+  if(sc>bestScore){bestScore=sc;best=item;}
  });
- $('decTitle').textContent=u.decTitle;
- $('decText').textContent=rd.decision;
- var v=rd.verse;
- $('verseAr').textContent='﴿ '+v.ar+' ﴾';
- $('verseRef').textContent=(L==='ar'?v.ref.ar:v.ref.lat);
- $('verseTr').textContent=(L==='ar')?'':(L==='de'?v.de:v.en);
- $('verseMean').textContent=(L==='ar'?v.mar:(L==='de'?v.mde:v.men));
- $('verseTr').style.display=(L==='ar')?'none':'block';
+ var pool=best?best.p:pick(['future','daily','good','money','future'],curIdx+1,askedCount+9);
+ askQuestion(val,pool);
+ $('chatQ').value='';
 }
 
 /* ---------- stage ---------- */
 function resetStage(){
  taps=0; flipped=false; readingReady=false;
  clearTimeout(flipTimer); clearTimeout(readyTimer); clearTimeout(loadTimer); clearInterval(loadInt);
+ $('stage').classList.remove('reading'); clearChatTimers(); chatBusy=false; askedCount=0;
  var cup=$('cup3d'); cup.classList.remove('flip','settled','tapped');
  setCoffee(0);
  var dots=$('simDots').children;
@@ -1763,6 +1884,7 @@ function resetStage(){
  $('rdLoad').classList.remove('on');
  $('rbody').classList.remove('on');
  $('rdActions').classList.remove('on');
+ clearChatTimers(); chatBusy=false; askedCount=0;
  $('tapMsg').textContent=U().tapHint;
  $('tapMsg').style.opacity='1';
  var st=$('steam'); if(st)st.style.opacity='0.5';
@@ -1776,7 +1898,8 @@ function revealReading(){
  $('rbody').classList.add('on');
  $('rdActions').classList.add('on');
  readingReady=true;
- setTimeout(function(){$('rbody').scrollIntoView({behavior:'smooth',block:'start'})},160);
+ runChat();
+ setTimeout(function(){$('rbody').scrollIntoView({behavior:'smooth',block:'start'})},120);
 }
 function startLoading(msgs,total){
  $('rdLoad').classList.add('on');
@@ -1801,6 +1924,7 @@ function tapsDone(){
   cup.classList.add('settled');
   var st=$('steam'); if(st)st.style.opacity='0';
   $('tapMsg').textContent='';
+  $('stage').classList.add('reading');
   startLoading((window.EXTRA&&window.EXTRA[L])?window.EXTRA[L].wait:[],20000);
  },1650);
 }
@@ -1835,6 +1959,7 @@ function skipReading(){
 /* ---------- navigation ---------- */
 function openCup(i,push){
  curIdx=i;
+ var cp=$('cup3d'); if(cp)cp.innerHTML=cupPhoto(i);
  document.body.classList.add('reading-mode');
  resetStage();
  renderReading();
@@ -1926,10 +2051,12 @@ function bind(){
  $('backButton').onclick=function(){goCups();};
  $('backToCups2').onclick=function(){goCups();};
  $('sendButton').onclick=answer;
+ $('chatSend').onclick=askTyped;
+ $('chatQ').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();askTyped()}});
  $('question').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))answer()});
  $('skipBtn').onclick=skipReading;
  var cup=$('cup3d');
- cup.innerHTML=cupSvg();
+ cup.innerHTML=cupPhoto(0);
  cup.addEventListener('click',tapCup);
  cup.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tapCup()}});
  var vn=$('visitorName');
