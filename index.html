@@ -2438,11 +2438,17 @@ function readingFor(i){
 var PHN=180;
 function pad3(n){n=String(n);while(n.length<3)n='0'+n;return n}
 function cupPic(i){
- return {src:'img/cups180/cup'+pad3((i%PHN)+1)+'.jpg',tf:'none',flt:'none'};
+ var rep=Math.floor(i/PHN), t='';
+ if(rep>0){
+  var z=(1.06+((i*7)%5)*0.015).toFixed(2), px=38+((i*13)%21), py=40+((i*11)%21);
+  if(i%2===0){ t='transform:scaleX(-1) scale('+z+');object-position:'+px+'% '+py+'%'; }
+  else { t='transform:scale('+z+') rotate('+((i%5)-2)+'deg);object-position:'+px+'% '+py+'%'; }
+ }
+ return {src:'img/cups180/cup'+pad3((i%PHN)+1)+'.jpg',tf:t,flt:'none'};
 }
 function art(i){
  var p=cupPic(i);
- return '<img src="'+p.src+'" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+ return '<img src="'+p.src+'" alt="" aria-hidden="true" loading="lazy" decoding="async"'+(p.tf?' style="'+p.tf+'"':'')+'>';
 }
 
 /* ---------- interactive photo cup (real coffee sequence) ---------- */
@@ -2601,7 +2607,7 @@ function typeInto(el,text,onDone){
 }
 function setChatCup(){
  var av=document.querySelector('.chat-av');
- if(av)av.innerHTML='<img src="'+cupPic(curIdx).src+'" alt="" aria-hidden="true">';
+ if(av){var cp=cupPic(curIdx);av.innerHTML='<img src="'+cp.src+'" alt="" aria-hidden="true"'+(cp.tf?' style="'+cp.tf+'"':'')+'>'}
 }
 function renderReading(){
  curRd=readingFor(curIdx);
