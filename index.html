@@ -2374,7 +2374,7 @@ var $=function(id){return document.getElementById(id)};
 
 var L='ar', curIdx=0, shown=PAGE, visitor='', taps=0, flipped=false, readingReady=false, loadTimer=null, loadToken=0, flipTimer=null, readyTimer=null, photoURL=null;
 
-try{var sv=localStorage.getItem('cof_lang'); if(sv&&LANGS.indexOf(sv)>=0)L=sv;}catch(e){}
+try{var sv=localStorage.getItem('cof_lang'); if(sv&&LANGS.indexOf(sv)>=0)L=sv;}catch(e){} try{var _q=(new URLSearchParams(location.search)).get('lang'); if(_q&&LANGS.indexOf(_q)>=0){L=_q; localStorage.setItem('cof_lang',_q);}}catch(e){}
 try{var sn=localStorage.getItem('cof_name'); if(sn)visitor=sn;}catch(e){}
 
 function D(){return window.COF[L]}
